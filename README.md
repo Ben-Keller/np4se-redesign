@@ -79,7 +79,8 @@ previous site, squarer shapes and the real covers of the PDFs. `python3 build.py
 into `dist-v2/`, and while `build_v2` is on in `content/data/site.yaml` every production build, the deploy
 workflow's included, also builds it into `/v2/` next to the main design. `v2/README.md` also explains what
 differs and how to use its temporary design panel, which tries other colours and typefaces on the real
-pages; `tools/make_covers.py` makes the covers.
+pages, offers five complete alternative designs and a logo picker, and links to a temporary logo lab
+with 200 variations on the logo; `tools/make_covers.py` makes the covers and `tools/make_logo_lab.py` draws the logos.
 
 ## Before you switch the domain
 

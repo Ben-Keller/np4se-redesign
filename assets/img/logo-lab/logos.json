@@ -1,0 +1,1965 @@
+{
+ "count": 200,
+ "styles": [
+  {
+   "key": "deco",
+   "name": "Deco sun",
+   "note": "The current mark and its family: a sun more than half risen, cut by gaps that widen as it nears the horizon.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "001",
+     "name": "Original",
+     "note": "The current mark: five bands, the gaps widening towards a teal horizon.",
+     "file": "001-deco-original.svg",
+     "w": 72.0,
+     "h": 39.4,
+     "ground": null
+    },
+    {
+     "n": "002",
+     "name": "Three bands",
+     "note": "Fewer, heavier bands that stay clear at small sizes.",
+     "file": "002-deco-three-bands.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "003",
+     "name": "Seven bands",
+     "note": "Fine stripes, for large uses and print.",
+     "file": "003-deco-seven-bands.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "004",
+     "name": "Low sun",
+     "note": "Only a third of the sun above the horizon: the very start of the day.",
+     "file": "004-deco-low-sun.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "005",
+     "name": "Risen",
+     "note": "A whole sun clear of the horizon, its lower half striped.",
+     "file": "005-deco-risen.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "006",
+     "name": "Even rhythm",
+     "note": "Equal bands and equal gaps: calmer and more architectural.",
+     "file": "006-deco-even-rhythm.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "007",
+     "name": "Navy",
+     "note": "One colour, for stamps, embossing and documents printed in black.",
+     "file": "007-deco-navy.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "008",
+     "name": "Reversed",
+     "note": "Light gold and light teal on navy, for dark grounds and photographs.",
+     "file": "008-deco-reversed.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": "own"
+    },
+    {
+     "n": "009",
+     "name": "Journal",
+     "note": "In forest green with a slimmer horizon, engraved rather than printed.",
+     "file": "009-deco-journal.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "010",
+     "name": "Long horizon",
+     "note": "A horizon that tapers to points at each end, wider than the sun.",
+     "file": "010-deco-long-horizon.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "solid",
+   "name": "Solid horizon",
+   "note": "Flat geometry with no cuts: a disc and a bar, eclipses, reflections and split suns.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "011",
+     "name": "Half disc",
+     "note": "The simplest form: half a sun on a bar.",
+     "file": "011-solid-half-disc.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "012",
+     "name": "Signal",
+     "note": "A red disc over a heavy black bar, squared up.",
+     "file": "012-solid-signal.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "013",
+     "name": "Eclipse",
+     "note": "A navy disc in front of the sun, leaving a gold rim: what comes next is not yet clear.",
+     "file": "013-solid-eclipse.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "014",
+     "name": "Reflection",
+     "note": "The sun on water: its reflection breaks into bars below the horizon.",
+     "file": "014-solid-reflection.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "015",
+     "name": "Ring",
+     "note": "An open circle cut by the horizon.",
+     "file": "015-solid-ring.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "016",
+     "name": "Corner",
+     "note": "A quarter sun rising from the corner of a navy square.",
+     "file": "016-solid-corner.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "017",
+     "name": "Split",
+     "note": "Half navy, half gold: the two energies the group works between.",
+     "file": "017-solid-split.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "018",
+     "name": "Double horizon",
+     "note": "A low sun behind two horizons, teal and laterite.",
+     "file": "018-solid-double-horizon.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "019",
+     "name": "Four regions",
+     "note": "The horizon in the four regional colours.",
+     "file": "019-solid-four-regions.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "020",
+     "name": "Inset",
+     "note": "A sun inside a sun, in one colour.",
+     "file": "020-solid-inset.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "radiant",
+   "name": "Radiant",
+   "note": "The sun with rays, bursts and glows: warmer and more optimistic, closer to a classic sunrise.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "021",
+     "name": "Nine rays",
+     "note": "Half a sun with nine pointed rays.",
+     "file": "021-radiant-nine-rays.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "022",
+     "name": "Fine rays",
+     "note": "Fifteen hairline rays.",
+     "file": "022-radiant-fine-rays.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "023",
+     "name": "Long and short",
+     "note": "Rays of two lengths with round ends.",
+     "file": "023-radiant-long-and-short.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "024",
+     "name": "Dotted rays",
+     "note": "Rays made of dots that fade outwards.",
+     "file": "024-radiant-dotted-rays.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "025",
+     "name": "Full sun",
+     "note": "A whole sun with sixteen rays, no horizon.",
+     "file": "025-radiant-full-sun.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "026",
+     "name": "Capsules",
+     "note": "A coral sun with thick black outlines and capsule rays.",
+     "file": "026-radiant-capsules.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "027",
+     "name": "Rays only",
+     "note": "No disc: the light fans out from a point on the horizon.",
+     "file": "027-radiant-rays-only.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "028",
+     "name": "Burst",
+     "note": "A sunburst star, cut by the horizon.",
+     "file": "028-radiant-burst.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "029",
+     "name": "Glow",
+     "note": "Rings of fading light around the sun.",
+     "file": "029-radiant-glow.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "030",
+     "name": "Badge burst",
+     "note": "Gold rays inside a navy disc.",
+     "file": "030-radiant-badge-burst.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "ring",
+   "name": "Ring of 22",
+   "note": "The 22 member countries as dots, in rings, arcs, a spiral and a rising half, in the four regional colours.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "031",
+     "name": "Ring",
+     "note": "The secondary logo: one dot for each of the 22 countries, in the four regional colours.",
+     "file": "031-ring-ring.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "032",
+     "name": "Rising half",
+     "note": "The 22 dots as half a ring, rising over the horizon.",
+     "file": "032-ring-rising-half.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "033",
+     "name": "Growing",
+     "note": "Dots that grow around the ring: a network gaining weight.",
+     "file": "033-ring-growing.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "034",
+     "name": "Spiral",
+     "note": "The 22 dots on a spiral, outward from a centre.",
+     "file": "034-ring-spiral.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "035",
+     "name": "Dashes",
+     "note": "Twenty-two radial dashes, like a dial.",
+     "file": "035-ring-dashes.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "036",
+     "name": "Atlas",
+     "note": "A rising half ring of 22 dots over an indigo sun, in electric blue and cyan.",
+     "file": "036-ring-atlas.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "037",
+     "name": "Arcs",
+     "note": "Four arcs, one for each region, joined into a ring.",
+     "file": "037-ring-arcs.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "038",
+     "name": "Ring and sun",
+     "note": "A navy ring of dots around a gold sun.",
+     "file": "038-ring-ring-and-sun.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "039",
+     "name": "Horizon of dots",
+     "note": "The horizon drawn as 22 dots, the sun rising behind it.",
+     "file": "039-ring-horizon-of-dots.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "040",
+     "name": "Navy ring",
+     "note": "The ring in one colour, dots alternating in size.",
+     "file": "040-ring-navy-ring.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "monogram",
+   "name": "Monogram",
+   "note": "N and P built from geometry, for places where a short form works better than a picture.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "041",
+     "name": "NP",
+     "note": "A geometric N and P side by side.",
+     "file": "041-monogram-np.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "042",
+     "name": "Ligature",
+     "note": "N and P sharing a stem.",
+     "file": "042-monogram-ligature.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "043",
+     "name": "Sun bowl",
+     "note": "The bowl of the P as a gold half sun.",
+     "file": "043-monogram-sun-bowl.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "044",
+     "name": "Stencil",
+     "note": "Cut through with three gaps, like a stencil.",
+     "file": "044-monogram-stencil.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "045",
+     "name": "Rounded",
+     "note": "Drawn with a round-ended pen.",
+     "file": "045-monogram-rounded.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "046",
+     "name": "In a circle",
+     "note": "White letters on a navy disc.",
+     "file": "046-monogram-in-a-circle.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "047",
+     "name": "In a square",
+     "note": "White letters on a teal square.",
+     "file": "047-monogram-in-a-square.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "048",
+     "name": "Outline",
+     "note": "The letters as outlines only.",
+     "file": "048-monogram-outline.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "049",
+     "name": "Striped",
+     "note": "The letters cut like the Deco sun, gaps widening downwards.",
+     "file": "049-monogram-striped.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "050",
+     "name": "Swiss pair",
+     "note": "Heavy black letters and a red square.",
+     "file": "050-monogram-swiss-pair.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "wordmark",
+   "name": "Wordmark",
+   "note": "NP4SE in a constructed alphabet drawn for the lab, in several weights and arrangements.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "051",
+     "name": "Regular",
+     "note": "NP4SE in the constructed alphabet, a half sun over the 4.",
+     "file": "051-wordmark-regular.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "052",
+     "name": "Bold",
+     "note": "Heavy strokes for signs and small sizes.",
+     "file": "052-wordmark-bold.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "053",
+     "name": "Light",
+     "note": "Hairline strokes for large, quiet uses.",
+     "file": "053-wordmark-light.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "054",
+     "name": "Rounded",
+     "note": "Round ends and joins, friendlier.",
+     "file": "054-wordmark-rounded.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "055",
+     "name": "Spaced",
+     "note": "Wide letter spacing, a gold dot as a sun above.",
+     "file": "055-wordmark-spaced.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "056",
+     "name": "Stacked",
+     "note": "NP4 over SE, for square spaces.",
+     "file": "056-wordmark-stacked.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "057",
+     "name": "Sun counter",
+     "note": "The bowl of the P filled with a gold half sun.",
+     "file": "057-wordmark-sun-counter.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "058",
+     "name": "Horizon",
+     "note": "The word on a teal horizon, the sun rising behind it.",
+     "file": "058-wordmark-horizon.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "059",
+     "name": "Reversed",
+     "note": "White letters on navy, the sun in gold.",
+     "file": "059-wordmark-reversed.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": "own"
+    },
+    {
+     "n": "060",
+     "name": "Regions",
+     "note": "Each letter in a regional colour, the E in navy.",
+     "file": "060-wordmark-regions.svg",
+     "w": 200.0,
+     "h": 80.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "emblem",
+   "name": "Emblem",
+   "note": "The mark held in a shape: seal, shield, arch, hexagon, app icon and stamp.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "061",
+     "name": "Seal",
+     "note": "The Deco sun inside a navy seal.",
+     "file": "061-emblem-seal.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "062",
+     "name": "Shield",
+     "note": "A teal shield with the sun rising inside it.",
+     "file": "062-emblem-shield.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "063",
+     "name": "Hexagon",
+     "note": "A navy outline hexagon around the sun and horizon.",
+     "file": "063-emblem-hexagon.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "064",
+     "name": "App icon",
+     "note": "A rounded square for phones and profiles: the sun in navy on gold.",
+     "file": "064-emblem-app-icon.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": "own"
+    },
+    {
+     "n": "065",
+     "name": "Dial",
+     "note": "Twenty-two ticks around the sun, like a dial.",
+     "file": "065-emblem-dial.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "066",
+     "name": "Day and sea",
+     "note": "A circle split by the horizon: gold above, teal below.",
+     "file": "066-emblem-day-and-sea.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "067",
+     "name": "Arch",
+     "note": "An arched window with the sun at its foot.",
+     "file": "067-emblem-arch.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "068",
+     "name": "Diamond",
+     "note": "The sun held in a turned square.",
+     "file": "068-emblem-diamond.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "069",
+     "name": "Octagon",
+     "note": "A navy octagon cut by the Deco gaps.",
+     "file": "069-emblem-octagon.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "070",
+     "name": "Stamp",
+     "note": "A laterite stamp with a scalloped edge.",
+     "file": "070-emblem-stamp.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "mosaic",
+   "name": "Mosaic",
+   "note": "The sun made of pixels, dots and bars: data, grids and measurement.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "071",
+     "name": "Pixels",
+     "note": "The sun drawn in coarse pixels over a pixel horizon.",
+     "file": "071-mosaic-pixels.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "072",
+     "name": "Fine pixels",
+     "note": "Smaller pixels, closer to the round sun.",
+     "file": "072-mosaic-fine-pixels.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "073",
+     "name": "Console",
+     "note": "An amber pixel sun over a phosphor teal horizon, drawn for dark screens.",
+     "file": "073-mosaic-console.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": "dark"
+    },
+    {
+     "n": "074",
+     "name": "Dot grid",
+     "note": "The sun as a grid of dots.",
+     "file": "074-mosaic-dot-grid.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "075",
+     "name": "Halftone",
+     "note": "Dots that shrink away from the centre, like a printed photograph.",
+     "file": "075-mosaic-halftone.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "076",
+     "name": "Bar chart",
+     "note": "Thirteen bars whose tops trace the rising sun: a chart and a sunrise at once.",
+     "file": "076-mosaic-bar-chart.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "077",
+     "name": "Dither",
+     "note": "The sun dissolves into a dither pattern near the horizon.",
+     "file": "077-mosaic-dither.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "078",
+     "name": "Triangles",
+     "note": "Half squares in gold and laterite.",
+     "file": "078-mosaic-triangles.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "079",
+     "name": "Quadrants",
+     "note": "Four blocks of tiles, one for each region.",
+     "file": "079-mosaic-quadrants.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "080",
+     "name": "Squares",
+     "note": "Concentric squares, a sun drawn by a machine.",
+     "file": "080-mosaic-squares.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "contour",
+   "name": "Contour",
+   "note": "Lines instead of fills: concentric arcs, contour lines, waves and a spiral.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "081",
+     "name": "Arcs",
+     "note": "Five concentric half circles over the horizon.",
+     "file": "081-contour-arcs.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "082",
+     "name": "Topographic",
+     "note": "Contour lines, as on a map of the land.",
+     "file": "082-contour-topographic.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "083",
+     "name": "Waves",
+     "note": "The sun over three waves: the sea, and offshore energy.",
+     "file": "083-contour-waves.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "084",
+     "name": "One line",
+     "note": "Horizon, sun and horizon again in a single stroke.",
+     "file": "084-contour-one-line.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "085",
+     "name": "Isolines",
+     "note": "Full circles in shifting weights, like the sun seen through heat.",
+     "file": "085-contour-isolines.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "086",
+     "name": "Open arcs",
+     "note": "Arcs that open at different places, never closing.",
+     "file": "086-contour-open-arcs.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "087",
+     "name": "Drop contours",
+     "note": "Contour lines inside a drop: oil, and what lies under the ground.",
+     "file": "087-contour-drop-contours.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "088",
+     "name": "Echo",
+     "note": "The sun repeated upwards as it rises.",
+     "file": "088-contour-echo.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "089",
+     "name": "Monoline sun",
+     "note": "A drawn sun with short rays on a long horizon.",
+     "file": "089-contour-monoline-sun.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "090",
+     "name": "Spiral",
+     "note": "A spiral sun: growth, turning outwards.",
+     "file": "090-contour-spiral.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "transition",
+   "name": "Transition",
+   "note": "Forms that move from one state to another: a drop, a leaf, a flame and a cycle.",
+   "round": 1,
+   "logos": [
+    {
+     "n": "091",
+     "name": "Drop and sun",
+     "note": "A navy drop holding a gold sun: resources turned towards the future.",
+     "file": "091-transition-drop-and-sun.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "092",
+     "name": "Leaf",
+     "note": "A teal leaf whose vein is the horizon, the sun rising on it.",
+     "file": "092-transition-leaf.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "093",
+     "name": "Two halves",
+     "note": "A drop that is half oil, half leaf.",
+     "file": "093-transition-two-halves.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "094",
+     "name": "Flame to leaf",
+     "note": "A flame in laterite that turns into a teal leaf.",
+     "file": "094-transition-flame-to-leaf.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "095",
+     "name": "Cycle",
+     "note": "Two arrows closing a circle: one energy giving way to another.",
+     "file": "095-transition-cycle.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "096",
+     "name": "Interlock",
+     "note": "Two rings linked, navy and gold: partners in the transition.",
+     "file": "096-transition-interlock.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "097",
+     "name": "Gradient sun",
+     "note": "A sun that runs from navy to gold as it rises.",
+     "file": "097-transition-gradient-sun.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "098",
+     "name": "Sun and leaf",
+     "note": "A terracotta sun with an olive leaf rising across it.",
+     "file": "098-transition-sun-and-leaf.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "099",
+     "name": "Leaf rays",
+     "note": "Rays drawn as leaves.",
+     "file": "099-transition-leaf-rays.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "100",
+     "name": "Spark",
+     "note": "A lightning bolt cut out of the sun: electricity from the new energy.",
+     "file": "100-transition-spark.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "isometric",
+   "name": "Isometric",
+   "note": "The sun and the horizon given depth: cubes, slabs and steps drawn in three dimensions.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "101",
+     "name": "Cube",
+     "note": "A gold cube, its three faces in three shades of the sun.",
+     "file": "101-isometric-cube.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "102",
+     "name": "Layers",
+     "note": "Three slabs stacked: navy, teal and gold, one stage of the transition on another.",
+     "file": "102-isometric-layers.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "103",
+     "name": "Steps",
+     "note": "Five steps rising: progress made one stage at a time.",
+     "file": "103-isometric-steps.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "104",
+     "name": "Prism",
+     "note": "A triangular prism catching the light.",
+     "file": "104-isometric-prism.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "105",
+     "name": "Wireframe",
+     "note": "The cube as lines only, its inner edges meeting at a point.",
+     "file": "105-isometric-wireframe.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "106",
+     "name": "Four blocks",
+     "note": "Four towers, one for each region, at different heights.",
+     "file": "106-isometric-four-blocks.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "107",
+     "name": "Sun on a cube",
+     "note": "A navy cube with the sun lying on its top face.",
+     "file": "107-isometric-sun-on-a-cube.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "108",
+     "name": "Extruded",
+     "note": "The half sun pushed out into a solid, its depth in darker gold.",
+     "file": "108-isometric-extruded.svg",
+     "w": 112.0,
+     "h": 74.0,
+     "ground": null
+    },
+    {
+     "n": "109",
+     "name": "Ziggurat",
+     "note": "Five shrinking slabs: the Deco stripes stacked in depth.",
+     "file": "109-isometric-ziggurat.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "110",
+     "name": "Plinth",
+     "note": "The sun set on a teal plinth, like a monument.",
+     "file": "110-isometric-plinth.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "globe",
+   "name": "Globe",
+   "note": "The network on the planet: meridians, orbits, a compass and a pin.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "111",
+     "name": "Graticule",
+     "note": "The globe as lines of longitude and latitude.",
+     "file": "111-globe-graticule.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "112",
+     "name": "Earth and sun",
+     "note": "The sun rising over the curve of the earth.",
+     "file": "112-globe-earth-and-sun.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "113",
+     "name": "Networked globe",
+     "note": "Twenty-two points on a globe, linked to their neighbours.",
+     "file": "113-globe-networked-globe.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "114",
+     "name": "Pin",
+     "note": "A map pin holding the rising sun.",
+     "file": "114-globe-pin.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "115",
+     "name": "Hemisphere",
+     "note": "The southern half of a globe, where most of the members are.",
+     "file": "115-globe-hemisphere.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "116",
+     "name": "Orbit",
+     "note": "A small sun on an orbit around the earth.",
+     "file": "116-globe-orbit.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "117",
+     "name": "Compass",
+     "note": "A compass with a gold needle: finding direction.",
+     "file": "117-globe-compass.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "118",
+     "name": "Latitudes",
+     "note": "A globe of five bands, the regions and the network.",
+     "file": "118-globe-latitudes.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "119",
+     "name": "Tilted axis",
+     "note": "The earth on its axis, the sun beside it.",
+     "file": "119-globe-tilted-axis.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "120",
+     "name": "Flat map",
+     "note": "A flat map with its grid and the sun on the horizon.",
+     "file": "120-globe-flat-map.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "faceted",
+   "name": "Faceted",
+   "note": "Low-poly and folded-paper forms: the sun cut into flat planes like a crystal or origami.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "121",
+     "name": "Low-poly sun",
+     "note": "The half sun cut into flat triangles of gold and laterite.",
+     "file": "121-faceted-low-poly-sun.svg",
+     "w": 120.0,
+     "h": 72.0,
+     "ground": null
+    },
+    {
+     "n": "122",
+     "name": "Origami",
+     "note": "A square folded into triangles, like paper.",
+     "file": "122-faceted-origami.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "123",
+     "name": "Crystal",
+     "note": "A cut gem: six outer facets around a table.",
+     "file": "123-faceted-crystal.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "124",
+     "name": "Folded ribbon",
+     "note": "The horizon as a ribbon folded twice, the sun above it.",
+     "file": "124-faceted-folded-ribbon.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "125",
+     "name": "Faceted leaf",
+     "note": "A leaf of folded planes.",
+     "file": "125-faceted-faceted-leaf.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": "dark"
+    },
+    {
+     "n": "126",
+     "name": "Paper plane",
+     "note": "Folded triangles moving forward.",
+     "file": "126-faceted-paper-plane.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "127",
+     "name": "Star facets",
+     "note": "An eight-pointed star, each point split light and dark.",
+     "file": "127-faceted-star-facets.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "128",
+     "name": "Faceted drop",
+     "note": "A drop made of planes: a resource seen from all sides.",
+     "file": "128-faceted-faceted-drop.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "129",
+     "name": "Mountain sunrise",
+     "note": "A faceted mountain with the sun behind it.",
+     "file": "129-faceted-mountain-sunrise.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "130",
+     "name": "Kite",
+     "note": "A diamond folded down its middle, gold over teal.",
+     "file": "130-faceted-kite.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "weave",
+   "name": "Weave",
+   "note": "Bands passing over and under each other: countries working together, held in one fabric.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "131",
+     "name": "Woven square",
+     "note": "Gold and teal strips woven over and under.",
+     "file": "131-weave-woven-square.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "132",
+     "name": "Braid",
+     "note": "Three strands twisted into one line.",
+     "file": "132-weave-braid.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "133",
+     "name": "Three rings",
+     "note": "Three rings linked so none can be taken away without freeing the others.",
+     "file": "133-weave-three-rings.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "134",
+     "name": "Endless knot",
+     "note": "Lines that cross and return: a knot with no ends.",
+     "file": "134-weave-endless-knot.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "135",
+     "name": "Basket",
+     "note": "Half rings crossed by spokes, like a basket.",
+     "file": "135-weave-basket.svg",
+     "w": 120.0,
+     "h": 66.0,
+     "ground": null
+    },
+    {
+     "n": "136",
+     "name": "Ribbon loop",
+     "note": "A ribbon tied in a loop.",
+     "file": "136-weave-ribbon-loop.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "137",
+     "name": "Plaid sun",
+     "note": "The half sun filled with crossing stripes, like cloth.",
+     "file": "137-weave-plaid-sun.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "138",
+     "name": "Thread",
+     "note": "One thread wound around four pegs: four regions joined.",
+     "file": "138-weave-thread.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "139",
+     "name": "Lattice",
+     "note": "A lattice of crossing lines inside a circle.",
+     "file": "139-weave-lattice.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "140",
+     "name": "Chain",
+     "note": "Four links in the regional colours, each holding the next.",
+     "file": "140-weave-chain.svg",
+     "w": 120.0,
+     "h": 72.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "hand",
+   "name": "Hand-drawn",
+   "note": "Drawn by hand: an ink sun, a brush circle, scribbles and hatching, warmer and less official.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "141",
+     "name": "Ink sun",
+     "note": "A sun outlined in ink and coloured in with a pink highlighter.",
+     "file": "141-hand-ink-sun.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "142",
+     "name": "Brush circle",
+     "note": "An open brush circle, thick in the middle of the stroke.",
+     "file": "142-hand-brush-circle.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "143",
+     "name": "Scribble",
+     "note": "The sun filled with a quick scribble.",
+     "file": "143-hand-scribble.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "144",
+     "name": "Crayon rays",
+     "note": "Wobbly rays drawn with a crayon.",
+     "file": "144-hand-crayon-rays.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "145",
+     "name": "Brush horizon",
+     "note": "One broad brush stroke and a dot of sun.",
+     "file": "145-hand-brush-horizon.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "146",
+     "name": "Wobbly rings",
+     "note": "Rings drawn freehand, none quite round.",
+     "file": "146-hand-wobbly-rings.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "147",
+     "name": "Torn paper",
+     "note": "A half sun torn from paper, its edge rough.",
+     "file": "147-hand-torn-paper.svg",
+     "w": 120.0,
+     "h": 66.0,
+     "ground": null
+    },
+    {
+     "n": "148",
+     "name": "Stamp print",
+     "note": "A printed blot of sun with gaps where the ink missed.",
+     "file": "148-hand-stamp-print.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "149",
+     "name": "Hatching",
+     "note": "The sun shaded with pen hatching.",
+     "file": "149-hand-hatching.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "150",
+     "name": "Doodle",
+     "note": "An outline sun drawn in one go, a dab of gold inside it.",
+     "file": "150-hand-doodle.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "arch",
+   "name": "Architectural",
+   "note": "The institution as a building: columns, arches, steps and a keystone.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "151",
+     "name": "Colonnade",
+     "note": "Five columns under the sun, which stands in for a pediment.",
+     "file": "151-arch-colonnade.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "152",
+     "name": "Gateway",
+     "note": "A tall plum archway with the sun showing through it.",
+     "file": "152-arch-gateway.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "153",
+     "name": "Stairway",
+     "note": "Steps climbing towards the sun.",
+     "file": "153-arch-stairway.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "154",
+     "name": "Pillars",
+     "note": "Four pillars of different heights, one for each region, under the sun.",
+     "file": "154-arch-pillars.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "155",
+     "name": "Bridge",
+     "note": "An arch bridge with its reflection completing a circle.",
+     "file": "155-arch-bridge.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "156",
+     "name": "Dome",
+     "note": "A dome on a drum, a classic civic building.",
+     "file": "156-arch-dome.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "157",
+     "name": "Fanlight",
+     "note": "An arched window whose glazing bars are the sun's rays.",
+     "file": "157-arch-fanlight.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "158",
+     "name": "Keystone",
+     "note": "An arch of stones, its keystone in gold.",
+     "file": "158-arch-keystone.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "159",
+     "name": "Skyline",
+     "note": "Buildings of different heights against a rising sun.",
+     "file": "159-arch-skyline.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "160",
+     "name": "Tower",
+     "note": "A tall tower casting a beam of light.",
+     "file": "160-arch-tower.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "network",
+   "name": "Constellation",
+   "note": "Nodes and links: the 22 countries as a network, a star map or a circuit.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "161",
+     "name": "Network",
+     "note": "Twenty-two nodes linked to their neighbours.",
+     "file": "161-network-network.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "162",
+     "name": "Star map",
+     "note": "Stars joined into the shape of the rising sun.",
+     "file": "162-network-star-map.svg",
+     "w": 120.0,
+     "h": 56.0,
+     "ground": null
+    },
+    {
+     "n": "163",
+     "name": "Hub and spokes",
+     "note": "A centre linked to 22 points: the group and its members.",
+     "file": "163-network-hub-and-spokes.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "164",
+     "name": "Mesh",
+     "note": "A triangular mesh in the shape of the sun.",
+     "file": "164-network-mesh.svg",
+     "w": 120.0,
+     "h": 60.0,
+     "ground": null
+    },
+    {
+     "n": "165",
+     "name": "Four clusters",
+     "note": "Four regional clusters, each joined to the others.",
+     "file": "165-network-four-clusters.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "166",
+     "name": "Circuit",
+     "note": "Circuit traces running out from a sun.",
+     "file": "166-network-circuit.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "167",
+     "name": "Molecule",
+     "note": "Six atoms bonded in a ring around a seventh.",
+     "file": "167-network-molecule.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "168",
+     "name": "Orbits",
+     "note": "Nodes on three orbits, like a small solar system.",
+     "file": "168-network-orbits.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "169",
+     "name": "Bridge of nodes",
+     "note": "Two groups of nodes, joined by one strong link.",
+     "file": "169-network-bridge-of-nodes.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "170",
+     "name": "Route",
+     "note": "A path picked out across a grid of points.",
+     "file": "170-network-route.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "gradient",
+   "name": "Gradient",
+   "note": "Light rather than shape: glowing orbs, a sunset fade and aurora ribbons.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "171",
+     "name": "Orb",
+     "note": "A glowing orb from gold to laterite.",
+     "file": "171-gradient-orb.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "172",
+     "name": "Sunset",
+     "note": "A sun fading from gold to laterite as it meets the horizon.",
+     "file": "172-gradient-sunset.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "173",
+     "name": "Aurora",
+     "note": "A ribbon of light from teal through blue to violet.",
+     "file": "173-gradient-aurora.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": null
+    },
+    {
+     "n": "174",
+     "name": "Glow",
+     "note": "A lavender sun with a cyan halo, drawn for dark grounds.",
+     "file": "174-gradient-glow.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": "dark"
+    },
+    {
+     "n": "175",
+     "name": "Diagonal tile",
+     "note": "An app tile running from teal to gold, a white sun on it.",
+     "file": "175-gradient-diagonal-tile.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": "own"
+    },
+    {
+     "n": "176",
+     "name": "Gradient rings",
+     "note": "Rings shading from dark to light.",
+     "file": "176-gradient-gradient-rings.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "177",
+     "name": "Dawn sky",
+     "note": "The sky lightening behind a dark sun.",
+     "file": "177-gradient-dawn-sky.svg",
+     "w": 120.0,
+     "h": 80.0,
+     "ground": "own"
+    },
+    {
+     "n": "178",
+     "name": "Colour fan",
+     "note": "A half wheel of colour from teal to gold to laterite.",
+     "file": "178-gradient-colour-fan.svg",
+     "w": 120.0,
+     "h": 62.0,
+     "ground": null
+    },
+    {
+     "n": "179",
+     "name": "Gradient drop",
+     "note": "A drop running from navy to teal.",
+     "file": "179-gradient-gradient-drop.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "180",
+     "name": "Overlap",
+     "note": "Four translucent circles, one for each region, overlapping in the middle.",
+     "file": "180-gradient-overlap.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "opart",
+   "name": "Op art",
+   "note": "Optical patterns: moiré, sunbursts and suns made only from changes in line weight.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "181",
+     "name": "Moiré",
+     "note": "Two sets of rings slightly apart, making ripples.",
+     "file": "181-opart-moiré.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "182",
+     "name": "Shifted stripes",
+     "note": "Stripes that step half a line inside the sun, so the sun is seen without being drawn.",
+     "file": "182-opart-shifted-stripes.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "183",
+     "name": "Turned stripes",
+     "note": "Horizontal stripes outside, vertical inside: a sun made only of direction.",
+     "file": "183-opart-turned-stripes.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "184",
+     "name": "Inverted halves",
+     "note": "A half-black, half-white square with the sun in the opposite colours.",
+     "file": "184-opart-inverted-halves.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "185",
+     "name": "Ripple",
+     "note": "Rings alternating thick and thin.",
+     "file": "185-opart-ripple.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "186",
+     "name": "Line weight",
+     "note": "Lines that thicken inside the sun, drawing it with weight alone.",
+     "file": "186-opart-line-weight.svg",
+     "w": 120.0,
+     "h": 72.0,
+     "ground": null
+    },
+    {
+     "n": "187",
+     "name": "Sunburst",
+     "note": "Black and white wedges turning around a gold centre.",
+     "file": "187-opart-sunburst.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "188",
+     "name": "Turning squares",
+     "note": "Squares inside squares, each turned a little further.",
+     "file": "188-opart-turning-squares.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "189",
+     "name": "Bullseye",
+     "note": "Concentric rings of the four regional colours.",
+     "file": "189-opart-bullseye.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "190",
+     "name": "Checked sun",
+     "note": "A chequerboard whose squares swap colour inside the sun.",
+     "file": "190-opart-checked-sun.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  },
+  {
+   "key": "pictogram",
+   "name": "Pictogram",
+   "note": "The energy itself: a derrick and a turbine, a pylon, solar panels, a platform at sea.",
+   "round": 2,
+   "logos": [
+    {
+     "n": "191",
+     "name": "Derrick and turbine",
+     "note": "An oil derrick beside a wind turbine: where the members are and where they are going.",
+     "file": "191-pictogram-derrick-and-turbine.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "192",
+     "name": "Pylon",
+     "note": "An electricity pylon under the sun.",
+     "file": "192-pictogram-pylon.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "193",
+     "name": "Solar array",
+     "note": "Three solar panels turned to the sun.",
+     "file": "193-pictogram-solar-array.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "194",
+     "name": "Barrel and leaf",
+     "note": "An oil barrel with a leaf growing from it.",
+     "file": "194-pictogram-barrel-and-leaf.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "195",
+     "name": "Turbine",
+     "note": "A single wind turbine, its blades turning.",
+     "file": "195-pictogram-turbine.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "196",
+     "name": "Plug",
+     "note": "A plug whose body is the sun.",
+     "file": "196-pictogram-plug.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "197",
+     "name": "Gas flame",
+     "note": "A gas flame inside a circle.",
+     "file": "197-pictogram-gas-flame.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "198",
+     "name": "Platform at sea",
+     "note": "An offshore platform standing over the waves.",
+     "file": "198-pictogram-platform-at-sea.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "199",
+     "name": "Charge",
+     "note": "A battery charging from the sun, three bars full.",
+     "file": "199-pictogram-charge.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    },
+    {
+     "n": "200",
+     "name": "Bulb",
+     "note": "A light bulb with the rising sun inside it.",
+     "file": "200-pictogram-bulb.svg",
+     "w": 120.0,
+     "h": 120.0,
+     "ground": null
+    }
+   ]
+  }
+ ]
+}

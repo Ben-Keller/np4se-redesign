@@ -694,6 +694,12 @@ for t in TOPIC.values():
     if items:
         route(t['url'], 'taxonomy.html', title=label_case(t['name']), nav='resources', description=f"Publications and events tagged {t['name']}.",
               tax=t, tax_kind='Topic', items=items)
+# The logo lab, a temporary page for v2 only: every variation drawn by tools/make_logo_lab.py.
+LOGO_LAB = ASSETS / 'img' / 'logo-lab' / 'logos.json'
+if DESIGN == 'v2' and LOGO_LAB.exists():
+    route('/logo-lab/', 'logo_lab.html', title='Logo lab', nav=None,
+          description='Two hundred variations on the NP4SE logo, for choosing a direction.',
+          lab=json.loads(LOGO_LAB.read_text(encoding='utf-8')))
 route('/404.html', '404.html', title='Page not found', nav=None, description='')
 
 # --------------------------------------------------------------------------- render
@@ -891,6 +897,8 @@ def copy_data_images():
 if __name__ == '__main__':
     render_all()
     copy_assets()
+    if DESIGN == 'v2' and LOGO_LAB.exists():   # the design panel's Logo tab reads the same list as the lab page
+        shutil.copy2(LOGO_LAB, OUT / 'assets' / 'img' / 'logo-lab' / 'logos.json')
     write_data_js()
     copy_data_images()
     n_redirects = write_host_files()

@@ -32,8 +32,10 @@ index them. Set `build_v2` to false to stop publishing it.
 
 Every v2 page has a *Design* button in its bottom-right corner. It opens a temporary panel for trying
 colours and typefaces on the real pages, so the direction can be chosen by looking at the site itself.
-The arrows at the top, or the arrow keys while the panel is open, step through thirteen presets; the
-tabs below them open each part of the look.
+Its first tab, Designs, holds five complete designs (see *Five designs* below), and its last, Logo, puts
+any of the logo lab's drawings in place of the mark. The arrows at the top, or the arrow keys while the
+panel is open, step through the designs on the Designs tab, the logos on the Logo tab and thirteen presets
+on the others. The colours and logo picked apply to whichever design is on.
 
 | Preset | Typefaces | Colours and where they go |
 |---|---|---|
@@ -51,7 +53,7 @@ tabs below them open each part of the look.
 | Laterite and Jost | Jost headings, Source Serif 4 text | Terracotta and dark brown on warm paper |
 | Blue bar | Instrument Sans | A blue header, a light blue bold block, a dark footer |
 
-**Colour.** Nine colour sets, or a palette built from one base colour: its harmony (where the second
+**Colour.** Fourteen colour sets (the last five are the palettes the designs were first drawn in), or a palette built from one base colour: its harmony (where the second
 colour, used for the rule, sits on the colour wheel), vividness, the temperature of the greys, the ground
 (white, paper, mist or dark) and the bold block (accent, deep, second colour, tint or ink). The builder
 keeps every pair of text and background colours readable, at 4.5:1 or better.
@@ -61,10 +63,15 @@ reversed logo on dark ones), the section rules, the thin lines, how photos are t
 black and white, duotone) and text contrast. Each colour can also be set by hand.
 
 **Type.** Fourteen pairs, or a typeface for each role (headings, running text, labels and navigation,
-figures and dates) from 21 typefaces in six kinds: grotesque, humanist and geometric sans, serif, slab
-serif and monospaced. Heading sizes come in four scales, from compact to dramatic. Text size and line
+figures and dates) from 30 typefaces in seven kinds: grotesque, humanist and geometric sans, serif, slab
+serif, monospaced and handwriting. Heading sizes come in four scales, from compact to dramatic. Text size and line
 spacing are set separately, as are the headings' weight, spacing and width and the labels' style
-(capitals, small capitals or plain).
+(capitals, small capitals or plain). On one of the designs, its own typefaces stay until the type is changed
+here or a preset with other typefaces is picked.
+
+**Logo.** The original mark, the five logos the designs were first drawn with, then all 200 from the logo
+lab by style, each shown on the page's background. The one picked replaces the mark in the header and
+footer of every page and design; Copy link adds `?logo=NNN`.
 
 *Shuffle* buttons draw a random look from the same options, which is a quick way to see the range.
 Whatever you choose stays on as you move between pages, in that browser only.
@@ -81,6 +88,53 @@ close to it. Using Avenir Next for real would mean buying a web licence from Mon
 previous site looked different on Windows. The panel itself is `v2/assets/js/look.js` and
 `v2/assets/css/look.css`; setting `design_panel: false` in `content/data/site.yaml` takes it off the
 pages, and the main design doesn't have it.
+
+## Five designs
+
+The Designs tab offers five designs that go further than type: each changes the structure of the pages as
+well, and each makes a different choice of typeface, shape, navigation, sections and photographs. Colour
+and the logo are not part of a design: every colour in `designs.css` is worked out from the palette in use,
+so the palette picked under Presets or Colour, and the logo picked under Logo, apply to all five, and
+switching designs keeps them.
+
+| | Canopy | Glass | Atelier | Field | Journal |
+|---|---|---|---|---|---|
+| Type | Wide display: Unbounded and DM Sans | Rounded sans: Nunito throughout | Didone and geometric: Bodoni Moda and Manrope | Slab and rounded sans: Bitter and Nunito Sans | Serif: Newsreader and Source Serif 4 |
+| Shape | Pills and circles | Frosted glass panels over a glow from the palette | Hairline double frames and arches | Very round, soft shadows | Square, hairline and double rules |
+| Navigation | Dock at the foot of the window | Clear over the home photo, glass on scroll | Menu button, full-screen overlay | Floating pill | Centred masthead |
+| Sections | Huge headlines in alternating bands | Glass cards | Split heads, title beside text | Rounded cards | Centred heads in small capitals, drop caps |
+| Photos | Capsule crops | Vivid, with a glow | Arched, soft pastel | Warm, round corners | Warm sepia |
+| First palette (under Colour) | Canopy forest | Glass aurora | Atelier blush | Field sand | Journal paper |
+| First logo (under Logo) | 125 Faceted leaf | 174 Glow | 152 Gateway | 098 Sun and leaf | 009 Journal |
+
+On phones and tablets every design uses the menu button; the overlay, dock and pill are for wide windows.
+
+A design is set as `data-design` on the page and kept in the browser like the look and logo; Copy link adds
+`?design=...` (with `look=` and `logo=` when they are set), so
+`https://ben-keller.github.io/np4se-redesign/v2/?design=journal` opens the Journal design for anyone, in
+the default colours and mark. Reset goes back to the plain v2. The rules are in `v2/assets/css/designs.css`,
+one block per design, and the list the panel shows is at the top of the designs section in
+`v2/assets/js/look.js`. The designs hide the sunrise intro, and so does any logo other than the mark.
+
+## Logo lab
+
+`/logo-lab/` (on GitHub Pages, https://ben-keller.github.io/np4se-redesign/v2/logo-lab/) is a temporary
+page with 200 variations on the logo, twenty styles of ten drawn in two rounds. Round one: Deco sun, Solid
+horizon, Radiant, Ring of 22, Monogram, Wordmark, Emblem, Mosaic, Contour and Transition. Round two:
+Isometric, Globe, Faceted, Weave, Hand-drawn, Architectural, Constellation, Gradient, Op art and Pictogram.
+It switches the backgrounds behind them and
+shows them at header size, and each one can be downloaded as SVG. *Use this logo* puts one in place of the
+mark everywhere, as the panel's Logo tab does, and the Logo tab links here.
+
+`tools/make_logo_lab.py` draws them all from simple shapes (no fonts) into `assets/img/logo-lab/`, with
+the list the page and the Logo tab read in `logos.json` (the build copies it next to the drawings). Change a drawing there and run it again:
+
+```bash
+python3 tools/make_logo_lab.py
+```
+
+The page is built for v2 only and only while `assets/img/logo-lab/logos.json` exists, so deleting that
+folder removes it, and the Logo tab then has nothing to offer.
 
 ## Covers
 
@@ -104,6 +158,8 @@ redraw them all.
 - `v2/assets/css/v2.css` is the whole stylesheet for this design. Its first block holds the look: colours,
   typefaces, sizes and the other variables the design panel changes. The second holds what stays the same
   in every look: the brand and map colours, layout sizes and easing.
+- `v2/assets/css/designs.css` holds the five designs, each scoped to `html[data-design="..."]`; it only
+  loads with the design panel.
 - `assets/js/site.js` is shared. The v2 base template sets `window.NP_CFG` to point the count-ups at its
   own figures and add its blocks to the scroll animations.
 - Headings that come from the content in title case (the workstreams, the spotlight titles) are shown in
