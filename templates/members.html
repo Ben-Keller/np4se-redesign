@@ -52,7 +52,7 @@
         <h2><span>Established producer peers</span><span class="num">{{ peers|length }}</span></h2>
         <ul>{% for m in peers|sort(attribute='name') %}<li><span class="nolink" data-name="{{ m.name }}"><span>{{ m.name }}</span><small>Peer</small></span></li>{% endfor %}</ul>
       </div>
-      <p class="small roster-note">* {{ stage_note_text }} {% for m in members if m.role == 'former' %}<a href="{{ m.url }}">{{ m.name }}</a> is a former member.{% endfor %}</p>
+      <p class="small roster-note">* {{ stage_note_text }} {% set fm = members|selectattr('role', 'equalto', 'former')|sort(attribute='name')|list %}{% if fm %}Former members: {% for m in fm %}<a href="{{ m.url }}">{{ m.name }}</a>{{ ', ' if not loop.last else '.' }}{% endfor %}{% endif %}</p>
     </div>
   </div>
 </section>

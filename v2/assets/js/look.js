@@ -12,7 +12,7 @@
    data-logo on <html>, kept in this browser and shared as ?logo=NNN. Reset goes back to the plain v2. */
 (function () {
   'use strict';
-  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab', DKEY = 'np-design', LKEY = 'np-logo';
+  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo';
   var BASE = (document.querySelector('meta[name="np:base"]') || {}).content || '/';
   var SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
   var SERIF = 'Georgia,"Times New Roman",serif';
@@ -266,6 +266,19 @@
     return out;
   }
   var PSTATES = PRESETS.map(fromPreset);
+  /* ---------- the shortlist: the original and the combinations leading so far, each a design and a look ---------- */
+  var SHORT = [
+    { id: 'original', name: 'Original', design: null, look: PSTATES[0], colours: 'NP4SE blue', type: 'Hanken Grotesk throughout',
+      note: 'The plain v2 as it was built: NP4SE blue, Hanken Grotesk and the original mark.' },
+    { id: 'logo-serif', name: 'Logo colours with Serif and Plex', design: null, look: fromPreset({ colours: 'logo', type: 'serifplex' }), colours: 'Logo colours: navy, teal and gold', type: 'Source Serif 4 and IBM Plex Sans',
+      note: 'The plain v2 in the logo\u2019s navy, teal and gold, with Source Serif 4 headings over IBM Plex Sans.' },
+    { id: 'logo-hanken', name: 'Logo colours with Hanken', design: null, look: fromPreset({ colours: 'logo', type: 'hanken' }), colours: 'Logo colours: navy, teal and gold', type: 'Hanken Grotesk throughout',
+      note: 'The plain v2 in the logo\u2019s navy, teal and gold, with Hanken Grotesk throughout.' },
+    { id: 'glass-blue', name: 'Glass in NP4SE blue', design: 'glass', look: fromPreset(PRESETS[1]), colours: 'NP4SE blue', type: 'Source Serif 4 and IBM Plex Sans',
+      note: 'The Glass design in NP4SE blue, with Source Serif 4 headings over IBM Plex Sans.' },
+    { id: 'glass-logo', name: 'Glass in logo colours', design: 'glass', look: fromPreset({ colours: 'logo', type: 'serifplex' }), colours: 'Logo colours: navy, teal and gold', type: 'Source Serif 4 and IBM Plex Sans',
+      note: 'The Glass design in the logo\u2019s navy, teal and gold, with Source Serif 4 headings over IBM Plex Sans.' }
+  ];
   function presetOf(s) { for (var i = 0; i < PSTATES.length; i++) if (same(s, PSTATES[i])) return PRESETS[i]; return null; }
   function isDefault(s) { return !s || same(s, PSTATES[0]); }
 
@@ -472,7 +485,7 @@
     if (!/^\d{3}$/.test(fromUrl.logo) || fromUrl.logo === '001') setLogo(null);
     else withLogos(function (list) { var lg = logoByN(list, fromUrl.logo); if (lg) setLogo(lg); });
   }
-  window.NP_LOOK = { designs: DESIGNS, vars: vars, presets: PRESETS, fromPreset: fromPreset, build: build, clean: clean, scopedCss: scopedCss, guessBuilder: guessBuilder, contrast: contrast,
+  window.NP_LOOK = { shortlist: SHORT, designs: DESIGNS, vars: vars, presets: PRESETS, fromPreset: fromPreset, build: build, clean: clean, scopedCss: scopedCss, guessBuilder: guessBuilder, contrast: contrast,
     logo: function () { return logo; }, setLogo: function (lg) { setLogo(lg); } };   /* for checks, the console and the logo lab page */
 
   /* ---------- random looks, from the same options ---------- */
@@ -544,9 +557,23 @@
       '<button type="button" data-step="1" aria-label="Next preset">' + ICON.next + '</button></div>' +
       '<p class="lk-note" data-out="note"></p>' +
       '<div class="lk-tabs" role="tablist" aria-label="Parts of the design panel">' +
-      [['designs', 'Designs'], ['presets', 'Presets'], ['colour', 'Colour'], ['type', 'Type'], ['logo', 'Logo']].map(function (t) {
+      [['shortlist', 'Shortlist'], ['designs', 'Designs'], ['presets', 'Presets'], ['colour', 'Colour'], ['type', 'Type'], ['logo', 'Logo']].map(function (t) {
         return '<button type="button" role="tab" id="lk-tab-' + t[0] + '" aria-controls="lk-pane-' + t[0] + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div></div><div class="lk-body">';
+
+    /* shortlist */
+    html += '<div class="lk-pane" role="tabpanel" id="lk-pane-shortlist" aria-labelledby="lk-tab-shortlist" data-pane="shortlist" hidden>' +
+      '<p class="lk-intro">The original and the combinations leading so far. Each one sets the design, colours and type together, with the original mark; the other tabs then adjust it.</p>' +
+      '<div class="lk-sec"><div class="lk-des">';
+    SHORT.forEach(function (o) {
+      var c = o.look.c, t = o.look.t;
+      html += '<button type="button" class="lk-dc" data-short="' + o.id + '"><span class="lk-dm lk-sm" style="background:' + c.bg + ';color:' + c.head + '">' +
+        '<span class="lk-aa" data-font="' + t.head + '" style="font-weight:' + t.weight + '">Aa</span>' + sw([c.accent, c.block, c.rule]) + '</span>' +
+        '<span class="lk-dt"><b>' + esc(o.name) + '</b><span class="lk-dn">' + esc(o.note) + '</span><span class="lk-dl">' +
+        [['Design', o.design ? designOf(o.design).name : 'Plain v2'], ['Colours', o.colours], ['Type', o.type]].map(function (r) { return '<span><i>' + r[0] + '</i>' + esc(r[1]) + '</span>'; }).join('') +
+        '</span></span></button>';
+    });
+    html += '</div></div></div>';
 
     /* designs */
     html += '<div class="lk-pane" role="tabpanel" id="lk-pane-designs" aria-labelledby="lk-tab-designs" data-pane="designs" hidden>' +
@@ -654,6 +681,7 @@
     }
     function fontsFor(name) {
       if (name === 'logo') fillLogos();
+      if (name === 'shortlist') SHORT.forEach(function (o) { loadFont(o.look.t.head); });
       if (name === 'designs') DESIGNS.forEach(function (d) { loadFont(d.head); });
       if (name === 'presets') PSTATES.forEach(function (st) { loadFont(st.t.head); });
       if (name === 'type') Object.keys(TYPE).forEach(function (id) { var t = typeSet(id); [t.head, t.body, t.ui, t.fig].forEach(loadFont); });
@@ -665,9 +693,9 @@
       try { localStorage.setItem(TAB, name); } catch (e) { /* fine */ }
       if (!p.hidden) fontsFor(name);
     }
-    var first = 'designs';
-    try { first = localStorage.getItem(TAB) || 'designs'; } catch (e) { /* fine */ }
-    tab(/^(designs|presets|colour|type|logo)$/.test(first) ? first : 'designs');
+    var first = 'shortlist';
+    try { first = localStorage.getItem(TAB) || 'shortlist'; } catch (e) { /* fine */ }
+    tab(/^(shortlist|designs|presets|colour|type|logo)$/.test(first) ? first : 'shortlist');
 
     function open(v) {
       p.hidden = !v; toggle.setAttribute('aria-expanded', String(v)); toggle.classList.toggle('on', v);
@@ -681,6 +709,14 @@
     toggle.addEventListener('click', function () { open(p.hidden); });
     function onTab(name) { var on = p.querySelector('[data-tab][aria-selected="true"]'); return !!on && on.getAttribute('data-tab') === name; }
     function step(d) {
+      if (onTab('shortlist')) {
+        var at = SHORT.indexOf(shortOf());
+        if (at < 0) at = d > 0 ? -1 : 0;
+        pickShort(SHORT[(at + d + SHORT.length) % SHORT.length]);
+        var sel = p.querySelector('[data-short][aria-pressed="true"]');
+        if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: 'nearest' });
+        return;
+      }
       if (onTab('logo')) {
         withLogos(function (list) {
           var ids = [null].concat(list.filter(function (x) { return x.n !== '001'; })), i = 0;
@@ -712,6 +748,7 @@
       if (!b || !p.contains(b)) return;
       var v = b.getAttribute('data-v'), s = copy(current());
       if (b.hasAttribute('data-tab')) { tab(b.getAttribute('data-tab')); render(); }
+      else if (b.hasAttribute('data-short')) { for (var j = 0; j < SHORT.length; j++) if (SHORT[j].id === b.getAttribute('data-short')) pickShort(SHORT[j]); }
       else if (b.hasAttribute('data-design')) pickDesign(b.getAttribute('data-design') || null);
       else if (b.hasAttribute('data-logo')) { var n = b.getAttribute('data-logo'); withLogos(function (list) { setLogo(n ? logoByN(list, n) : null); say(n ? 'Logo ' + n + ' on every page.' : 'The original mark.'); }); }
       else if (b.hasAttribute('data-step')) step(+b.getAttribute('data-step'));
@@ -763,6 +800,15 @@
     render();
   }
 
+  function shortOf() {   /* the shortlisted combination on show, if it is one */
+    for (var i = 0; i < SHORT.length; i++) if (SHORT[i].design === design && same(current(), SHORT[i].look) && !logo) return SHORT[i];
+    return null;
+  }
+  function pickShort(o) {
+    applyDesign(o.design); saveDesign(design); applyLogo(null); saveLogo(null);
+    set(copy(o.look));
+    say(o.name + '.');
+  }
   function pickDesign(id) {   /* the colours, logo and any type chosen stay as they are */
     applyDesign(id); saveDesign(design);
     apply(state); render();
@@ -819,8 +865,12 @@
     var out = function (n) { return p.querySelector('[data-out="' + n + '"]'); };
     var press = function (sel, on) { Array.prototype.forEach.call(p.querySelectorAll(sel), function (b) { b.setAttribute('aria-pressed', String(on(b))); }); };
     var d = designOf(design), tabOn = p.querySelector('[data-tab][aria-selected="true"]'), desTab = !!tabOn && tabOn.getAttribute('data-tab') === 'designs';
-    var logoTab = !!tabOn && tabOn.getAttribute('data-tab') === 'logo';
-    if (logoTab) {
+    var logoTab = !!tabOn && tabOn.getAttribute('data-tab') === 'logo', shortTab = !!tabOn && tabOn.getAttribute('data-tab') === 'shortlist', so = shortOf();
+    if (shortTab) {
+      out('name').textContent = so ? so.name : 'A combination of your own';
+      out('count').textContent = so ? (SHORT.indexOf(so) + 1) + ' of ' + SHORT.length : 'not on the shortlist';
+      out('note').textContent = so ? so.note : 'Pick one below to go back to a shortlisted combination.';
+    } else if (logoTab) {
       out('name').textContent = logo ? logo.n + ' ' + logo.name : 'The original mark';
       out('count').textContent = 'logo';
       out('note').textContent = logo ? 'In the header and footer of every page and design. The arrows step through all 200.' : 'The NP4SE mark, as on the plain v2. Pick any logo below to try it in its place.';
@@ -833,6 +883,7 @@
       out('count').textContent = pr ? (PRESETS.indexOf(pr) + 1) + ' of ' + PRESETS.length : 'not a preset';
       out('note').textContent = pr ? pr.note : 'A combination of your own. Copy link shares it; a preset starts again from one of the set looks.';
     }
+    press('[data-short]', function (b) { return !!so && b.getAttribute('data-short') === so.id; });
     press('[data-design]', function (b) { return (b.getAttribute('data-design') || null) === design; });
     press('[data-logo]', function (b) { return (b.getAttribute('data-logo') || null) === (logo ? logo.n : null); });
     press('[data-preset]', function (b) { return !!pr && b.getAttribute('data-preset') === pr.id; });

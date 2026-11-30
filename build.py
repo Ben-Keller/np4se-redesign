@@ -160,6 +160,18 @@ BY_SLUG = {m['slug']: m for m in MEMBERS}
 N_COUNTRIES = len(ACTIVE)
 N_MEMBERS = sum(m['role'] == 'member' for m in ACTIVE)
 N_OBSERVERS = sum(m['role'] == 'observer' for m in ACTIVE)
+# "{countries}" in the site and page copy is the number of member and observer countries, so the copy
+# follows members.yaml instead of repeating a figure that goes out of date.
+def fill_counts(x):
+    if isinstance(x, str): return x.replace('{countries}', str(N_COUNTRIES))
+    if isinstance(x, list): return [fill_counts(v) for v in x]
+    if isinstance(x, dict): return {k: fill_counts(v) for k, v in x.items()}
+    return x
+SITE.update(fill_counts(SITE)); PAGES.update(fill_counts(PAGES))
+# the secondary logo's ring: one dot per member and observer country (tools/make_ring.py draws the brand files)
+sys.path.insert(0, str(ROOT / 'tools'))
+from make_ring import ring_dots
+RING = ring_dots(MEMB['members'])
 
 # --------------------------------------------------------------------------- themes & topics
 THEME = {}
@@ -625,7 +637,7 @@ FORM_SUBJECTS = {'contact': 'Enquiry from the website', 'membership': 'Membershi
                  'sponsorship': 'Sponsorship enquiry', 'partnership': 'Partnership enquiry',
                  'subscribe': 'Subscribe to updates', 'unsubscribe': 'Unsubscribe from updates'}
 
-env.globals.update(site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, PUBS=PUBS, EVENTS=EVENTS, THEME=THEME, VOICES=VOICES, SPOTLIGHTS=SPOTLIGHTS, regions=REGIONS, members=MEMBERS, active=ACTIVE, peers=PEERS, themes=THEME, topics=TOPIC,
+env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, PUBS=PUBS, EVENTS=EVENTS, THEME=THEME, VOICES=VOICES, SPOTLIGHTS=SPOTLIGHTS, regions=REGIONS, members=MEMBERS, active=ACTIVE, peers=PEERS, themes=THEME, topics=TOPIC,
                    photo=photo, dims=dims, preview=PREVIEW, year=TODAY.year, N_COUNTRIES=N_COUNTRIES,
                    N_MEMBERS=N_MEMBERS, N_OBSERVERS=N_OBSERVERS, STAGE_COLOURS=STAGE_COLOURS, HEX=HEX, INK=INK,
                    country_options=COUNTRY_OPTIONS, role_label=ROLE_LABEL, related=related, item_by_ref=item_by_ref,

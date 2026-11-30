@@ -14,8 +14,8 @@ design_panel: true
 # Production builds (and so the deploy workflow) also build the v2 design into /v2/ next to the main
 # one, so the two can be compared on the same address. Set this to false to stop publishing v2.
 build_v2: true
-description: NP4SE is a South-South group of 22 countries new to oil and gas, looking for a path to prosperity while protecting the environment.
-tagline: A collaborative network of governments from 22 countries helping each other navigate their new petroleum sector and achieve a just transition.
+description: NP4SE is a South-South group of {countries} countries new to oil and gas, looking for a path to prosperity in a changing energy world.
+tagline: A collaborative network of governments from {countries} countries helping each other navigate their new petroleum sector and achieve a just transition.
 og_image: /assets/img/og-image.jpg
 
 charity:

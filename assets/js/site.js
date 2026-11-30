@@ -649,7 +649,7 @@
   if (!W || !D) return;
   var NS = 'http://www.w3.org/2000/svg';
   var ROLE = { member: 'Member', observer: 'Observer', peer: 'Established producer peer', former: 'Former member' };
-  var LBL = { 'Bahamas': [8, -3], 'Barbados': [8, 4], 'Belize': [-8, 4, 'end'], 'Guyana': [-8, -3, 'end'], 'Suriname': [8, 9], 'Uruguay': [8, 4], 'Ghana': [4, 14], 'Guinea': [-8, -4, 'end'], 'Liberia': [-8, 9, 'end'], 'Mauritania': [-8, -2, 'end'], 'Senegal': [-8, 3, 'end'], 'Sierra Leone': [-8, 4, 'end'], 'DR Congo': [7, 13], 'Mozambique': [8, 4], 'Namibia': [-8, 4, 'end'], 'S\u00e3o Tom\u00e9 e Pr\u00edncipe': [-8, 5, 'end'], 'Somalia': [8, 4], 'Tanzania': [8, 5], 'Uganda': [-7, -6, 'end'], 'Lebanon': [8, 4], 'Papua New Guinea': [8, 4], 'Timor-Leste': [-8, 12, 'end'], 'Angola': [-8, 10, 'end'], 'Brazil': [8, 4], 'Indonesia': [-8, -5, 'end'], 'Norway': [8, 4] };
+  var LBL = { 'Bahamas': [8, -3], 'Barbados': [8, 4], 'Belize': [-8, 4, 'end'], 'Guyana': [-8, -3, 'end'], 'Suriname': [8, 9], 'Uruguay': [8, 4], 'Ghana': [4, 14], 'Guinea': [-8, -1, 'end'], 'Liberia': [-8, 8, 'end'], 'Mauritania': [-8, -5, 'end'], 'Senegal': [-8, -6, 'end'], 'The Gambia': [-8, 2, 'end'], 'Sierra Leone': [-8, 5, 'end'], 'Falkland Islands': [8, 4], 'Mozambique': [8, 4], 'Namibia': [-8, 4, 'end'], 'S\u00e3o Tom\u00e9 e Pr\u00edncipe': [-8, 5, 'end'], 'Kenya': [8, 4], 'Somalia': [8, 4], 'Tanzania': [8, 5], 'Uganda': [-7, -6, 'end'], 'Lebanon': [8, 4], 'Papua New Guinea': [8, 4], 'Timor-Leste': [-8, 12, 'end'], 'Angola': [-8, 10, 'end'], 'Brazil': [8, 4], 'Indonesia': [-8, -5, 'end'], 'Norway': [8, 4] };
   var M = D.members, R = D.regions, byName = {}, byAtlas = {}, bySlug = {};
   M.forEach(function (m) { byName[m.n] = m; if (m.id) byAtlas[m.id] = m; bySlug[m.s] = m; });
   var uid = 0;

@@ -32,10 +32,21 @@ index them. Set `build_v2` to false to stop publishing it.
 
 Every v2 page has a *Design* button in its bottom-right corner. It opens a temporary panel for trying
 colours and typefaces on the real pages, so the direction can be chosen by looking at the site itself.
-Its first tab, Designs, holds five complete designs (see *Five designs* below), and its last, Logo, puts
-any of the logo lab's drawings in place of the mark. The arrows at the top, or the arrow keys while the
-panel is open, step through the designs on the Designs tab, the logos on the Logo tab and thirteen presets
-on the others. The colours and logo picked apply to whichever design is on.
+It opens on the Shortlist: the original and the combinations leading so far, each setting the design,
+colours and type together. They are the `SHORT` list near the top of `v2/assets/js/look.js`:
+
+| Shortlist | Design | Colours | Type |
+|---|---|---|---|
+| Original | Plain v2 | NP4SE blue | Hanken Grotesk |
+| Logo colours with Serif and Plex | Plain v2 | Logo colours | Source Serif 4 and IBM Plex Sans |
+| Logo colours with Hanken | Plain v2 | Logo colours | Hanken Grotesk |
+| Glass in NP4SE blue | Glass | NP4SE blue | Source Serif 4 and IBM Plex Sans |
+| Glass in logo colours | Glass | Logo colours | Source Serif 4 and IBM Plex Sans |
+
+The next tab, Designs, holds five complete designs (see *Five designs* below), and the last, Logo, puts any
+of the logo lab's drawings in place of the mark. The arrows at the top, or the arrow keys while the panel
+is open, step through the shortlist, the designs and the logos on their tabs and thirteen presets on the
+others. The colours and logo picked apply to whichever design is on.
 
 | Preset | Typefaces | Colours and where they go |
 |---|---|---|

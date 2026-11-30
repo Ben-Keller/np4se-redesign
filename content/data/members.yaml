@@ -58,6 +58,20 @@ members:
   has_legacy_page: false
   photo: null
   photo_caption: null
+- name: Falkland Islands
+  slug: falkland-islands
+  region: car
+  role: member
+  stage: Development of significant discoveries
+  legacy_production: false
+  atlas_id: '238'
+  capital: Stanley
+  lon: -57.85
+  lat: -51.69
+  banner: null
+  has_legacy_page: false
+  photo: null
+  photo_caption: null
 - name: Guyana
   slug: guyana
   region: car
@@ -98,6 +112,20 @@ members:
   lat: -34.9
   banner: null
   has_legacy_page: true
+  photo: null
+  photo_caption: null
+- name: The Gambia
+  slug: the-gambia
+  region: wa
+  role: member
+  stage: Frontier
+  legacy_production: false
+  atlas_id: '270'
+  capital: Banjul
+  lon: -16.58
+  lat: 13.45
+  banner: null
+  has_legacy_page: false
   photo: null
   photo_caption: null
 - name: Ghana
@@ -187,14 +215,28 @@ members:
 - name: DR Congo
   slug: democratic-republic-of-congo
   region: ces
-  role: member
-  stage: Frontier
+  role: former
+  stage: ''
   legacy_production: false
   atlas_id: '180'
   capital: Kinshasa
   lon: 15.31
   lat: -4.32
   banner: null
+  has_legacy_page: true
+  photo: null
+  photo_caption: null
+- name: Kenya
+  slug: kenya
+  region: ces
+  role: member
+  stage: Development of significant discoveries
+  legacy_production: false
+  atlas_id: '404'
+  capital: Nairobi
+  lon: 36.82
+  lat: -1.29
+  banner: /assets/img/wp/2021-01-vm-kenya-1980x1485.webp
   has_legacy_page: true
   photo: null
   photo_caption: null
@@ -324,17 +366,56 @@ members:
   has_legacy_page: true
   photo: /assets/img/photos/timor-coast.webp
   photo_caption: Adara, Timor-Leste
-- name: Kenya
-  slug: kenya
+- name: Dominican Republic
+  slug: dominican-republic
+  region: car
+  role: former
+  stage: ''
+  atlas_id: '214'
+  capital: Santo Domingo
+  lon: -69.93
+  lat: 18.49
+  banner: null
+  has_legacy_page: false
+  photo: null
+  photo_caption: null
+- name: Madagascar
+  slug: madagascar
   region: ces
   role: former
   stage: ''
-  atlas_id: '404'
-  capital: Nairobi
-  lon: 36.82
-  lat: -1.29
-  banner: /assets/img/wp/2021-01-vm-kenya-1980x1485.webp
-  has_legacy_page: true
+  atlas_id: '450'
+  capital: Antananarivo
+  lon: 47.52
+  lat: -18.88
+  banner: null
+  has_legacy_page: false
+  photo: null
+  photo_caption: null
+- name: South Sudan
+  slug: south-sudan
+  region: ces
+  role: former
+  stage: ''
+  atlas_id: '728'
+  capital: Juba
+  lon: 31.58
+  lat: 4.85
+  banner: null
+  has_legacy_page: false
+  photo: null
+  photo_caption: null
+- name: Sudan
+  slug: sudan
+  region: ces
+  role: former
+  stage: ''
+  atlas_id: '729'
+  capital: Khartoum
+  lon: 32.53
+  lat: 15.5
+  banner: null
+  has_legacy_page: false
   photo: null
   photo_caption: null
 peers:

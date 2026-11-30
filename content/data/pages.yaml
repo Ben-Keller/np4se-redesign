@@ -1,6 +1,6 @@
 home:
   hero_title: New Producers for Sustainable Energy
-  hero_lead: A collaborative network of governments from 22 countries helping each other navigate their new petroleum sector and achieve a just transition.
+  hero_lead: A collaborative network of governments from {countries} countries helping each other navigate their new petroleum sector and achieve a just transition.
   helping:
     title: Governments helping each other
     paragraphs:
@@ -12,7 +12,7 @@ home:
   members:
     title: Member Countries
     paragraphs:
-    - We are a network of over 1,000 government officials from 22 countries, and benefit from the participation of experts, industry and members of civil society in our discussions.
+    - We are a network of more than 900 government officials from {countries} countries, and benefit from the participation of experts, industry and members of civil society in our discussions.
     - We welcome new member countries from emerging oil and gas provinces and value contributions from established producers.
     - Click on a country’s name to see the site’s related resources.
   highlights:
@@ -22,8 +22,11 @@ home:
   - field-development-plans-a-handbook-for-government-officials
   - minimising-greenhouse-gas-emissions-in-the-petroleum-sector-the-opportunity-for-emerging-producers
   hero_heading: New Producers for <em>Sustainable Energy</em>
+  why:
+    title: Why work with new oil and gas producers?
+    text: Many of our members are deciding whether and how to develop petroleum resources at a time of deep uncertainty about future demand. These decisions will be made with or without us. We help governments make them with a clear view of the trade-offs and risks, including climate commitments, stranded assets and petroleum dependence, learning from the mistakes of the past.
   stats:
-  - value: 1,000
+  - value: '900'
     suffix: +
     text: government officials in the network
   - value: '73'
@@ -41,8 +44,8 @@ home:
 how:
   banner: /assets/img/wp/2021-01-dsc00105-e1609946208850.webp
   mission_title: Our mission
-  mission: Empowering emerging producers in the Global South to secure equitable development and navigate a just energy transition through a unique, producer-led model.
-  mission_text: We help our countries achieve better technical and economic outcomes from the petroleum sector, ensuring that resource development serves as a bridge to a sustainable future rather than a barrier.
+  mission: A path to prosperity in a changing energy world.
+  mission_text: We help our countries get better technical and economic outcomes from the petroleum sector and design policies that hold up through the energy transition, so that these finite resources become a stepping stone to sustainable long-term growth rather than a barrier to it.
   mission_images:
   - /assets/img/wp/2023-12-ghanaa-1200x800.webp
   - /assets/img/wp/2021-01-img-1076.webp
