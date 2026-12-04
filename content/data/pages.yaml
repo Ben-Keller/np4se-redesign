@@ -94,7 +94,7 @@ how:
   - title: Fit for purpose
     text: Our recommendations are focused on appropriate practice, which is fit-for-purpose, produces rapid results and makes incremental improvements to governance.
   - title: Sustainable
-    text: We want our member countries to protect their environment and forge diversified, sustainable economies.
+    text: We help member countries clarify the role of oil and gas in line with their national environmental goals, cut the sector's emissions at home and build diversified economies.
   - title: Accountable
     text: By increasing knowledge of all stakeholders, we support accountability and more realistic expectations regarding the windfalls from the sector.
   history:
@@ -260,36 +260,6 @@ impact:
   - '92% Quality rating: Almost all members rate our training as “High” or “Very High” value.'
   - In 2024, NP4SE member governments began contributing membership dues. In a landscape of competing priorities and limited budgets, our member countries chosing to dedicate national resources to NP4SE is the clearest evidence of the network’s high utility and long-term relevance to national development.
   spotlights:
-  - title: Guyana – Getting Ready for First Oil
-    country: Guyana
-    sections:
-    - label: The Challenge
-      text: In 2019, with "First Oil" fast approaching, Guyana faced the daunting task of regulating a world-class petroleum sector using outdated 1986 laws that did not sufficiently protect the State’s interests. The government needed to rapidly bridge gaps across capacity, institutional, and legislative frameworks before production started.
-    - label: The Intervention
-      text: NP4SE (as NPG) facilitated a critical inter-agency workshop, which also included existing technical assistance providers. The workshop focused on dismantling information asymmetries—such as the fact that the revenue authority lacked access to the joint operating agreements necessary for cost audits.
-    - label: The Impact
-      text: This session resulted in a comprehensive "Landscape Map of Immediate Actions," which clearly defined the technical, financial, and environmental tasks required of every government agency. By identifying support resources like the NPG Helpdesk and peer-to-peer exchanges with Ghana and Uganda, Guyana was able to enter its production phase with a coordinated roadmap for cost recovery, crude valuation, and environmental stewardship.
-    source_image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-12-37-34-pm.webp
-    photo: /assets/img/wp/2021-01-img-8669-scaled-e1609934806874-1980x1079.webp
-    photo_caption: Guyana
-    countries:
-    - Guyana
-  - title: Breaking the Policy Silos
-    country: Suriname, Somalia
-    sections:
-    - label: The Problem
-      text: Governments often operate in silos. For example, before our training & workshops on <a href="/event/aligning-national-climate-and-energy-policies-and-strategies/">Aligning Goals</a>, officials from Suriname and Somalia identified "limited coordination" and a lack of "awareness/alignment" between leading institutions as a primary barrier to a realistic national strategy.
-    - label: The Outcome after our intervention
-      list:
-      - '100% Coordination breakthrough: Every participant surveyed reported that the course helped them identify new, specific points for inter-agency coordination within their government.'
-      - Understanding of the intersection of petroleum, national development goals, and NDCs shifted from a baseline of "Some" to "High" or "Very High".
-      - Participants gave a nearly perfect score when asked if the learning would directly impact their work performance, indicating a high level of practical utility.
-    source_image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-12-43-26-pm.webp
-    photo: /assets/img/wp/2020-11-frame-05-10-2020-11-11-06.webp
-    photo_caption: ''
-    countries:
-    - Suriname
-    - Somalia
   - title: Uganda – Turning Climate Law into Action
     country: Uganda
     sections:
@@ -318,6 +288,36 @@ impact:
     photo_caption: Paramaribo, Suriname
     countries:
     - Suriname
+  - title: Breaking the Policy Silos
+    country: Suriname, Somalia
+    sections:
+    - label: The Problem
+      text: Governments often operate in silos. For example, before our training & workshops on <a href="/event/aligning-national-climate-and-energy-policies-and-strategies/">Aligning Goals</a>, officials from Suriname and Somalia identified "limited coordination" and a lack of "awareness/alignment" between leading institutions as a primary barrier to a realistic national strategy.
+    - label: The Outcome after our intervention
+      list:
+      - '100% Coordination breakthrough: Every participant surveyed reported that the course helped them identify new, specific points for inter-agency coordination within their government.'
+      - Understanding of the intersection of petroleum, national development goals, and NDCs shifted from a baseline of "Some" to "High" or "Very High".
+      - Participants gave a nearly perfect score when asked if the learning would directly impact their work performance, indicating a high level of practical utility.
+    source_image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-12-43-26-pm.webp
+    photo: /assets/img/wp/2020-11-frame-05-10-2020-11-11-06.webp
+    photo_caption: ''
+    countries:
+    - Suriname
+    - Somalia
+  - title: Guyana – Getting Ready for First Oil
+    country: Guyana
+    sections:
+    - label: The Challenge
+      text: In 2019, with "First Oil" fast approaching, Guyana faced the daunting task of regulating a world-class petroleum sector using outdated 1986 laws that did not sufficiently protect the State’s interests. The government needed to rapidly bridge gaps across capacity, institutional, and legislative frameworks before production started.
+    - label: The Intervention
+      text: NP4SE (as NPG) facilitated a critical inter-agency workshop, which also included existing technical assistance providers. The workshop focused on dismantling information asymmetries—such as the fact that the revenue authority lacked access to the joint operating agreements necessary for cost audits.
+    - label: The Impact
+      text: This session resulted in a comprehensive "Landscape Map of Immediate Actions," which clearly defined the technical, financial, and environmental tasks required of every government agency. By identifying support resources like the NPG Helpdesk and peer-to-peer exchanges with Ghana and Uganda, Guyana was able to enter its production phase with a coordinated roadmap for cost recovery, crude valuation, and environmental stewardship.
+    source_image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-12-37-34-pm.webp
+    photo: /assets/img/wp/2021-01-img-8669-scaled-e1609934806874-1980x1079.webp
+    photo_caption: Guyana
+    countries:
+    - Guyana
   - title: Ghana – "Just-In-Time" Negotiation Support
     country: Ghana
     sections:
