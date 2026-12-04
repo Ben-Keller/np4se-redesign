@@ -11,6 +11,8 @@ index_on_github_io: false
 # The v2 design shows a temporary design panel for trying other colours and typefaces on its pages.
 # Set this to false to remove it; the main design doesn't have it.
 design_panel: true
+# the v2 design shown by default (a block in v2/assets/css/designs.css), or leave empty for the plain v2
+v2_design: glass
 # Production builds (and so the deploy workflow) also build the v2 design into /v2/ next to the main
 # one, so the two can be compared on the same address. Set this to false to stop publishing v2.
 build_v2: true

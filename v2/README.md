@@ -6,8 +6,8 @@ by side so they can be compared before deciding which goes live.
 
 | | Main design | v2 |
 |---|---|---|
-| Type | Source Serif 4 headings with an italic accent, Hanken Grotesk text | Hanken Grotesk only, headings heavier and smaller, in sentence case. The design panel tries other typefaces on the same pages (see *Design panel*) |
-| Colour | White and navy, four regional colours across the interface, tinted bands | White and navy with the NP4SE blue from the previous site (#0C6AB5) for links and buttons, and one bold blue block per page. Gold appears once, as a short rule over that block. The regional colours stay on the maps and in the thin four-colour lines |
+| Type | Source Serif 4 headings with an italic accent, Hanken Grotesk text | Source Serif 4 headings and figures, IBM Plex Sans for running text, labels and navigation. The design panel tries other typefaces on the same pages (see *Design panel*) |
+| Colour | White and navy, four regional colours across the interface, tinted bands | The logo's colours: white and navy, the logo's teal for links and buttons, and one navy block per page. Gold appears once, as a short rule over that block. The regional colours stay on the maps and in the thin four-colour lines. The Glass design is on by default (`v2_design` in `content/data/site.yaml`; leave it empty for the plain layout) |
 | Labels | Uppercase labels over most headings | Type labels on publication and event listings only; elsewhere a plain way back to the section |
 | Shapes | Rounded buttons, pills, chips, caption pills over photos, round buttons | Square buttons with small corners, tags and statuses as plain text, captions under photos, no floating buttons |
 | Home | Text beside a collage of two photos | One full-width photograph with the ring badge on its edge |
@@ -41,11 +41,11 @@ colours and type together. They are the `SHORT` list near the top of `v2/assets/
 | Logo colours with Serif and Plex | Plain v2 | Logo colours | Source Serif 4 and IBM Plex Sans |
 | Logo colours with Hanken | Plain v2 | Logo colours | Hanken Grotesk |
 | Glass in NP4SE blue | Glass | NP4SE blue | Source Serif 4 and IBM Plex Sans |
-| Glass in logo colours | Glass | Logo colours | Source Serif 4 and IBM Plex Sans |
+| Glass in logo colours (the default) | Glass | Logo colours | Source Serif 4 and IBM Plex Sans |
 
 The next tab, Designs, holds five complete designs (see *Five designs* below), and the last, Logo, puts any
 of the logo lab's drawings in place of the mark. The arrows at the top, or the arrow keys while the panel
-is open, step through the shortlist, the designs and the logos on their tabs and thirteen presets on the
+is open, step through the shortlist, the designs and the logos on their tabs and fourteen presets on the
 others. The colours and logo picked apply to whichever design is on.
 
 | Preset | Typefaces | Colours and where they go |
@@ -110,8 +110,8 @@ switching designs keeps them.
 
 | | Canopy | Glass | Atelier | Field | Journal |
 |---|---|---|---|---|---|
-| Type | Wide display: Unbounded and DM Sans | Rounded sans: Nunito throughout | Didone and geometric: Bodoni Moda and Manrope | Slab and rounded sans: Bitter and Nunito Sans | Serif: Newsreader and Source Serif 4 |
-| Shape | Pills and circles | Frosted glass panels over a glow from the palette | Hairline double frames and arches | Very round, soft shadows | Square, hairline and double rules |
+| Type | Wide display: Unbounded and DM Sans | The look's: Source Serif 4 and IBM Plex Sans by default | Didone and geometric: Bodoni Moda and Manrope | Slab and rounded sans: Bitter and Nunito Sans | Serif: Newsreader and Source Serif 4 |
+| Shape | Pills and circles | Lightly frosted panels (half the original glass) over a soft glow from the palette | Hairline double frames and arches | Very round, soft shadows | Square, hairline and double rules |
 | Navigation | Dock at the foot of the window | Clear over the home photo, glass on scroll | Menu button, full-screen overlay | Floating pill | Centred masthead |
 | Sections | Huge headlines in alternating bands | Glass cards | Split heads, title beside text | Rounded cards | Centred heads in small capitals, drop caps |
 | Photos | Capsule crops | Vivid, with a glow | Arched, soft pastel | Warm, round corners | Warm sepia |

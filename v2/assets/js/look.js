@@ -121,7 +121,8 @@
 
   /* ---------- presets: whole looks ---------- */
   var PRESETS = [
-    { id: 'np4se', name: 'NP4SE blue', colours: 'blue', type: 'hanken', note: 'Hanken Grotesk throughout, with NP4SE blue for links and the bold block.' },
+    { id: 'logo-serif', name: 'Logo colours, Serif and Plex', colours: 'logo', type: 'serifplex', note: 'The default: the logo\u2019s navy, teal and gold, with Source Serif 4 headings over IBM Plex Sans.' },
+    { id: 'np4se', name: 'NP4SE blue', colours: 'blue', type: 'hanken', note: 'Hanken Grotesk throughout, with NP4SE blue for links and the bold block, as the v2 was first built.' },
     { id: 'serif-plex', name: 'Serif and Plex', colours: 'blue', type: 'serifplex', note: 'Source Serif 4 headings and IBM Plex Sans text in NP4SE blue, as Valerie suggested.' },
     { id: 'previous', name: 'Previous site', colours: 'previous', type: 'avenir', note: 'Avenir Next with blue headings and the previous site’s text colours.' },
     { id: 'navy-plex', name: 'Navy and Plex', colours: 'navy', type: 'plex', u: { footer: 'block' }, note: 'IBM Plex Sans throughout, with a navy bold block and footer and blue links.' },
@@ -268,15 +269,15 @@
   var PSTATES = PRESETS.map(fromPreset);
   /* ---------- the shortlist: the original and the combinations leading so far, each a design and a look ---------- */
   var SHORT = [
-    { id: 'original', name: 'Original', design: null, look: PSTATES[0], colours: 'NP4SE blue', type: 'Hanken Grotesk throughout',
+    { id: 'original', name: 'Original', design: null, look: PSTATES[1], colours: 'NP4SE blue', type: 'Hanken Grotesk throughout',
       note: 'The plain v2 as it was built: NP4SE blue, Hanken Grotesk and the original mark.' },
     { id: 'logo-serif', name: 'Logo colours with Serif and Plex', design: null, look: fromPreset({ colours: 'logo', type: 'serifplex' }), colours: 'Logo colours: navy, teal and gold', type: 'Source Serif 4 and IBM Plex Sans',
       note: 'The plain v2 in the logo\u2019s navy, teal and gold, with Source Serif 4 headings over IBM Plex Sans.' },
     { id: 'logo-hanken', name: 'Logo colours with Hanken', design: null, look: fromPreset({ colours: 'logo', type: 'hanken' }), colours: 'Logo colours: navy, teal and gold', type: 'Hanken Grotesk throughout',
       note: 'The plain v2 in the logo\u2019s navy, teal and gold, with Hanken Grotesk throughout.' },
-    { id: 'glass-blue', name: 'Glass in NP4SE blue', design: 'glass', look: fromPreset(PRESETS[1]), colours: 'NP4SE blue', type: 'Source Serif 4 and IBM Plex Sans',
+    { id: 'glass-blue', name: 'Glass in NP4SE blue', design: 'glass', look: fromPreset(PRESETS[2]), colours: 'NP4SE blue', type: 'Source Serif 4 and IBM Plex Sans',
       note: 'The Glass design in NP4SE blue, with Source Serif 4 headings over IBM Plex Sans.' },
-    { id: 'glass-logo', name: 'Glass in logo colours', design: 'glass', look: fromPreset({ colours: 'logo', type: 'serifplex' }), colours: 'Logo colours: navy, teal and gold', type: 'Source Serif 4 and IBM Plex Sans',
+    { id: 'glass-logo', name: 'Glass in logo colours (the default)', design: 'glass', look: PSTATES[0], colours: 'Logo colours: navy, teal and gold', type: 'Source Serif 4 and IBM Plex Sans',
       note: 'The Glass design in the logo\u2019s navy, teal and gold, with Source Serif 4 headings over IBM Plex Sans.' }
   ];
   function presetOf(s) { for (var i = 0; i < PSTATES.length; i++) if (same(s, PSTATES[i])) return PRESETS[i]; return null; }
@@ -410,9 +411,9 @@
       note: 'A wide display face, pills and circles, huge headlines across alternating bands, capsule photographs and a dock at the foot of the window.',
       choices: [['Type', 'Wide display: Unbounded and DM Sans'], ['Shape', 'Pills and circles'], ['Navigation', 'Dock at the foot of the window'],
         ['Sections', 'Huge headlines in alternating bands'], ['Photos', 'Capsule crops']], palette: 'canopy', logo: '125' },
-    { id: 'glass', name: 'Glass', head: 'nunito', w: 800, fonts: ['nunito'],
-      note: 'Frosted glass panels over a glow drawn from your colours, a rounded sans and a clear header over a full-window photograph.',
-      choices: [['Type', 'Rounded sans: Nunito throughout'], ['Shape', 'Frosted glass panels'], ['Navigation', 'Clear over the photograph, glass on scroll'],
+    { id: 'glass', name: 'Glass', head: 'sourceserif', w: 500, fonts: [],
+      note: 'The default design: lightly frosted panels over a soft glow drawn from your colours, and a clear header over a full-window photograph.',
+      choices: [['Type', 'From the look: Source Serif 4 and IBM Plex Sans by default'], ['Shape', 'Frosted glass panels'], ['Navigation', 'Clear over the photograph, glass on scroll'],
         ['Sections', 'Glass cards over the glow'], ['Photos', 'Vivid, with a glow']], palette: 'glass', logo: '174' },
     { id: 'atelier', name: 'Atelier', head: 'bodoni', w: 400, fonts: ['bodoni', 'manrope'],
       note: 'A fashion house: a high-contrast italic serif, hairline frames, arched photographs, split headings and a full-screen menu.',
@@ -428,8 +429,9 @@
         ['Sections', 'Centred heads in small capitals'], ['Photos', 'Warm sepia']], palette: 'journal', logo: '009' }
   ];
   function designOf(id) { for (var i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === id) return DESIGNS[i]; return null; }
-  function saveDesign(id) { try { if (id) localStorage.setItem(DKEY, id); else localStorage.removeItem(DKEY); } catch (e) { /* private mode: fine */ } }
-  function storedDesign() { try { var id = localStorage.getItem(DKEY); return designOf(id) ? id : null; } catch (e) { return null; } }
+  var DEFAULT_DESIGN = designOf(h.getAttribute('data-design')) ? h.getAttribute('data-design') : null;   /* set by the build from v2_design */
+  function saveDesign(id) { try { if (id === DEFAULT_DESIGN) localStorage.removeItem(DKEY); else localStorage.setItem(DKEY, id || 'plain'); } catch (e) { /* private mode: fine */ } }
+  function storedDesign() { try { var id = localStorage.getItem(DKEY); return id === 'plain' ? null : designOf(id) ? id : DEFAULT_DESIGN; } catch (e) { return DEFAULT_DESIGN; } }
   var design = null;
   function applyDesign(id) {   /* the look is applied again afterwards: what a design keeps for itself depends on it */
     var d = designOf(id);
@@ -586,7 +588,7 @@
         d.choices.map(function (c) { return '<span><i>' + esc(c[0]) + '</i>' + esc(c[1]) + '</span>'; }).join('') + '</span></span></button>';
     });
     html += '<button type="button" class="lk-dc lk-d0" data-design=""><span class="lk-dm"><span class="lk-aa" data-font="hanken" style="font-weight:600">Aa</span>' +
-      sw(['var(--accent)', 'var(--block)', 'var(--rule)']) + '</span><span class="lk-dt"><b>Plain v2</b><span class="lk-dn">The v2 design as it is today, without any of the five.</span></span></button>' +
+      sw(['var(--accent)', 'var(--block)', 'var(--rule)']) + '</span><span class="lk-dt"><b>Plain v2</b><span class="lk-dn">The v2 layout without any of the five designs.</span></span></button>' +
       '</div></div></div>';
 
     /* presets */
@@ -777,7 +779,7 @@
     });
     function act(name, s) {
       if (name === 'close') open(false);
-      else if (name === 'reset') { pickDesign(null); setLogo(null); set(null); say('Back to the plain v2.'); }
+      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); set(null); say('Back to the default.'); }
       else if (name === 'link') {
         var qs = [];
         if (design) qs.push('design=' + design);
@@ -877,7 +879,7 @@
     } else if (desTab || (d && isDefault(s))) {
       out('name').textContent = d ? d.name : 'Plain v2';
       out('count').textContent = d ? 'Design ' + (DESIGNS.indexOf(d) + 1) + ' of ' + DESIGNS.length : 'no design';
-      out('note').textContent = d ? d.note : 'The v2 design as it is today. Pick one of the five designs below to change its whole character.';
+      out('note').textContent = d ? d.note : 'The v2 layout without a design. Pick one of the five designs below to change its whole character.';
     } else {
       out('name').textContent = (d ? d.name + ': ' : '') + (pr ? pr.name : 'Your own look');
       out('count').textContent = pr ? (PRESETS.indexOf(pr) + 1) + ' of ' + PRESETS.length : 'not a preset';

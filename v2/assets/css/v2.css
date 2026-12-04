@@ -1,7 +1,9 @@
-/* NP4SE website, design v2. White ground, navy text, the NP4SE blue from the previous site for links,
-   buttons and one bold block per page; teal and gold stay in the logo and a few small details, and the
+/* NP4SE website, design v2, in the logo's colours: white ground and navy text, the logo's teal for links
+   and buttons, navy for the one bold block per page and the logo's gold for the short rule over it; the
    four regional colours appear on the maps and in the thin four-colour lines (page loading, reading
-   progress, the top of the footer). Type: Hanken Grotesk throughout. */
+   progress, the top of the footer). Type: Source Serif 4 for headings and figures, IBM Plex Sans for
+   running text, labels and navigation. The Glass design (designs.css) is on by default (v2_design in
+   content/data/site.yaml). */
 
 /* The look: colours, typefaces and how they are used. The temporary design panel (v2/assets/js/look.js)
    changes these same variables to try other looks, and its "Copy settings" gives a block to paste over this
@@ -9,26 +11,26 @@
 :root{
   color-scheme:light;
   /* ground, text and rules */
-  --bg:#FFFFFF; --surface:#F4F6F8; --mist:#E9ECEF;
+  --bg:#FFFFFF; --surface:#F2F6F6; --mist:#E7ECED;
   --ink:#0F2B3D; --ink-2:#384F5E; --ink-3:#5C6F7B;
   --line:#DBDFE2; --line-2:#ECEEEF; --line-strong:#C5CCD0;
   --heading:#0F2B3D; --sec-rule:#0F2B3D;
   /* links and buttons */
-  --accent:#0C6AB5; --accent-hover:#0A5998; --accent-press:#084A7F; --accent-tint:#E9F2F8; --accent-line:#92BCDE; --on-accent:#FFFFFF;
+  --accent:#00766C; --accent-hover:#00635B; --accent-press:#00534C; --accent-tint:#E8F3F2; --accent-line:#8CC1BD; --on-accent:#FFFFFF;
   /* the one bold block on each page, and what sits on it */
-  --block:#0C6AB5; --on-block:#FFFFFF; --on-block-2:#E2EDF6; --on-block-3:#DBE9F4; --on-block-rule:#9EC3E1; --on-block-line:#5094CA;
-  --on-block-wash:#1F76BB; --on-block-hover:#ECF3F9;
+  --block:#0F2B3D; --on-block:#FFFFFF; --on-block-2:#E2E6E8; --on-block-3:#D4D9DC; --on-block-rule:#9FAAB1; --on-block-line:#526673;
+  --on-block-wash:#223C4D; --on-block-hover:#ECEEEF;
   --rule:#DDA12E;
   /* the thin lines (page loading, reading progress, the top of the footer), photographs, the logo */
   --lines:linear-gradient(90deg,var(--lagoon) 0 25%,var(--savanna) 0 50%,var(--laterite) 0 75%,var(--atlantic) 0);
   --photo-filter:none;
   --logo-sun:#DDA12E; --logo-line:#00665F;
   /* typefaces: headings, running text, labels and navigation, figures */
-  --font-head:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --font-body:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --font-ui:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --font-fig:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --head-weight:600; --track:-0.024em; --head-width:100%;
+  --font-head:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-ui:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-fig:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --head-weight:500; --track:-0.012em; --head-width:100%;
   /* sizes and spacing: running text (a factor on 17px), line spacing, text weight, and each heading size as a factor */
   --text-f:1; --leading:1.6; --text-weight:400;
   --h1-f:1; --h2-f:1; --h3-f:1; --h4-f:1;

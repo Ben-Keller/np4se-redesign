@@ -644,7 +644,8 @@ env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, P
                    stage_short=STAGE_SHORT, stage_note_text=(MEMB.get('stage_note') or '').replace(': ', ' has ') + '.',
                    site_url=SITE_URL, base_path=BASE_PATH, noindex=NOINDEX, form_subjects=FORM_SUBJECTS,
                    redirect_rules=not_found_rules(), design=DESIGN,
-                   design_panel=(DESIGN == 'v2' and SITE.get('design_panel', True) is not False))
+                   design_panel=(DESIGN == 'v2' and SITE.get('design_panel', True) is not False),
+                   v2_design=(SITE.get('v2_design') or '') if DESIGN == 'v2' else '')
 
 # --------------------------------------------------------------------------- routes
 ROUTES = []   # (url, template, context)
