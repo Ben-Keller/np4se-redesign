@@ -10,7 +10,7 @@
   <div class="mapbar">
     <div class="chips" role="group" aria-label="Show on the map" data-filter-chips>
       <button class="chip" type="button" data-f="all" aria-pressed="true">All {{ N_COUNTRIES }}</button>
-      {% for k in ['car', 'wa', 'ces', 'mea'] %}<button class="chip" type="button" data-f="{{ k }}" aria-pressed="false"><i style="background:{{ regions[k].hex }}"></i>{{ regions[k].name }}</button>{% endfor %}
+      {% for k in ['car', 'wa', 'ces', 'mea'] %}<button class="chip" type="button" data-f="{{ k }}" aria-pressed="false" style="--rc:{{ regions[k].hex }}"><i style="background:{{ regions[k].hex }}"></i>{{ regions[k].name }}</button>{% endfor %}
       <button class="chip" type="button" data-f="observer" aria-pressed="false">Observers</button>
       <button class="chip" type="button" data-f="peer" aria-pressed="false"><i style="background:{{ HEX.peer }}"></i>Peers</button>
     </div>
@@ -37,11 +37,14 @@
           <dt>Peers</dt><dd class="num">{{ peers|length }}</dd>
           <dt>Regions</dt><dd class="num">4</dd>
         </dl>
+        {# the four regions, in their colours and to scale #}
+        <div class="regbar" aria-hidden="true">{% for k in ['car', 'wa', 'ces', 'mea'] %}{% set n = active|selectattr('region', 'equalto', k)|list|length %}<span style="flex:{{ n }};background:{{ regions[k].hex }}" title="{{ regions[k].name }}: {{ n }}"></span>{% endfor %}</div>
+        <ul class="regkey">{% for k in ['car', 'wa', 'ces', 'mea'] %}<li style="--rc:{{ regions[k].hex }}">{{ regions[k].name }} <b class="num">{{ active|selectattr('region', 'equalto', k)|list|length }}</b></li>{% endfor %}</ul>
       </div>
     </aside>
     <div class="roster" id="roster">
       {% for k in ['car', 'wa', 'ces', 'mea'] %}{% set ms = active|selectattr('region', 'equalto', k)|list %}
-      <div class="rg">
+      <div class="rg" style="--rc:{{ regions[k].hex }};--rci:{{ INK[regions[k].colour] }}">
         <h2><span>{{ regions[k].name }}</span><span class="num">{{ ms|length }}</span></h2>
         <ul>{% for m in ms %}<li><a href="{{ m.url }}" data-name="{{ m.name }}"><span>{{ m.name }}</span><small>{{ 'Observer, ' if m.role == 'observer' }}{{ m.stage_short|lower if m.role == 'observer' else m.stage_short }}{{ '*' if m.legacy_production }}</small></a></li>{% endfor %}</ul>
       </div>

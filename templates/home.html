@@ -110,7 +110,7 @@
 
 {% set q = P.impact.voices[H.quote] %}{% set qp = photo(H.quote_photo) %}
 <section class="qband">
-  {{ ui.img(qp.src, qp.alt) }}
+  {{ ui.img(qp.src, qp.alt, False, '', '100vw') }}
   <div class="wrap">
     <figure class="q"><blockquote><p>{{ q.quote|quoted }}</p></blockquote><figcaption>{{ q.source }}</figcaption></figure>
     <span class="qcap">{{ qp.place }}</span>

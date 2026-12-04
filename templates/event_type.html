@@ -16,7 +16,7 @@
       {% for e in evs %}
       <li class="am">
         <div class="am-y num">{{ e.year }}</div>
-        <a class="am-ph" href="{{ e.url }}" tabindex="-1" aria-hidden="true">{% if e.image %}{{ ui.img(e.image, '') }}{% else %}{{ ui.cover(e) }}{% endif %}</a>
+        <a class="am-ph" href="{{ e.url }}" tabindex="-1" aria-hidden="true">{% if e.image %}{{ ui.img(e.image, '', False, '', '(max-width: 600px) 100vw, (max-width: 960px) 50vw, 400px') }}{% else %}{{ ui.cover(e) }}{% endif %}</a>
         <div class="am-tx">
           <span class="meta">{{ e.date_display }}{% if e.countries %} · {{ ui.country_links(e.countries) }}{% endif %}</span>
           <h2 class="d4"><a href="{{ e.url }}">{{ e.title }}</a></h2>

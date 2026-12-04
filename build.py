@@ -106,34 +106,119 @@ def photo(key):
     ph = PHOTOS[key]
     return {'key': key, 'src': f'/assets/img/photos/{key}.webp', 'alt': ph['alt'], 'place': ph.get('place') or '', 'by': ph['by']}
 
-# The home page's lead photo: smaller copies for smaller screens (written into the build by write_hero_sizes),
-# and a tiny blurred copy built into the page itself, so the photo's colours are there from the first frame.
+# Photographs: every local photo a page shows gets smaller copies (written into the build by write_image_sizes) and a
+# srcset, so a phone or a small card downloads a file of about the size it shows. The copies, and lighter re-encodings
+# of the originals, are kept in .cache/img between builds, keyed by the source file's contents.
+IMG_WIDTHS = (480, 800, 1200)
 HERO_WIDTHS = (640, 960, 1280)
-HERO_SIZES = set()
+IMG_SIZES = set()          # (src, width) pairs to write
+IMG_CACHE = ROOT / '.cache' / 'img'
+RASTER = ('.webp', '.jpg', '.jpeg', '.png')
+
+def src_file(src):
+    """The file behind a root-relative image address (the v2 design's own assets first)."""
+    rel = src.split('?', 1)[0].lstrip('/')
+    for base in ([V2] if DESIGN == 'v2' else []) + [ROOT]:
+        f = base / rel
+        if f.is_file():
+            return f
+    return None
+
+def sized(src, x):
+    """The address of src's copy x pixels wide."""
+    return src.rsplit('.', 1)[0] + f'-{x}.webp'
+
+def srcset(src, widths=IMG_WIDTHS):
+    """'a-480.webp 480w, ..., a.webp 1400w' for a local photo wider than the smallest copy; '' otherwise."""
+    if not src or not src.startswith('/assets/img/') or not src.lower().endswith(RASTER) or '/logo-lab/' in src:
+        return ''
+    w = (IMG_DIMS.get(src) or (None, None))[0]
+    if not w:
+        f = src_file(src)
+        if not f:
+            return ''
+        with Image.open(f) as im:
+            w = im.size[0]
+    ws = [x for x in widths if x < w * 0.9]
+    if not ws:
+        return ''
+    for x in ws:
+        IMG_SIZES.add((src, x))
+    return ', '.join([f'{sized(src, x)} {x}w' for x in ws] + [f'{src} {w}w'])
+
+def smaller(src, x=800):
+    """src's copy x pixels wide, for places that show a photo small (the members page panel)."""
+    return sized(src, x) if src and srcset(src) and (src, x) in IMG_SIZES else src
+
+_LQIP = {}
+def lqip(src):
+    """A tiny blurred copy of a photo as a data address, shown while the photo itself loads ('' if it isn't one)."""
+    if src in _LQIP:
+        return _LQIP[src]
+    out = ''
+    f = src_file(src) if src and src.lower().endswith(RASTER) and src.startswith('/assets/img/') else None
+    if f and '/covers/' not in src:
+        with Image.open(f) as im:
+            w, h = im.size
+            small = im.convert('RGB').resize((24, max(1, round(24 * h / w))), Image.LANCZOS)
+        buf = io.BytesIO()
+        small.save(buf, 'WEBP', quality=55)
+        out = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+    _LQIP[src] = out
+    return out
 
 def hero_photo(key):
+    """The home page's lead photo: its sizes, and a tiny blurred copy built into the page itself,
+    so the photo's colours are there from the first frame."""
     p = photo(key)
-    f = ROOT / p['src'].lstrip('/')
-    with Image.open(f) as im:
+    with Image.open(src_file(p['src'])) as im:
         w, h = im.size
         small = im.convert('RGB').resize((32, max(1, round(32 * h / w))), Image.LANCZOS)
     buf = io.BytesIO()
     small.save(buf, 'WEBP', quality=60)
-    widths = [x for x in HERO_WIDTHS if x < w]
-    for x in widths:
-        HERO_SIZES.add((p['src'], x))
-    stem = p['src'][:-len('.webp')]
     p.update(w=w, h=h, lqip='data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii'),
-             srcset=', '.join([f'{stem}-{x}.webp {x}w' for x in widths] + [f"{p['src']} {w}w"]))
+             srcset=srcset(p['src'], HERO_WIDTHS))
     return p
 
-def write_hero_sizes():
-    for src, x in sorted(HERO_SIZES):
-        out = OUT / src.lstrip('/').replace('.webp', f'-{x}.webp')
-        if out.exists():
+def _cached(f, tag, make):
+    """make(path) writes an image; the result is kept in the cache under the source's contents and tag."""
+    key = hashlib.sha1(f.read_bytes()).hexdigest()[:16] + '-' + tag
+    c = IMG_CACHE / key
+    if not c.exists():
+        IMG_CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = c.with_name(c.name + '.tmp')
+        make(tmp)
+        tmp.replace(c)
+    return c
+
+def _save_webp(im, path, q):
+    keep_alpha = im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info)
+    im.convert('RGBA' if keep_alpha else 'RGB').save(path, 'WEBP', quality=q, method=6)
+
+def write_image_sizes():
+    """Write the smaller copies, and replace each copied photo with a lighter encoding where that saves a fifth or more."""
+    for src, x in sorted(IMG_SIZES):
+        out = OUT / sized(src, x).lstrip('/')
+        f = src_file(src)
+        if out.exists() or not f:
             continue
-        with Image.open(ROOT / src.lstrip('/')) as im:
-            im.convert('RGB').resize((x, round(x * im.size[1] / im.size[0])), Image.LANCZOS).save(out, 'WEBP', quality=80, method=6)
+        q = 64 if x <= 640 else 67 if x <= 960 else 70   # smaller copies are seen smaller, so they can be lighter
+        def make(tmp, f=f, x=x, q=q):
+            with Image.open(f) as im:
+                _save_webp(im.resize((x, round(x * im.size[1] / im.size[0])), Image.LANCZOS), tmp, q)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_cached(f, f'w{x}q{q}.webp', make), out)
+    for out in (OUT / 'assets' / 'img').rglob('*.webp'):
+        # photographs only: covers and screenshots carry text, which a lighter encoding would blur
+        if (out.stat().st_size < 90_000 or re.search(r'/(logo-lab|covers)/', out.as_posix()) or 'screenshot' in out.name
+                or re.search(r'-\d+\.webp$', out.name)):
+            continue
+        def make(tmp, out=out):
+            with Image.open(out) as im:
+                _save_webp(im, tmp, 76)
+        c = _cached(out, 'q76.webp', make)
+        if c.stat().st_size < out.stat().st_size * 0.8:
+            shutil.copyfile(c, out)
 
 # Covers: the first page of a publication's PDF, rendered into assets/img/covers/<slug>.webp by
 # tools/make_covers.py. Publications without one keep their photo or a plain title card.
@@ -685,7 +770,7 @@ FORM_SUBJECTS = {'contact': 'Enquiry from the website', 'membership': 'Membershi
                  'subscribe': 'Subscribe to updates', 'unsubscribe': 'Unsubscribe from updates'}
 
 env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, PUBS=PUBS, EVENTS=EVENTS, THEME=THEME, VOICES=VOICES, SPOTLIGHTS=SPOTLIGHTS, regions=REGIONS, members=MEMBERS, active=ACTIVE, peers=PEERS, themes=THEME, topics=TOPIC,
-                   photo=photo, hero_photo=hero_photo, dims=dims, preview=PREVIEW, year=TODAY.year, N_COUNTRIES=N_COUNTRIES,
+                   photo=photo, hero_photo=hero_photo, srcset=srcset, lqip=lqip, dims=dims, preview=PREVIEW, year=TODAY.year, N_COUNTRIES=N_COUNTRIES,
                    N_MEMBERS=N_MEMBERS, N_OBSERVERS=N_OBSERVERS, STAGE_COLOURS=STAGE_COLOURS, HEX=HEX, INK=INK,
                    country_options=COUNTRY_OPTIONS, role_label=ROLE_LABEL, related=related, item_by_ref=item_by_ref,
                    stage_short=STAGE_SHORT, stage_note_text=(MEMB.get('stage_note') or '').replace(': ', ' has ') + '.',
@@ -824,12 +909,12 @@ def write_data_js():
         return {'n': m['name'], 's': m['slug'], 'r': m['region'], 'role': m['role'], 'stage': m.get('stage') or '',
                 'legacy': bool(m.get('legacy_production')), 'id': m.get('atlas_id') or '', 'cap': m['capital'],
                 'll': [m['lon'], m['lat']], 'pt': list(m['pt']), 'u': m.get('url'),
-                'img': (m['card_photo'] or {}).get('src') if m.get('card_photo') else None,
+                'img': smaller((m['card_photo'] or {}).get('src')) if m.get('card_photo') else None,
                 'ic': (m['card_photo'] or {}).get('place') if m.get('card_photo') else '',
                 'np': len(m['pubs']), 'ne': len(m['events']),
                 'rel': [[x['title'], x['url'], x['label'], x['year']] for x in rel]}
     data = {'regions': {k: {'n': r['name'], 'c': r['colour'], 'hex': r['hex'], 'ink': r['ink'],
-                            'img': r['photo']['src'] if r['photo'] else None, 'cap': r['caption'] or (r['photo']['place'] if r['photo'] else '')}
+                            'img': smaller(r['photo']['src']) if r['photo'] else None, 'cap': r['caption'] or (r['photo']['place'] if r['photo'] else '')}
                         for k, r in REGIONS.items()},
             'members': [mrec(m) for m in MEMBERS] + [mrec(dict(m, pubs=m['pubs'], events=m['events'], card_photo=None)) for m in PEERS],
             'stages': list(STAGE_COLOURS.keys()), 'stageHex': STAGE_COLOURS, 'stageShort': STAGE_SHORT,
@@ -978,7 +1063,7 @@ def copy_data_images():
 if __name__ == '__main__':
     render_all()
     copy_assets()
-    write_hero_sizes()
+    write_image_sizes()
     if DESIGN == 'v2' and LOGO_LAB.exists():   # the design panel's Logo tab reads the same list as the lab page
         shutil.copy2(LOGO_LAB, OUT / 'assets' / 'img' / 'logo-lab' / 'logos.json')
     write_data_js()

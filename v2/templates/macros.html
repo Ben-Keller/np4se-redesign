@@ -27,13 +27,15 @@
 {%- endmacro %}
 
 {# ---------- images: captions sit under the picture ---------- #}
+{#- sizes: how wide the photo shows, so the browser can pick the smallest copy that is sharp enough (srcset, from the build).
+    The default suits photos in half of the page; full-width bands, cards and portraits pass their own. -#}
 {% macro img(src, alt='', eager=False, cls='', sizes=None) -%}
-{%- set wh = dims(src) -%}
-<img src="{{ src }}" alt="{{ alt }}"{% if wh[0] %} width="{{ wh[0] }}" height="{{ wh[1] }}"{% endif %}{% if cls %} class="{{ cls }}"{% endif %}{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- set wh = dims(src) -%}{%- set ss = srcset(src) -%}{%- set lq = lqip(src) if eager else '' -%}
+<img src="{{ src }}"{% if ss %} srcset="{{ ss }}" sizes="{{ sizes or '(max-width: 760px) 100vw, (max-width: 1240px) 50vw, 620px' }}"{% endif %} alt="{{ alt }}"{% if lq %} style="background:url('{{ lq }}') center/cover no-repeat"{% endif %}{% if wh[0] %} width="{{ wh[0] }}" height="{{ wh[1] }}"{% endif %}{% if cls %} class="{{ cls }}"{% endif %}{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
 {%- endmacro %}
 
 {% macro ph(src, alt='', caption=None, cls='', dot=None, eager=False) -%}
-<figure class="ph {{ cls }}">{{ img(src, alt, eager) }}{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+<figure class="ph {{ cls }}">{{ img(src, alt, eager, '', '100vw' if 'wide-ph' in cls else ('(max-width: 900px) 100vw, 55vw' if 'portal-ph' in cls else None)) }}{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
 {%- endmacro %}
 
 {% macro stock(key, cls='', eager=False, caption=True, dot=None) -%}
@@ -87,9 +89,9 @@
 
 {% macro thumb(item, eager=False) -%}
 {%- if item.cover -%}
-<div class="thumb is-doc">{{ img(item.cover, '', eager) }}</div>
+<div class="thumb is-doc">{{ img(item.cover, '', eager, '', '(max-width: 600px) 100vw, (max-width: 960px) 50vw, 400px') }}</div>
 {%- elif item.image -%}
-<div class="thumb{{ ' slide' if 'screenshot' in item.image }}">{{ img(item.image, '', eager) }}</div>
+<div class="thumb{{ ' slide' if 'screenshot' in item.image }}">{{ img(item.image, '', eager, '', '(max-width: 600px) 100vw, (max-width: 960px) 50vw, 400px') }}</div>
 {%- else -%}
 <div class="thumb is-doc">{{ cover(item) }}</div>
 {%- endif -%}

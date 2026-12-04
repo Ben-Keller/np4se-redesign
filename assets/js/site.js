@@ -854,8 +854,10 @@
       if (m.rel && m.rel.length) h += '<div class="rel"><span class="label">Latest</span>' + m.rel.map(function (r) { return '<a href="' + esc(NP.url(r[1])) + '">' + esc(r[0]) + '<small>' + esc(r[2]) + ' \u00b7 ' + r[3] + '</small></a>'; }).join('') + '</div>';
       h += '<div class="btnrow">' + (m.u && m.u.indexOf('#') < 0 ? '<a class="btn sm" href="' + esc(NP.url(m.u)) + '">' + esc(m.n) + ' page</a>' : '') + '<button class="btn sm line" type="button" data-clear>Clear</button></div></div>';
       panel.innerHTML = h;
+      panel.style.setProperty('--rc', m.role === 'peer' ? '#A3AFBA' : reg.hex);
+      panel.style.setProperty('--rci', m.role === 'peer' ? '#5F7182' : (reg.ink || reg.hex));
       if (!RM) replay(panel, 'swap');
-      $('[data-clear]', panel).addEventListener('click', function () { selected = null; map.select(null); $$('.rg .sel', page).forEach(function (a) { a.classList.remove('sel'); }); panel.innerHTML = panel0; if (!RM) replay(panel, 'swap'); });
+      $('[data-clear]', panel).addEventListener('click', function () { selected = null; map.select(null); $$('.rg .sel', page).forEach(function (a) { a.classList.remove('sel'); }); panel.innerHTML = panel0; panel.style.removeProperty('--rc'); panel.style.removeProperty('--rci'); if (!RM) replay(panel, 'swap'); });
     }
     var panel0 = panel.innerHTML;
     $$('[data-filter-chips] .chip', page).forEach(function (c) {

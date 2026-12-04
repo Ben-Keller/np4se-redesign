@@ -65,7 +65,7 @@
   <div class="wrap">
     {{ ui.sec_head(None, G.partners_title, G.partners_intro) }}
     <ul class="logos">
-      {% for l in G.partners %}<li>{% if l.url %}<a href="{{ l.url }}" rel="noopener" title="{{ l.name }}">{{ ui.img(l.logo, l.name) }}</a>{% else %}{{ ui.img(l.logo, l.name) }}{% endif %}</li>{% endfor %}
+      {% for l in G.partners %}<li>{% if l.url %}<a href="{{ l.url }}" rel="noopener" title="{{ l.name }}">{{ ui.img(l.logo, l.name, False, '', '240px') }}</a>{% else %}{{ ui.img(l.logo, l.name, False, '', '240px') }}{% endif %}</li>{% endfor %}
     </ul>
   </div>
 </section>

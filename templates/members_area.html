@@ -23,50 +23,60 @@
       <p class="body mt-m">{{ A.membership['items'][0].text }}</p>
       <div class="btnrow mt-l">
         <a class="btn" href="{{ site.forum }}" rel="noopener">Log in</a>
-        <a class="btn line" href="{{ join_mail }}">{{ A.join_cta }}</a>
+        <a class="btn line" href="#join">How to join</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap tiles3">
-    <div class="tile" id="membership">
-      <h2 class="d3">{{ A.join_title }}</h2>
-      <p class="body mt-m">{{ A.join_text }}</p>
-      <p class="body mt-s">{{ A.membership['items'][3].text }}</p>
-      <div class="btnrow mt-l"><a class="btn" href="{{ join_mail }}">{{ A.join_cta }}</a><a class="btn line" href="/get-involved/#member">Membership and costs</a></div>
-    </div>
-    <div class="tile" id="offer">
-      <h2 class="d3">{{ A.offer_title }}</h2>
-      <ul class="ticklist mt-m">
-        {% for o in A.offer %}<li><b>{{ o.title }}.</b> {{ o.text }}{% if o.email %} Email {{ ui.copy(site.emails.members) }}{% endif %}{% if o.forum %} <a class="arrow" href="{{ site.forum }}" rel="noopener">Log in</a>{% endif %}</li>
-        {% endfor %}
-      </ul>
-    </div>
+<section class="band" id="offer">
+  <div class="wrap">
+    {{ ui.sec_head(None, A.offer_title) }}
+    <ol class="offers">
+      {% for o in A.offer %}
+      <li style="--oc:{{ ['#008C82', '#DDA12E', '#D0603E', '#3C7BC4'][loop.index0 % 4] }}">
+        <span class="on num">{{ '%02d' % loop.index }}</span>
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.text }}</p>
+        {% if o.email %}<p class="oa"><a class="arrow" href="mailto:{{ site.emails.members }}?subject={{ 'Help desk question'|urlencode }}">Email the help desk</a></p>{% endif %}
+        {% if o.forum %}<p class="oa"><a class="arrow" href="{{ site.forum }}" rel="noopener">Log in to the platform</a></p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 
-<section class="band tint" id="projects">
+<section class="band bold joinband" id="join">
+  <div class="wrap join">
+    <div>
+      <h2 class="d2 sunrule">{{ A.join_title }}</h2>
+      <p class="lead mt-m">{{ A.join_text }}</p>
+      <p class="body mt-s">{{ A.membership['items'][3].text }}</p>
+    </div>
+    <div class="btnrow"><a class="btn" href="{{ join_mail }}">{{ A.join_cta }}</a><a class="btn line" href="/get-involved/#member">Membership and costs</a></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
   <div class="wrap">
     {{ ui.sec_head(None, A.projects_title, A.projects_intro) }}
     <div class="projects">
       {% for pr in A.projects %}
-      <article class="project">
-        <span class="pstat">{{ pr.status }}</span>
-        <h3 class="d4">{{ pr.title }}</h3>
-        <p>{{ pr.text }}</p>
-        {% if pr.link %}<p><a class="arrow" href="{{ pr.link }}">Find out more</a></p>{% endif %}
+      {% set pal = [('#008C82', '#00665F'), ('#3C7BC4', '#2A5E9C'), ('#DDA12E', '#80560A'), ('#D0603E', '#A2421F'), ('#00665F', '#00665F')][loop.index0 % 5] %}
+      <article class="project{{ ' big' if loop.index <= 2 }}" style="--pc:{{ pal[0] }};--pci:{{ pal[1] }}">
+        <figure class="pj-ph">{{ ui.img(pr.image, pr.alt, False, '', '(max-width: 760px) 100vw, 50vw' if loop.index <= 2 else '(max-width: 760px) 100vw, (max-width: 1240px) 33vw, 410px') }}<span class="pstat">{{ pr.status }}</span></figure>
+        <div class="pj-tx">
+          <h3>{% if pr.link %}<a href="{{ pr.link }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
+          <p>{{ pr.text }}</p>
+          {% if pr.link %}<span class="arrow" aria-hidden="true">Find out more</span>{% endif %}
+        </div>
       </article>
       {% endfor %}
     </div>
-  </div>
-</section>
-
-<section class="band pt-0">
-  <div class="wrap tiles3">
-    <div class="tile"><h2 class="d3">For member countries</h2><p class="body mt-s">Ask to take part in any of these programmes, or tell us what your agency is working on.</p><div class="btnrow mt-m"><a class="btn" href="{{ join_mail }}">{{ A.join_cta }}</a></div></div>
-    <div class="tile" id="support"><h2 class="d3">{{ A.funders_title }}</h2><p class="body mt-s">{{ A.funders_text }}</p><div class="btnrow mt-m"><a class="btn line" href="/get-involved/#sponsor">Support our work</a></div></div>
+    <div class="pj-cta">
+      <p>{{ A.projects_cta }}</p>
+      <div class="btnrow"><a class="btn line" href="mailto:{{ site.emails.members }}?subject={{ 'Taking part in a programme'|urlencode }}">Take part</a><a class="btn line" href="/get-involved/#sponsor">Support our work</a></div>
+    </div>
   </div>
 </section>
 {% endblock %}

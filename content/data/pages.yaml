@@ -476,24 +476,35 @@ members_area:
   projects:
   - title: AI Advisory Desk
     status: In development
+    image: /assets/img/wp/2023-11-naadira-team-1980x1320.webp
+    alt: Members of the team at a flipchart during a workshop
     text: On-demand access to the network's fourteen years of practical oversight experience, with a human in the loop validating policy options. A beta for member governments is planned within six months.
     link: /resources-and-publications/sovereign-ai-initiative/
   - title: Upstream National Emissions Dashboard
     status: Pilot
+    image: /assets/img/photos/rig-supply.webp
+    alt: A supply vessel working beside an offshore rig at dusk
     text: An auditable, source-resolved methane and greenhouse-gas monitoring capability owned by the national regulator, built with a national regulatory agency and a leading national university.
     link: /resources-and-publications/sovereign-ai-initiative/
   - title: Methane MMRV Programme
     status: Under way, with AFREC
+    image: /assets/img/wp/2024-01-arno-senoner-xlgyyv89w-m-unsplash-1200x1600.webp
+    alt: A gas flow meter on a pipe
     text: Getting low-income gas exporters ready for the new methane rules for imports in the EU, Korea and Japan.
     link: /methane-programme/
   - title: Emissions Lab
     status: Open to member countries
+    image: /assets/img/wp/2021-01-5p4a0583-1200x800.webp
+    alt: Officials in discussion around a table
     text: A government and NOC-led effort towards near-zero methane emissions and no net increase in national emissions from the oil and gas sector.
     link: null
   - title: Future Economy Lab
     status: Open to member countries
+    image: /assets/img/wp/2020-12-579c4cc7-360e-4c4a-87f3-6e96b53d4ab1.webp
+    alt: Officials working at tables during a workshop
     text: A one-year process with a national team to map transition-proof growth and the role oil and gas can play in it, with the Tecnológico de Monterrey and Oxford's TIDE centre.
     link: null
+  projects_cta: Member countries can ask to take part in any of these programmes, and funders can help us bring them to more countries.
   funders_title: Support this work
   funders_text: Funders can help us extend these programmes to more member countries.
   slides:
