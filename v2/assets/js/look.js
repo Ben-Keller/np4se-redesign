@@ -12,7 +12,7 @@
    data-logo on <html>, kept in this browser and shared as ?logo=NNN. Reset goes back to the plain v2. */
 (function () {
   'use strict';
-  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo';
+  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo', HKEY = 'np-hero';
   var BASE = (document.querySelector('meta[name="np:base"]') || {}).content || '/';
   var SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
   var SERIF = 'Georgia,"Times New Roman",serif';
@@ -467,6 +467,20 @@
   }
   function logoByN(list, n) { for (var i = 0; i < list.length; i++) if (list[i].n === n) return list[i]; return null; }
 
+  /* ---------- the home page title: one of the options in designs.css, or the plain heading (null) ---------- */
+  var HEROES = [['', 'As built'], ['kicker', 'Kicker'], ['horizon', 'Horizon line'], ['poster', 'Poster'], ['acronym', 'Acronym'], ['sunrise', 'Sunrise'], ['marker', 'Marker']];
+  var HERO_NOTES = { '': 'The title as an ordinary heading.', kicker: '\u201cNew Producers for\u201d in small capitals over a very large \u201cSustainable Energy\u201d.',
+    horizon: 'Small capitals, then \u201cSustainable Energy\u201d in italic on one line over a gold horizon.', poster: 'Condensed bold capitals, stacked, with an italic \u201cfor\u201d.',
+    acronym: 'NP4SE very large with a gold 4, and the full name in small capitals beneath.', sunrise: 'Centred, with the sun mark rising over the title.',
+    marker: 'A light first line and a heavy \u201cSustainable Energy\u201d over a band of the accent colour.' };
+  var hero = null;
+  function heroOf(v) { for (var i = 1; i < HEROES.length; i++) if (HEROES[i][0] === v) return v; return null; }
+  function applyHero(v) { hero = heroOf(v); if (hero) h.setAttribute('data-hero', hero); else h.removeAttribute('data-hero'); }
+  function saveHero(v) { try { if (v) localStorage.setItem(HKEY, v); else localStorage.removeItem(HKEY); } catch (e) { /* private mode: fine */ } }
+  function storedHero() { try { return heroOf(localStorage.getItem(HKEY)); } catch (e) { return null; } }
+  try { var hq = new URLSearchParams(location.search).get('hero'); if (hq !== null) saveHero(heroOf(hq)); } catch (e) { /* old browser */ }
+  applyHero(storedHero());
+
   /* before the page is drawn: a design, a look and a logo from the address (?design=...&look=...&logo=...) or the ones chosen last time */
   var state = null, fromUrl = { design: null, look: null, logo: null };
   try {
@@ -566,6 +580,7 @@
     /* shortlist */
     html += '<div class="lk-pane" role="tabpanel" id="lk-pane-shortlist" aria-labelledby="lk-tab-shortlist" data-pane="shortlist" hidden>' +
       '<p class="lk-intro">The original and the combinations leading so far. Each one sets the design, colours and type together, with the original mark; the other tabs then adjust it.</p>' +
+      '<div class="lk-sec"><h3>Home page title</h3>' + seg('data-hero-pick', 'hero', HEROES, 'Title') + '<p class="lk-hint" data-out="heronote"></p></div>' +
       '<div class="lk-sec"><div class="lk-des">';
     SHORT.forEach(function (o) {
       var c = o.look.c, t = o.look.t;
@@ -750,6 +765,7 @@
       if (!b || !p.contains(b)) return;
       var v = b.getAttribute('data-v'), s = copy(current());
       if (b.hasAttribute('data-tab')) { tab(b.getAttribute('data-tab')); render(); }
+      else if (b.hasAttribute('data-hero-pick')) { applyHero(v); saveHero(hero); render(); say(hero ? 'Title: ' + b.textContent + '.' : 'The title as built.'); }
       else if (b.hasAttribute('data-short')) { for (var j = 0; j < SHORT.length; j++) if (SHORT[j].id === b.getAttribute('data-short')) pickShort(SHORT[j]); }
       else if (b.hasAttribute('data-design')) pickDesign(b.getAttribute('data-design') || null);
       else if (b.hasAttribute('data-logo')) { var n = b.getAttribute('data-logo'); withLogos(function (list) { setLogo(n ? logoByN(list, n) : null); say(n ? 'Logo ' + n + ' on every page.' : 'The original mark.'); }); }
@@ -779,12 +795,13 @@
     });
     function act(name, s) {
       if (name === 'close') open(false);
-      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); set(null); say('Back to the default.'); }
+      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); applyHero(null); saveHero(null); set(null); say('Back to the default.'); }
       else if (name === 'link') {
         var qs = [];
         if (design) qs.push('design=' + design);
         if (!isDefault(state)) qs.push('look=' + encode(state));
         if (logo) qs.push('logo=' + logo.n);
+        if (hero) qs.push('hero=' + hero);
         var u = location.origin + location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash;
         copyText(u, 'Link copied. It opens this page with this design, look and logo.');
       } else if (name === 'css') copyText(cssText(), 'Settings copied. They replace the first block in v2/assets/css/v2.css.');
@@ -885,6 +902,8 @@
       out('count').textContent = pr ? (PRESETS.indexOf(pr) + 1) + ' of ' + PRESETS.length : 'not a preset';
       out('note').textContent = pr ? pr.note : 'A combination of your own. Copy link shares it; a preset starts again from one of the set looks.';
     }
+    press('[data-hero-pick]', function (b) { return (b.getAttribute('data-v') || null) === hero; });
+    var hn = out('heronote'); if (hn) hn.textContent = HERO_NOTES[hero || ''];
     press('[data-short]', function (b) { return !!so && b.getAttribute('data-short') === so.id; });
     press('[data-design]', function (b) { return (b.getAttribute('data-design') || null) === design; });
     press('[data-logo]', function (b) { return (b.getAttribute('data-logo') || null) === (logo ? logo.n : null); });
@@ -917,6 +936,7 @@
     if (ds !== design) { applyDesign(ds); apply(state); }
     if (!same(s, state)) { state = s; apply(state); }
     if ((lg ? lg.n : null) !== (logo ? logo.n : null)) applyLogo(lg);
+    if (storedHero() !== hero) applyHero(storedHero());
     render();
   });
 })();

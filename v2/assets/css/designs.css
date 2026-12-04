@@ -391,3 +391,52 @@ html[data-design="journal"]{
   [data-design="atelier"] .sec-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "l" "k"}
   [data-design="atelier"] .bold{border-radius:120px 120px 0 0}
 }
+
+/* ================================================================ hero title options */
+/* Ways of setting the home page title, chosen in the panel's Shortlist tab or with ?hero=... (html[data-hero]).
+   With none chosen the title is set as an ordinary heading. The parts: .ht-a "New Producers", .ht-f "for",
+   .ht-b "Sustainable Energy", and two that only some options show: .ht-ac (NP4SE) and .ht-sun (the mark). */
+.hero-title .ht-ac,.hero-title .ht-sun{display:none}
+.hero-title .ht-ac i::before{content:attr(data-t)}
+.hero-title .ht-ac i{font-style:normal}
+html[data-hero] .home .hero h1.hero-title,html[data-hero] .home .hero-tx>h1.hero-title{max-width:none}
+/* "New Producers for" runs on as one line and "Sustainable Energy" starts a new one, unless an option says otherwise */
+html[data-hero] .hero-title>.ht-b{display:block}
+
+/* 1. Kicker: "New Producers for" in small capitals over a very large "Sustainable Energy" on two lines */
+html[data-hero="kicker"] .hero-title{display:flex;flex-wrap:wrap;align-items:center;column-gap:.32em}
+html[data-hero="kicker"] .hero-title .ht-a,html[data-hero="kicker"] .hero-title .ht-f{font-family:var(--font-ui);font-size:clamp(13px,1.25vw,18px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;line-height:1}
+html[data-hero="kicker"] .hero-title .ht-a::before{content:"";display:inline-block;width:48px;height:3px;margin:0 16px .3em 0;vertical-align:middle;background:var(--rule)}
+html[data-hero="kicker"] .hero-title .ht-b{flex:1 0 100%;margin-top:.12em;max-width:6.5em;font-size:clamp(54px,9.4vw,152px);font-weight:500;line-height:.86;letter-spacing:-.03em}
+
+/* 2. Horizon line: the small capitals, then "Sustainable Energy" in italic on one line, over a gold horizon */
+html[data-hero="horizon"] .hero-title{font-family:var(--font-ui);font-size:clamp(13px,1.25vw,18px);line-height:1.2;letter-spacing:.24em}
+html[data-hero="horizon"] .hero-title .ht-a,html[data-hero="horizon"] .hero-title .ht-f{font-family:var(--font-ui);font-size:clamp(13px,1.25vw,18px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;line-height:1}
+html[data-hero="horizon"] .hero-title .ht-b{font-family:var(--font-head);margin-top:.18em;padding-bottom:.12em;border-bottom:3px solid var(--rule);font-size:clamp(30px,9.3vw,148px);font-style:italic;font-weight:400;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+
+/* 3. Poster: condensed bold capitals, stacked, with "for" in italic between them */
+html[data-hero="poster"] .hero-title .ht-a,html[data-hero="poster"] .hero-title .ht-b{display:block;font-family:var(--font-ui);font-stretch:85%;font-weight:700;text-transform:uppercase;font-size:clamp(40px,7.4vw,118px);line-height:.9;letter-spacing:-.005em}
+html[data-hero="poster"] .hero-title .ht-f{display:block;margin:.02em 0 .06em;font-family:var(--font-head);font-style:italic;font-weight:400;font-size:clamp(24px,4vw,64px);line-height:1}
+
+/* 4. Acronym: NP4SE very large, with the 4 in gold, and the full name in small capitals under a rule */
+html[data-hero="acronym"] .hero-title{font-family:var(--font-ui);font-size:clamp(13px,1.45vw,21px);line-height:1.3;letter-spacing:.2em}
+html[data-hero="acronym"] .hero-title .ht-ac{display:block;font-family:var(--font-head);font-size:clamp(88px,17vw,270px);font-weight:600;line-height:.8;letter-spacing:-.04em}
+html[data-hero="acronym"] .hero-title .ht-ac i:nth-child(2){font-style:italic;font-weight:400;color:var(--rule);margin:0 .02em}
+html[data-hero="acronym"] .hero-title .ht-ac{width:fit-content;margin-bottom:.09em;padding-bottom:.07em;border-bottom:2px solid color-mix(in srgb,currentColor 55%,transparent)}
+html[data-hero="acronym"] .hero-title :is(.ht-a,.ht-f,.ht-b){display:inline;font-family:var(--font-ui);font-size:clamp(13px,1.45vw,21px);font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.3}
+
+/* 5. Sunrise: centred, the mark rising over the title, which becomes its horizon */
+html[data-hero="sunrise"] .home .hero-tx{text-align:center}
+html[data-hero="sunrise"] .home .hero-tx>*{margin-inline:auto}
+html[data-hero="sunrise"] .home .hero .ctas{justify-content:center}
+html[data-hero="sunrise"] .hero-title .ht-sun{display:block;width:clamp(120px,13vw,200px);margin:0 auto .28em}
+html[data-hero="sunrise"] .hero-title .ht-sun svg{display:block;width:100%;height:auto}
+html[data-hero="sunrise"] .hero-title{font-size:clamp(34px,5.4vw,86px);line-height:1}
+html[data-hero="sunrise"] .hero-title .ht-a,html[data-hero="sunrise"] .hero-title .ht-f{font-size:clamp(34px,5.4vw,86px);font-weight:400;line-height:1;letter-spacing:-.02em}
+html[data-hero="sunrise"] .hero-title .ht-b{font-size:clamp(40px,7vw,112px);font-weight:600;line-height:1;letter-spacing:-.03em}
+
+/* 6. Marker: "New Producers for" light, "Sustainable Energy" heavy over a band in the accent colour */
+html[data-hero="marker"] .hero-title{font-size:clamp(32px,4.2vw,64px);line-height:1.05}
+html[data-hero="marker"] .hero-title .ht-a,html[data-hero="marker"] .hero-title .ht-f{font-size:clamp(32px,4.2vw,64px);font-weight:400;line-height:1.05;letter-spacing:-.02em;opacity:.9}
+html[data-hero="marker"] .hero-title .ht-b{display:inline;font-size:clamp(46px,7.4vw,118px);font-weight:700;line-height:1.02;letter-spacing:-.035em;padding:0 .04em;background:linear-gradient(transparent 70%,color-mix(in srgb,var(--accent) 85%,transparent) 70%,color-mix(in srgb,var(--accent) 85%,transparent) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-hero="marker"] .hero-title .ht-f::after{content:"";display:block}

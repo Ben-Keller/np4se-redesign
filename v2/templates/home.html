@@ -9,7 +9,9 @@
 {% block main %}
 <section class="hero">
   <div class="wrap hero-tx">
-    <h1 class="d1">{{ H.hero_title }}</h1>
+    {# the title's parts, for the hero title options in designs.css (the panel's Shortlist tab, or ?hero=) #}
+    {% set ht = H.hero_title.split(' for ') %}
+    <h1 class="d1 hero-title"><span class="ht-sun" aria-hidden="true">{{ ui.horizon(v='full', still=True) }}</span><span class="ht-ac" aria-hidden="true"><i data-t="NP"></i><i data-t="4"></i><i data-t="SE"></i></span><span class="ht-a">{{ ht[0] }}</span> <span class="ht-f">for</span> <span class="ht-b">{{ ht[1] }}</span></h1>
     <p class="lead">{{ H.hero_lead }}</p>
     <div class="ctas"><a class="btn" href="/members/">Member countries</a>{% if flagship %}<a class="btn line" href="{{ flagship.url }}">Guidelines for Good Governance 2026</a>{% endif %}</div>
   </div>
