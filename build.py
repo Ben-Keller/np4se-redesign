@@ -15,7 +15,7 @@ next to the main one, so the workflow publishes both for comparison.
 Requires Python 3.9+ with PyYAML, Jinja2, BeautifulSoup4 and Pillow:
     pip install pyyaml jinja2 beautifulsoup4 pillow
 """
-import argparse, datetime, html, json, math, re, shutil, sys, unicodedata
+import argparse, datetime, hashlib, html, json, math, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -647,6 +647,18 @@ env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, P
                    design_panel=(DESIGN == 'v2' and SITE.get('design_panel', True) is not False),
                    v2_design=(SITE.get('v2_design') or '') if DESIGN == 'v2' else '',
                    v2_hero=(SITE.get('v2_hero') or '') if DESIGN == 'v2' else '')
+
+def asset(path):
+    """A stylesheet or script address with a short fingerprint of its contents (?v=...), so a browser fetches it
+    again whenever it changes rather than pairing a new page with an old copy from its cache."""
+    rel = path.lstrip('/')
+    for base in ([V2] if DESIGN == 'v2' else []) + [ROOT]:
+        f = base / rel
+        if f.is_file():
+            return f"{path}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"
+    return path
+
+env.globals['asset'] = asset
 
 # --------------------------------------------------------------------------- routes
 ROUTES = []   # (url, template, context)

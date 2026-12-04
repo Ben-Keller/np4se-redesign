@@ -297,14 +297,14 @@
   },
   {
    "key": "ring",
-   "name": "Ring of 22",
-   "note": "The 22 member countries as dots, in rings, arcs, a spiral and a rising half, in the four regional colours.",
+   "name": "Ring of 24",
+   "note": "The 24 countries as dots, in rings, arcs, a spiral and a rising half, in the four regional colours.",
    "round": 1,
    "logos": [
     {
      "n": "031",
      "name": "Ring",
-     "note": "The secondary logo: one dot for each of the 22 countries, in the four regional colours.",
+     "note": "The secondary logo: one dot for each of the 24 countries, in the four regional colours.",
      "file": "031-ring-ring.svg",
      "w": 120.0,
      "h": 120.0,
@@ -313,7 +313,7 @@
     {
      "n": "032",
      "name": "Rising half",
-     "note": "The 22 dots as half a ring, rising over the horizon.",
+     "note": "The 24 dots as half a ring, rising over the horizon.",
      "file": "032-ring-rising-half.svg",
      "w": 120.0,
      "h": 80.0,
@@ -331,7 +331,7 @@
     {
      "n": "034",
      "name": "Spiral",
-     "note": "The 22 dots on a spiral, outward from a centre.",
+     "note": "The 24 dots on a spiral, outward from a centre.",
      "file": "034-ring-spiral.svg",
      "w": 120.0,
      "h": 120.0,
@@ -340,7 +340,7 @@
     {
      "n": "035",
      "name": "Dashes",
-     "note": "Twenty-two radial dashes, like a dial.",
+     "note": "Twenty-four radial dashes, like a dial.",
      "file": "035-ring-dashes.svg",
      "w": 120.0,
      "h": 120.0,
@@ -349,7 +349,7 @@
     {
      "n": "036",
      "name": "Atlas",
-     "note": "A rising half ring of 22 dots over an indigo sun, in electric blue and cyan.",
+     "note": "A rising half ring of 24 dots over an indigo sun, in electric blue and cyan.",
      "file": "036-ring-atlas.svg",
      "w": 120.0,
      "h": 80.0,
@@ -376,7 +376,7 @@
     {
      "n": "039",
      "name": "Horizon of dots",
-     "note": "The horizon drawn as 22 dots, the sun rising behind it.",
+     "note": "The horizon drawn as 24 dots, the sun rising behind it.",
      "file": "039-ring-horizon-of-dots.svg",
      "w": 120.0,
      "h": 80.0,
@@ -1106,7 +1106,7 @@
     {
      "n": "113",
      "name": "Networked globe",
-     "note": "Twenty-two points on a globe, linked to their neighbours.",
+     "note": "Twenty-four points on a globe, linked to their neighbours.",
      "file": "113-globe-networked-globe.svg",
      "w": 120.0,
      "h": 120.0,
@@ -1572,13 +1572,13 @@
   {
    "key": "network",
    "name": "Constellation",
-   "note": "Nodes and links: the 22 countries as a network, a star map or a circuit.",
+   "note": "Nodes and links: the 24 countries as a network, a star map or a circuit.",
    "round": 2,
    "logos": [
     {
      "n": "161",
      "name": "Network",
-     "note": "Twenty-two nodes linked to their neighbours.",
+     "note": "Twenty-four nodes linked to their neighbours.",
      "file": "161-network-network.svg",
      "w": 120.0,
      "h": 120.0,
@@ -1596,7 +1596,7 @@
     {
      "n": "163",
      "name": "Hub and spokes",
-     "note": "A centre linked to 22 points: the group and its members.",
+     "note": "A centre linked to 24 points: the group and its members.",
      "file": "163-network-hub-and-spokes.svg",
      "w": 120.0,
      "h": 120.0,

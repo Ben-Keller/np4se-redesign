@@ -7,11 +7,14 @@ writes assets/img/logo-lab/NNN-style-name.svg and assets/img/logo-lab/logos.json
 list and shows every logo at /logo-lab/ (a temporary page), and the design panel's Logo tab offers the
 same list: the logo picked there replaces the mark in the header and footer. Everything is drawn here from circles, bands, rectangles and arcs, so the files
 need no fonts. Each style starts from the idea behind the mark: a sun rising over a horizon, for a
-group of 22 countries new to oil and gas and looking for a sustainable path.
+group of countries new to oil and gas and looking for a sustainable path.
 """
 import json
 import math
+import sys
 from pathlib import Path
+
+import yaml
 
 OUT = Path(__file__).resolve().parent.parent / 'assets' / 'img' / 'logo-lab'
 
@@ -21,7 +24,12 @@ C = dict(
     green='#1E5B44', terra='#B4532A', olive='#6B7B3A', coral='#FF6B4A', electric='#2457FF', indigo='#13205C',
     cyan='#22B8E6', phos='#2BD9C4', amber='#F5B841', sand='#F3EADF', mist='#E9ECEF',
 )
-REGION = [C['teal']] * 6 + [C['gold']] * 6 + [C['laterite']] * 7 + [C['atlantic']] * 3   # the 22 countries, as in the secondary logo
+# one colour per member and observer country, in ring order, as in the secondary logo (tools/make_ring.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_ring import ring_dots   # noqa: E402
+REGION = [c for _, _, c in ring_dots(yaml.safe_load((OUT.parent.parent.parent / 'content' / 'data' / 'members.yaml').read_text(encoding='utf-8'))['members'])[0]]
+N = len(REGION)
+N_WORD = {20: 'Twenty', 21: 'Twenty-one', 22: 'Twenty-two', 23: 'Twenty-three', 24: 'Twenty-four', 25: 'Twenty-five', 26: 'Twenty-six'}.get(N, str(N))
 
 
 def n(x):
@@ -134,7 +142,7 @@ STYLES = [
     ('deco', 'Deco sun', 'The current mark and its family: a sun more than half risen, cut by gaps that widen as it nears the horizon.'),
     ('solid', 'Solid horizon', 'Flat geometry with no cuts: a disc and a bar, eclipses, reflections and split suns.'),
     ('radiant', 'Radiant', 'The sun with rays, bursts and glows: warmer and more optimistic, closer to a classic sunrise.'),
-    ('ring', 'Ring of 22', 'The 22 member countries as dots, in rings, arcs, a spiral and a rising half, in the four regional colours.'),
+    ('ring', f'Ring of {N}', f'The {N} countries as dots, in rings, arcs, a spiral and a rising half, in the four regional colours.'),
     ('monogram', 'Monogram', 'N and P built from geometry, for places where a short form works better than a picture.'),
     ('wordmark', 'Wordmark', 'NP4SE in a constructed alphabet drawn for the lab, in several weights and arrangements.'),
     ('emblem', 'Emblem', 'The mark held in a shape: seal, shield, arch, hexagon, app icon and stamp.'),
@@ -221,40 +229,41 @@ logo(s, 'Glow', 'Rings of fading light around the sun.', W,
 logo(s, 'Badge burst', 'Gold rays inside a navy disc.', V,
      disc(60, 60, 50, C['navy']) + rays(60, 66, 20, 40, 9, 15, 165, C['gold'], 3.5, 'round') + half_disc(60, 66, 15, C['gold']) + rect(18, 68, 84, 3.5, C['teal_l']))
 
-# 4. Ring of 22 ----------------------------------------------------------------
+# 4. Ring of countries ----------------------------------------------------------------
 s = 'ring'
 
 
-def ring22(cx, cy, r, size, colours, sizes=None, start=90, sweep=360, count=22):
+def ring22(cx, cy, r, size, colours, sizes=None, start=90, sweep=360, count=None):
     out = []
+    count = count or N
     for i in range(count):
         a = math.radians(start - sweep * i / (count if sweep == 360 else count - 1))
         out.append(disc(cx + r * math.cos(a), cy - r * math.sin(a), sizes[i] if sizes else size, colours[i % len(colours)]))
     return ''.join(out)
 
 
-logo(s, 'Ring', 'The secondary logo: one dot for each of the 22 countries, in the four regional colours.', V, ring22(60, 60, 40, 5.3, REGION))
-logo(s, 'Rising half', 'The 22 dots as half a ring, rising over the horizon.', W,
+logo(s, 'Ring', f'The secondary logo: one dot for each of the {N} countries, in the four regional colours.', V, ring22(60, 60, 40, 5.3, REGION))
+logo(s, 'Rising half', f'The {N} dots as half a ring, rising over the horizon.', W,
      ring22(60, 60, 44, 3.6, REGION, start=180, sweep=180) + rect(8, 64, 104, 4, C['teal_d']))
-logo(s, 'Growing', 'Dots that grow around the ring: a network gaining weight.', V, ring22(60, 60, 40, 0, REGION, sizes=[2 + i * 0.23 for i in range(22)]))
+logo(s, 'Growing', 'Dots that grow around the ring: a network gaining weight.', V, ring22(60, 60, 40, 0, REGION, sizes=[2 + i * 0.23 * 21 / (N - 1) for i in range(N)]))
 spiral = ''.join(disc(60 + (8 + i * 1.95) * math.cos(math.radians(90 - i * 33)), 60 - (8 + i * 1.95) * math.sin(math.radians(90 - i * 33)),
-                      2 + i * 0.12, REGION[i]) for i in range(22))
-logo(s, 'Spiral', 'The 22 dots on a spiral, outward from a centre.', V, spiral)
-dashes = ''.join(line(60 + 30 * math.cos(math.radians(90 - i * 360 / 22)), 60 - 30 * math.sin(math.radians(90 - i * 360 / 22)),
-                      60 + 46 * math.cos(math.radians(90 - i * 360 / 22)), 60 - 46 * math.sin(math.radians(90 - i * 360 / 22)), REGION[i], 5, 'round')
-                 for i in range(22))
-logo(s, 'Dashes', 'Twenty-two radial dashes, like a dial.', V, dashes)
-atlas_cols = [C['electric']] * 8 + [C['cyan']] * 7 + [C['indigo']] * 7
-logo(s, 'Atlas', 'A rising half ring of 22 dots over an indigo sun, in electric blue and cyan.', W,
+                      2 + i * 0.12, REGION[i]) for i in range(N))
+logo(s, 'Spiral', f'The {N} dots on a spiral, outward from a centre.', V, spiral)
+dashes = ''.join(line(60 + 30 * math.cos(math.radians(90 - i * 360 / N)), 60 - 30 * math.sin(math.radians(90 - i * 360 / N)),
+                      60 + 46 * math.cos(math.radians(90 - i * 360 / N)), 60 - 46 * math.sin(math.radians(90 - i * 360 / N)), REGION[i], 5, 'round')
+                 for i in range(N))
+logo(s, 'Dashes', f'{N_WORD} radial dashes, like a dial.', V, dashes)
+atlas_cols = [C['electric']] * 8 + [C['cyan']] * 8 + [C['indigo']] * (N - 16)
+logo(s, 'Atlas', f'A rising half ring of {N} dots over an indigo sun, in electric blue and cyan.', W,
      ring22(60, 62, 46, 3.4, atlas_cols, start=180, sweep=180) + half_disc(60, 62, 24, C['indigo']) + rect(6, 62, 108, 4, C['electric']))
 arcs = ''.join(path(arc_path(60, 60, 40, 90 - q * 90 - 8, 90 - (q + 1) * 90 + 8), stroke=c, w=9, extra=' stroke-linecap="round"')
                for q, c in enumerate([C['teal'], C['gold'], C['laterite'], C['atlantic']]))
 logo(s, 'Arcs', 'Four arcs, one for each region, joined into a ring.', V, arcs)
 logo(s, 'Ring and sun', 'A navy ring of dots around a gold sun.', V, ring22(60, 60, 42, 3.8, [C['navy']]) + disc(60, 60, 22, C['gold']))
-logo(s, 'Horizon of dots', 'The horizon drawn as 22 dots, the sun rising behind it.', W,
-     half_disc(60, 56, 30, C['gold']) + ''.join(disc(7 + i * 5.05, 61, 2.1, REGION[i]) for i in range(22)))
+logo(s, 'Horizon of dots', f'The horizon drawn as {N} dots, the sun rising behind it.', W,
+     half_disc(60, 56, 30, C['gold']) + ''.join(disc(7 + i * 106.05 / (N - 1), 61, 2.1, REGION[i]) for i in range(N)))
 logo(s, 'Navy ring', 'The ring in one colour, dots alternating in size.', V,
-     ring22(60, 60, 40, 0, [C['navy']], sizes=[5.4 if i % 2 == 0 else 3.2 for i in range(22)]))
+     ring22(60, 60, 40, 0, [C['navy']], sizes=[5.4 if i % 2 == 0 else 3.2 for i in range(N)]))
 
 # 5. Monogram ------------------------------------------------------------------
 s = 'monogram'
@@ -377,8 +386,8 @@ logo(s, 'Hexagon', 'A navy outline hexagon around the sun and horizon.', V,
      poly(hexp, 'none', f' stroke="{C["navy"]}" stroke-width="5" stroke-linejoin="round"') + half_disc(60, 66, 24, C['gold']) + rect(24, 69, 72, 4, C['teal_d']))
 logo(s, 'App icon', 'A rounded square for phones and profiles: the sun in navy on gold.', V,
      rect(6, 6, 108, 108, C['gold'], 26) + deco(60, 70, 32, 70, 4, 2, 1.5, 0.82, C['navy']) + rect(20, 75, 80, 5, C['navy']), ground='own')
-ticks = ''.join(line(60 + 46 * math.cos(math.radians(90 - i * 360 / 22)), 60 - 46 * math.sin(math.radians(90 - i * 360 / 22)),
-                     60 + 52 * math.cos(math.radians(90 - i * 360 / 22)), 60 - 52 * math.sin(math.radians(90 - i * 360 / 22)), C['navy'], 2.5) for i in range(22))
+ticks = ''.join(line(60 + 46 * math.cos(math.radians(90 - i * 360 / N)), 60 - 46 * math.sin(math.radians(90 - i * 360 / N)),
+                     60 + 52 * math.cos(math.radians(90 - i * 360 / N)), 60 - 52 * math.sin(math.radians(90 - i * 360 / N)), C['navy'], 2.5) for i in range(N))
 logo(s, 'Dial', 'Twenty-two ticks around the sun, like a dial.', V, ticks + half_disc(60, 66, 28, C['gold']) + rect(26, 69, 68, 4, C['teal_d']))
 logo(s, 'Day and sea', 'A circle split by the horizon: gold above, teal below.', V,
      path('M10 58A50 50 0 0 1 110 58Z', C['gold']) + path('M10 64H110A50 50 0 0 1 10 64Z', C['teal_d']) + disc(60, 61, 1, 'none'))
@@ -433,7 +442,7 @@ for i in range(-9, 10):
             half.append(disc(x, y, max(0.4, 2.6 * (1 - d / 52) + 0.3), C['gold'] if d < 30 else C['laterite']))
 logo(s, 'Halftone', 'Dots that shrink away from the centre, like a printed photograph.', W, ''.join(half) + rect(8, 61, 104, 4, C['teal_d']))
 bars = ''.join(rect(14 + i * 7.6, 58 - math.sqrt(max(0, 46 ** 2 - (14 + i * 7.6 + 3 - 60) ** 2)), 5.6,
-                    math.sqrt(max(0, 46 ** 2 - (14 + i * 7.6 + 3 - 60) ** 2)), REGION[(i * 2) % 22]) for i in range(13))
+                    math.sqrt(max(0, 46 ** 2 - (14 + i * 7.6 + 3 - 60) ** 2)), REGION[(i * 2) % N]) for i in range(13))
 logo(s, 'Bar chart', 'Thirteen bars whose tops trace the rising sun: a chart and a sunrise at once.', W, bars + rect(10, 59, 100, 4, C['navy']))
 dith = []
 for i in range(-9, 9):
@@ -545,7 +554,7 @@ STYLES2 = [
     ('weave', 'Weave', 'Bands passing over and under each other: countries working together, held in one fabric.'),
     ('hand', 'Hand-drawn', 'Drawn by hand: an ink sun, a brush circle, scribbles and hatching, warmer and less official.'),
     ('arch', 'Architectural', 'The institution as a building: columns, arches, steps and a keystone.'),
-    ('network', 'Constellation', 'Nodes and links: the 22 countries as a network, a star map or a circuit.'),
+    ('network', 'Constellation', f'Nodes and links: the {N} countries as a network, a star map or a circuit.'),
     ('gradient', 'Gradient', 'Light rather than shape: glowing orbs, a sunset fade and aurora ribbons.'),
     ('opart', 'Op art', 'Optical patterns: moiré, sunbursts and suns made only from changes in line weight.'),
     ('pictogram', 'Pictogram', 'The energy itself: a derrick and a turbine, a pylon, solar panels, a platform at sea.'),
@@ -631,12 +640,12 @@ logo(s, 'Earth and sun', 'The sun rising over the curve of the earth.', W,
      disc(60, 34, 15, C['gold']) + path('M2 80Q60 30 118 80Z', C['teal_d']) + path('M14 80Q60 44 106 80', stroke=C['teal_l'], w=1.5))
 rnd = random.Random(7)
 gpts = []
-while len(gpts) < 22:
+while len(gpts) < N:
     x, y = rnd.uniform(22, 98), rnd.uniform(22, 98)
     if (x - 60) ** 2 + (y - 60) ** 2 < 38 ** 2 and all((x - a) ** 2 + (y - b) ** 2 > 90 for a, b in gpts):
         gpts.append((x, y))
-links = ''.join(line(*gpts[i], *gpts[j], C['atlantic'], 1) for i in range(22) for j in range(i) if (gpts[i][0] - gpts[j][0]) ** 2 + (gpts[i][1] - gpts[j][1]) ** 2 < 330)
-logo(s, 'Networked globe', 'Twenty-two points on a globe, linked to their neighbours.', V,
+links = ''.join(line(*gpts[i], *gpts[j], C['atlantic'], 1) for i in range(N) for j in range(i) if (gpts[i][0] - gpts[j][0]) ** 2 + (gpts[i][1] - gpts[j][1]) ** 2 < 330)
+logo(s, 'Networked globe', f'{N_WORD} points on a globe, linked to their neighbours.', V,
      disc(60, 60, 46, '#EAF2F8') + ring(60, 60, 46, C['navy'], 2) + links + ''.join(disc(x, y, 2.6, REGION[i]) for i, (x, y) in enumerate(gpts)))
 logo(s, 'Pin', 'A map pin holding the rising sun.', V,
      path('M60 112C60 112 22 70 22 46A38 38 0 0 1 98 46C98 70 60 112 60 112Z', C['navy']) + half_disc(60, 52, 22, C['gold_l']) + rect(36, 54, 48, 3.5, C['teal_l']))
@@ -812,18 +821,18 @@ logo(s, 'Tower', 'A tall tower casting a beam of light.', V,
 s = 'network'
 rnd = random.Random(3)
 nodes = []
-while len(nodes) < 22:
+while len(nodes) < N:
     x, y = rnd.uniform(12, 108), rnd.uniform(12, 108)
     if all((x - a) ** 2 + (y - b) ** 2 > 220 for a, b in nodes):
         nodes.append((x, y))
-edges = ''.join(line(*nodes[i], *nodes[j], C['line'] if False else '#9FB3C2', 1.4) for i in range(22) for j in range(i) if (nodes[i][0] - nodes[j][0]) ** 2 + (nodes[i][1] - nodes[j][1]) ** 2 < 640)
-logo(s, 'Network', 'Twenty-two nodes linked to their neighbours.', V, edges + ''.join(disc(x, y, 3.6, REGION[i]) for i, (x, y) in enumerate(nodes)))
+edges = ''.join(line(*nodes[i], *nodes[j], C['line'] if False else '#9FB3C2', 1.4) for i in range(N) for j in range(i) if (nodes[i][0] - nodes[j][0]) ** 2 + (nodes[i][1] - nodes[j][1]) ** 2 < 640)
+logo(s, 'Network', f'{N_WORD} nodes linked to their neighbours.', V, edges + ''.join(disc(x, y, 3.6, REGION[i]) for i, (x, y) in enumerate(nodes)))
 starpts = [(60 + 34 * math.cos(math.radians(a)), 66 - 34 * math.sin(math.radians(a))) for a in range(0, 181, 30)]
 logo(s, 'Star map', 'Stars joined into the shape of the rising sun.', W,
      polyline(starpts, C['navy'], 1.4) + ''.join(line(60, 66, x, y, C['navy'], .8) for x, y in starpts[1:-1]) + ''.join(disc(x, y, 3.2, C['gold']) for x, y in starpts) + disc(60, 66, 4.5, C['gold']))
 LOGOS[-1]['view'] = '0 20 120 56'
-hub = ''.join(line(60, 60, 60 + 44 * math.cos(math.radians(90 - i * 360 / 22)), 60 - 44 * math.sin(math.radians(90 - i * 360 / 22)), '#B3C3CF', 1.2) for i in range(22))
-logo(s, 'Hub and spokes', 'A centre linked to 22 points: the group and its members.', V, hub + ring22(60, 60, 44, 3.6, REGION) + disc(60, 60, 12, C['gold']))
+hub = ''.join(line(60, 60, 60 + 44 * math.cos(math.radians(90 - i * 360 / N)), 60 - 44 * math.sin(math.radians(90 - i * 360 / N)), '#B3C3CF', 1.2) for i in range(N))
+logo(s, 'Hub and spokes', f'A centre linked to {N} points: the group and its members.', V, hub + ring22(60, 60, 44, 3.6, REGION) + disc(60, 60, 12, C['gold']))
 mesh_p = [(60, 66)] + [(60 + r_ * math.cos(math.radians(a)), 66 - r_ * math.sin(math.radians(a))) for r_ in (22, 42) for a in range(0, 181, 45 if r_ == 22 else 30)]
 mesh_e = ''.join(line(*mesh_p[i], *mesh_p[j], C['teal_d'], 1.4) for i in range(len(mesh_p)) for j in range(i) if (mesh_p[i][0] - mesh_p[j][0]) ** 2 + (mesh_p[i][1] - mesh_p[j][1]) ** 2 < 600)
 logo(s, 'Mesh', 'A triangular mesh in the shape of the sun.', W, mesh_e + ''.join(disc(x, y, 2.8, C['gold']) for x, y in mesh_p))

@@ -12,7 +12,7 @@
    data-logo on <html>, kept in this browser and shared as ?logo=NNN. Reset goes back to the plain v2. */
 (function () {
   'use strict';
-  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo', HKEY = 'np-hero';
+  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo', HKEY = 'np-hero2';
   var BASE = (document.querySelector('meta[name="np:base"]') || {}).content || '/';
   var SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
   var SERIF = 'Georgia,"Times New Roman",serif';
