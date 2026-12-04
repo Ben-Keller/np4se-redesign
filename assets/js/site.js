@@ -809,10 +809,12 @@
     host.innerHTML = h;
   }
 
-  /* home: click a country to open its page */
+  /* home: click a country to open it (its page, or its entry on the members page) */
   $$('[data-map="home"]').forEach(function (host) {
-    buildMap(host, { interactive: true, animate: true, onPick: function (m) { if (m.u) location.href = NP.url(m.u); } });
-    legend($('[data-legend]', host.parentNode), 'region');
+    buildMap(host, { interactive: true, animate: true, former: true, onPick: function (m) { if (m.u) location.href = NP.url(m.u); } });
+    var hleg = $('[data-legend]', host.parentNode);
+    if (hleg) hleg.setAttribute('data-former', '');
+    legend(hleg, 'region');
   });
 
   /* members page: filters, colour modes, profile panel */
@@ -850,7 +852,7 @@
       h += '<dl class="kv"><dt>Status</dt><dd>' + ROLE[m.role] + '</dd>' + (stage && m.role !== 'peer' ? '<dt>Stage</dt><dd>' + stage + '</dd>' : '') + '<dt>Capital</dt><dd>' + esc(m.cap) + ' <span class="small num" style="color:var(--ink-3)">' + lat + ' ' + lon + '</span></dd>';
       h += (m.np ? '<dt>Publications</dt><dd class="num">' + m.np + '</dd>' : '') + (m.ne ? '<dt>Events</dt><dd class="num">' + m.ne + '</dd>' : '') + '</dl>';
       if (m.rel && m.rel.length) h += '<div class="rel"><span class="label">Latest</span>' + m.rel.map(function (r) { return '<a href="' + esc(NP.url(r[1])) + '">' + esc(r[0]) + '<small>' + esc(r[2]) + ' \u00b7 ' + r[3] + '</small></a>'; }).join('') + '</div>';
-      h += '<div class="btnrow">' + (m.u ? '<a class="btn sm" href="' + esc(NP.url(m.u)) + '">' + esc(m.n) + ' page</a>' : '') + '<button class="btn sm line" type="button" data-clear>Clear</button></div></div>';
+      h += '<div class="btnrow">' + (m.u && m.u.indexOf('#') < 0 ? '<a class="btn sm" href="' + esc(NP.url(m.u)) + '">' + esc(m.n) + ' page</a>' : '') + '<button class="btn sm line" type="button" data-clear>Clear</button></div></div>';
       panel.innerHTML = h;
       if (!RM) replay(panel, 'swap');
       $('[data-clear]', panel).addEventListener('click', function () { selected = null; map.select(null); $$('.rg .sel', page).forEach(function (a) { a.classList.remove('sel'); }); panel.innerHTML = panel0; if (!RM) replay(panel, 'swap'); });

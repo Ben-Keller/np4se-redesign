@@ -167,11 +167,17 @@ for k, r in MEMB['regions'].items():
 REGIONS['peer'] = {'key': 'peer', 'name': 'Established producer peers', 'colour': 'peer', 'hex': HEX['peer'], 'ink': INK['peer'], 'photo': photo('rig-blue'), 'caption': ''}
 
 COUNTRY_FILES = {p.stem: read_md(p) for p in sorted((CONTENT / 'countries').glob('*.md'))}
+# Country pages can be switched off (country_pages: false in site.yaml). Each country then lives in the members page's
+# map and profile panel (/members/#slug), and its old page address forwards there.
+COUNTRY_PAGES = SITE.get('country_pages', True) is not False
+COUNTRY_MOVED = {}
 MEMBERS, PEERS = [], []
 for m in MEMB['members']:
     m = dict({'legacy_production': False, 'banner': None, 'photo': None, 'photo_caption': None, 'stage': ''}, **m)
     m['colour'] = REGION_COLOURS[m['region']]
-    m['url'] = f"/{m['slug']}/"
+    m['url'] = f"/{m['slug']}/" if COUNTRY_PAGES else f"/members/#{m['slug']}"
+    if not COUNTRY_PAGES:
+        COUNTRY_MOVED[f"/{m['slug']}/"] = m['url']
     m['pt'] = project(m['lon'], m['lat'])
     m['role_label'] = ROLE_LABEL[m['role']]
     m['stage_short'] = STAGE_SHORT.get(m.get('stage') or '', '')
@@ -395,6 +401,8 @@ def fix_internal(href):
         return href
     path, frag = (href.split('#', 1) + [''])[:2]
     path, q = (path.split('?', 1) + [''])[:2]
+    if (path if path.endswith('/') else path + '/') in COUNTRY_MOVED:
+        return COUNTRY_MOVED[path if path.endswith('/') else path + '/']
     if path.startswith('/assets/') or path in KNOWN_URLS:
         return href
     if not path.endswith('/') and '.' not in path.rsplit('/', 1)[-1]:
@@ -747,7 +755,7 @@ for p in PUBS:
     route(p['url'], 'publication.html', title=p['title'], nav='resources', description=p['summary'], item=p)
 for e in EVENTS:
     route(e['url'], 'event.html', title=e['title'], nav='events', description=e['summary'], item=e)
-for m in MEMBERS:
+for m in (MEMBERS if COUNTRY_PAGES else []):
     route(m['url'], 'country.html', title=m['name'], nav='members',
           description=f"{m['name']} in the New Producers Group: {m['role_label'].lower()}" + (f", {m['stage'].lower()} stage" if m.get('stage') else '') + '. Publications, events and resources.', c=m)
 for t in THEME.values():
@@ -840,6 +848,9 @@ def write_data_js():
             idx.append({'t': c['name'], 'u': url, 'k': 'Country · ' + c['role_label'], 's': REGIONS[c['region']]['name'], 'x': c['capital'], 'y': 0})
         else:
             idx.append({'t': ctx.get('title') or SITE['name'], 'u': url, 'k': 'Page', 's': excerpt(ctx.get('description') or '', 150), 'x': '', 'y': 0})
+    if not COUNTRY_PAGES:
+        for c in MEMBERS:
+            idx.append({'t': c['name'], 'u': c['url'], 'k': 'Country · ' + c['role_label'], 's': REGIONS[c['region']]['name'], 'x': c['capital'], 'y': 0})
     for t in THEME.values():
         if t['url'] in KNOWN_URLS:
             idx.append({'t': t['name'], 'u': t['url'], 'k': 'Theme', 's': '', 'x': '', 'y': 0})
@@ -884,6 +895,8 @@ def old_addresses():
         pairs.append((f"/event-tag/{t['slug']}/", new_url))
         if t['url'] not in KNOWN_URLS:
             pairs.append((t['url'], new_url))
+    # without country pages, their addresses (and old ones that led to them) forward to the members page
+    pairs = [(o, COUNTRY_MOVED.get(n, n)) for o, n in pairs] + list(COUNTRY_MOVED.items())
     return pairs
 
 def write_host_files():
@@ -977,7 +990,7 @@ if __name__ == '__main__':
     print(f'Built {n_html} pages into {OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT}/ ({where})')
     if n_redirects:
         print(f'  {n_redirects} redirect pages for old addresses' + ('; search engines asked not to index this address' if NOINDEX else ''))
-    print(f'  {len(PUBS)} publications, {len(EVENTS)} events, {len(MEMBERS)} country pages, '
+    print(f'  {len(PUBS)} publications, {len(EVENTS)} events, {len(MEMBERS)} countries ' + ('with their own pages' if COUNTRY_PAGES else 'on the members page') + ', '
           f'{sum(1 for u in KNOWN_URLS if u.startswith("/category/"))} themes, {sum(1 for u in KNOWN_URLS if u.startswith("/tag/"))} topics')
     for w in sorted(set(BUILD_WARNINGS)):
         print('  warning:', w)

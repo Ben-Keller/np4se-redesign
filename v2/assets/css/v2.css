@@ -861,7 +861,7 @@ header.top,.site-foot,.search-panel,.btn,.crumb,.seg,.taxa,.filters,.field label
 
 /* ---------- the bold block, last so it wins over the components inside it ---------- */
 .bold p,.bold dd,.bold li,.bold .by,.bold .sum,.bold .lead,.bold .body,.bold .small,.bold .deflist p,.bold .comp p,.bold .case p{color:var(--on-block-2)}
-.bold h2,.bold h3,.bold h4,.bold b,.bold dt,.bold .ct{color:var(--on-block)}
+.bold h1,.bold h2,.bold h3,.bold h4,.bold b,.bold dt,.bold .ct{color:var(--on-block)}
 .bold .meta,.bold .kv dt,.bold .where,.bold .tx-type,.bold figcaption,.bold .when span,.bold .cnt{color:var(--on-block-3)}
 .bold .form-card,.bold .form-card h3,.bold .form-card label,.bold .form-card b{color:var(--ink)}
 .bold .form-card p{color:var(--ink-2)}
@@ -1011,3 +1011,12 @@ body.menu-open header.top .hbar{opacity:0}
   .bold{background:none;color:var(--ink)}
   body{font-size:12pt}
 }
+
+/* ---------- members area: current projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:8px}
+@media (max-width:960px){ .projects{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){ .projects{grid-template-columns:1fr} }
+.project{border-top:2px solid var(--sec-rule);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.project p{color:var(--ink-2)}
+.project .arrow{margin-top:auto}
+.pstat{align-self:flex-start;font-family:var(--font-ui);font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}

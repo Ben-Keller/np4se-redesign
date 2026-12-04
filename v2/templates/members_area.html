@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% import 'macros.html' as ui %}
 {% set A = P.members_area %}
+{% set join_mail = 'mailto:' ~ site.emails.members ~ '?subject=' ~ ('Joining the New Producers for Sustainable Energy'|urlencode) %}
 {% macro items(sec) -%}
 {% set its = sec['items'] %}
 {% for it in its %}
@@ -22,7 +23,7 @@
       <p class="body mt-m">{{ A.membership['items'][0].text }}</p>
       <div class="btnrow mt-l">
         <a class="btn" href="{{ site.forum }}" rel="noopener">Log in</a>
-        <a class="btn line" href="/contact-us/">Request log in details</a>
+        <a class="btn line" href="{{ join_mail }}">{{ A.join_cta }}</a>
       </div>
     </div>
   </div>
@@ -31,45 +32,31 @@
 <section class="band">
   <div class="wrap tiles3">
     <div class="tile" id="membership">
-      <h2 class="d3">{{ A.membership.title }}</h2>
+      <h2 class="d3">{{ A.join_title }}</h2>
+      <p class="body mt-m">{{ A.join_text }}</p>
+      <p class="body mt-s">{{ A.membership['items'][3].text }}</p>
+      <div class="btnrow mt-l"><a class="btn" href="{{ join_mail }}">{{ A.join_cta }}</a><a class="btn line" href="/get-involved/#member">Membership and costs</a></div>
+    </div>
+    <div class="tile" id="offer">
+      <h2 class="d3">{{ A.offer_title }}</h2>
       <ul class="ticklist mt-m">
-        <li>{{ A.membership['items'][1]|link_text }} <a class="arrow" href="{{ site.forum }}" rel="noopener">Log in</a></li>
-        <li>{{ A.membership['items'][3].text }}</li>
-        <li>{{ A.membership['items'][4].text }} <a class="arrow" href="{{ A.membership['items'][5].link }}">Invite</a></li>
+        {% for o in A.offer %}<li><b>{{ o.title }}.</b> {{ o.text }}{% if o.email %} Email {{ ui.copy(site.emails.members) }}{% endif %}{% if o.forum %} <a class="arrow" href="{{ site.forum }}" rel="noopener">Log in</a>{% endif %}</li>
+        {% endfor %}
       </ul>
     </div>
-    <div class="tile" id="helpdesk">
-      <h2 class="d3">{{ A.helpdesk.title }}</h2>
-      <ul class="ticklist mt-m">{{ items(A.helpdesk) }}</ul>
-      <p class="small mt-m">Email {{ ui.copy(site.emails.members) }}</p>
-    </div>
   </div>
 </section>
 
-<section class="band pt-0" id="exchange">
+<section class="band pt-0" id="projects">
   <div class="wrap">
-    {{ ui.sec_head(None, A.exchange.title, A.exchange['items'][0].text) }}
-    <div class="cards3">
-      {% for ex in A.exchanges %}
-      <figure class="exch">{{ ui.ph(ex.image, ex.alt) }}<figcaption><b>{{ ex.title|replace('-', '–') }}</b><span>{{ ex.date|replace('-', '–') }}</span></figcaption></figure>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band pt-0" id="labs">
-  <div class="wrap">
-    {{ ui.sec_head(None, A.labs_title, A.labs_intro[0]) }}
-    <ul class="inline-list">{% for l in A.labs_list %}<li>{{ l }}</li>{% endfor %}</ul>
-    <div class="labs mt-l">
-      {% for lab in A.labs %}
-      <article class="lab">
-        {{ ui.ph(lab.image, lab.alt) }}
-        <div class="lab-tx">
-          <h3 class="d4">{{ lab.title }}</h3>
-          {% for p in lab.paragraphs %}<p>{{ p }}</p>{% endfor %}
-          {% if lab.link %}<p><a class="arrow" href="{{ lab.link }}">Find out more</a></p>{% endif %}
-        </div>
+    {{ ui.sec_head(None, A.projects_title, A.projects_intro) }}
+    <div class="projects">
+      {% for pr in A.projects %}
+      <article class="project">
+        <span class="pstat">{{ pr.status }}</span>
+        <h3 class="d4">{{ pr.title }}</h3>
+        <p>{{ pr.text }}</p>
+        {% if pr.link %}<p><a class="arrow" href="{{ pr.link }}">Find out more</a></p>{% endif %}
       </article>
       {% endfor %}
     </div>
@@ -77,9 +64,9 @@
 </section>
 
 <section class="band pt-0">
-  <div class="wrap cta-row">
-    <div><h2 class="d3">{{ P.get_involved.member.individuals_title }}</h2><p class="body mt-s">{{ P.get_involved.member.individuals[0] }}</p></div>
-    <div class="btnrow"><a class="btn" href="/get-involved/#member">Become a member</a><a class="btn line" href="/contact-us/">Contact us</a></div>
+  <div class="wrap tiles3">
+    <div class="tile"><h2 class="d3">For member countries</h2><p class="body mt-s">Ask to take part in any of these programmes, or tell us what your agency is working on.</p><div class="btnrow mt-m"><a class="btn" href="{{ join_mail }}">{{ A.join_cta }}</a></div></div>
+    <div class="tile" id="support"><h2 class="d3">{{ A.funders_title }}</h2><p class="body mt-s">{{ A.funders_text }}</p><div class="btnrow mt-m"><a class="btn line" href="/get-involved/#sponsor">Support our work</a></div></div>
   </div>
 </section>
 {% endblock %}

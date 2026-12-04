@@ -450,6 +450,52 @@ get_involved:
       logo: /assets/img/wp/2020-12-comsec-logo.webp
   banner_alt: Two people on a rocky outcrop against a sunset
 members_area:
+  # the page as agreed with Valerie (Nov 2026): membership is about joining, the offer is listed in one place,
+  # and current projects are shown with ways for member countries and funders to take part
+  join_title: Join the group
+  join_text: Prospective and new oil and gas producers can join as member countries, and established producers as peers. Officials and state-owned enterprises from these countries can join as individual members.
+  join_cta: Ask about joining
+  offer_title: What members can do with us
+  offer:
+  - title: Annual meeting and roundtables
+    text: Meet officials from other new producers every year, and in roundtables on the questions your agency is working on.
+  - title: Training and workshops
+    text: Practical courses for government teams, from licensing and negotiation to emissions management.
+  - title: Help desk
+    text: Ask our team for advice. We consult other producers and experts to give answers that are balanced and practical.
+    email: true
+  - title: Policy labs
+    text: A government team works with us on one policy problem, from defining it to putting the reform in place.
+  - title: Exchanges with your peers
+    text: Country visits and bilateral exchanges, with experts supporting the discussions, that often lead to lasting mentoring between agencies.
+  - title: Discussion platform
+    text: Ask questions and discuss policy challenges with other governments on our platform for governments and NOCs only.
+    forum: true
+  projects_title: What we are working on now
+  projects_intro: Our current programmes. Member countries can take part in them, and funders can help us take them to more countries.
+  projects:
+  - title: AI Advisory Desk
+    status: In development
+    text: On-demand access to the network's fourteen years of practical oversight experience, with a human in the loop validating policy options. A beta for member governments is planned within six months.
+    link: /resources-and-publications/sovereign-ai-initiative/
+  - title: Upstream National Emissions Dashboard
+    status: Pilot
+    text: An auditable, source-resolved methane and greenhouse-gas monitoring capability owned by the national regulator, built with a national regulatory agency and a leading national university.
+    link: /resources-and-publications/sovereign-ai-initiative/
+  - title: Methane MMRV Programme
+    status: Under way, with AFREC
+    text: Getting low-income gas exporters ready for the new methane rules for imports in the EU, Korea and Japan.
+    link: /methane-programme/
+  - title: Emissions Lab
+    status: Open to member countries
+    text: A government and NOC-led effort towards near-zero methane emissions and no net increase in national emissions from the oil and gas sector.
+    link: null
+  - title: Future Economy Lab
+    status: Open to member countries
+    text: A one-year process with a national team to map transition-proof growth and the role oil and gas can play in it, with the Tecnológico de Monterrey and Oxford's TIDE centre.
+    link: null
+  funders_title: Support this work
+  funders_text: Funders can help us extend these programmes to more member countries.
   slides:
   - /assets/img/wp/2020-12-tq566ypo-e1610386524420.webp
   - /assets/img/wp/2021-01-img-9679-scaled-e1609954139435-1980x772.webp

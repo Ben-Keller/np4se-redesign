@@ -929,3 +929,10 @@ body.menu-open .totop,body.search-open .totop{opacity:0;visibility:hidden}
   .band{padding-block:24px}
   body{font-size:12pt}
 }
+
+/* ---------- members area: current projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:8px}
+@media (max-width:960px){ .projects{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){ .projects{grid-template-columns:1fr} }
+.project{border-top:2px solid currentColor;padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.pstat{align-self:flex-start;font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:rgba(0,102,95,.1);color:#00665F}
