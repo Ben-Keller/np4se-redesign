@@ -262,7 +262,9 @@ figure{margin:0}
 .hero .lead{margin-top:22px;max-width:56ch}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .hero-ph{position:relative}
-.hero-ph>img{width:100%;aspect-ratio:21/9;max-height:580px;min-height:300px;object-fit:cover;object-position:50% 58%;background:var(--mist)}
+/* until the photo arrives, its tiny copy (--lqip, built into the page) fills the same box */
+.hero-ph>img{width:100%;aspect-ratio:21/9;max-height:580px;min-height:300px;object-fit:cover;object-position:50% 58%;background:var(--lqip,none) 50% 58%/cover no-repeat var(--mist)}
+.hero-lq{display:none}
 .hero-ph figcaption{max-width:1240px;margin:10px auto 0;padding-inline:var(--gut);font-size:13.5px;color:var(--ink-3)}
 .badge-row{position:absolute;left:0;right:0;top:0;pointer-events:none}
 .badge-row .wrap{display:flex;justify-content:flex-end}

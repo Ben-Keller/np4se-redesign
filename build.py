@@ -15,7 +15,7 @@ next to the main one, so the workflow publishes both for comparison.
 Requires Python 3.9+ with PyYAML, Jinja2, BeautifulSoup4 and Pillow:
     pip install pyyaml jinja2 beautifulsoup4 pillow
 """
-import argparse, datetime, hashlib, html, json, math, re, shutil, sys, unicodedata
+import argparse, base64, datetime, hashlib, html, io, json, math, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -105,6 +105,35 @@ def photo(key):
     """Stock photo record by key -> dict(src, alt, place, by)."""
     ph = PHOTOS[key]
     return {'key': key, 'src': f'/assets/img/photos/{key}.webp', 'alt': ph['alt'], 'place': ph.get('place') or '', 'by': ph['by']}
+
+# The home page's lead photo: smaller copies for smaller screens (written into the build by write_hero_sizes),
+# and a tiny blurred copy built into the page itself, so the photo's colours are there from the first frame.
+HERO_WIDTHS = (640, 960, 1280)
+HERO_SIZES = set()
+
+def hero_photo(key):
+    p = photo(key)
+    f = ROOT / p['src'].lstrip('/')
+    with Image.open(f) as im:
+        w, h = im.size
+        small = im.convert('RGB').resize((32, max(1, round(32 * h / w))), Image.LANCZOS)
+    buf = io.BytesIO()
+    small.save(buf, 'WEBP', quality=60)
+    widths = [x for x in HERO_WIDTHS if x < w]
+    for x in widths:
+        HERO_SIZES.add((p['src'], x))
+    stem = p['src'][:-len('.webp')]
+    p.update(w=w, h=h, lqip='data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii'),
+             srcset=', '.join([f'{stem}-{x}.webp {x}w' for x in widths] + [f"{p['src']} {w}w"]))
+    return p
+
+def write_hero_sizes():
+    for src, x in sorted(HERO_SIZES):
+        out = OUT / src.lstrip('/').replace('.webp', f'-{x}.webp')
+        if out.exists():
+            continue
+        with Image.open(ROOT / src.lstrip('/')) as im:
+            im.convert('RGB').resize((x, round(x * im.size[1] / im.size[0])), Image.LANCZOS).save(out, 'WEBP', quality=80, method=6)
 
 # Covers: the first page of a publication's PDF, rendered into assets/img/covers/<slug>.webp by
 # tools/make_covers.py. Publications without one keep their photo or a plain title card.
@@ -482,6 +511,14 @@ def process_body(raw):
 # --------------------------------------------------------------------------- URLs (prod: root-relative with BASE_PATH; preview: relative + index.html)
 URL_ATTRS = re.compile(r'(\s(?:href|src|action|data-src|poster|data-href)=")(/(?!/)[^"]*)"')
 CSS_URLS = re.compile(r'url\((["\']?)(/(?!/)[^)"\']*)\1\)')
+SRCSET = re.compile(r'(\ssrcset=")([^"]*)"')
+
+def map_srcset(m, fix):
+    parts = []
+    for c in m.group(2).split(','):
+        bits = c.strip().split(' ', 1)
+        parts.append(' '.join([fix(bits[0])] + bits[1:]))
+    return f'{m.group(1)}{", ".join(parts)}"'
 
 def rel_url(target, page_url):
     if not target.startswith('/') or target.startswith('//'):
@@ -503,12 +540,14 @@ def finalise(html_str, page_url):
         if BASE_PATH:
             html_str = URL_ATTRS.sub(lambda m: f'{m.group(1)}{BASE_PATH}{m.group(2)}"', html_str)
             html_str = CSS_URLS.sub(lambda m: f'url({m.group(1)}{BASE_PATH}{m.group(2)}{m.group(1)})', html_str)
+            html_str = SRCSET.sub(lambda m: map_srcset(m, lambda u: BASE_PATH + u if u.startswith('/') and not u.startswith('//') else u), html_str)
         return html_str
     def attr(m):
         # keep absolute canonical/og URLs alone (they are built with site.url)
         return f'{m.group(1)}{rel_url(m.group(2), page_url)}"'
     html_str = URL_ATTRS.sub(attr, html_str)
     html_str = CSS_URLS.sub(lambda m: f'url({m.group(1)}{rel_url(m.group(2), page_url)}{m.group(1)})', html_str)
+    html_str = SRCSET.sub(lambda m: map_srcset(m, lambda u: rel_url(u, page_url)), html_str)
     return html_str
 
 # --------------------------------------------------------------------------- jinja
@@ -638,7 +677,7 @@ FORM_SUBJECTS = {'contact': 'Enquiry from the website', 'membership': 'Membershi
                  'subscribe': 'Subscribe to updates', 'unsubscribe': 'Unsubscribe from updates'}
 
 env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, PUBS=PUBS, EVENTS=EVENTS, THEME=THEME, VOICES=VOICES, SPOTLIGHTS=SPOTLIGHTS, regions=REGIONS, members=MEMBERS, active=ACTIVE, peers=PEERS, themes=THEME, topics=TOPIC,
-                   photo=photo, dims=dims, preview=PREVIEW, year=TODAY.year, N_COUNTRIES=N_COUNTRIES,
+                   photo=photo, hero_photo=hero_photo, dims=dims, preview=PREVIEW, year=TODAY.year, N_COUNTRIES=N_COUNTRIES,
                    N_MEMBERS=N_MEMBERS, N_OBSERVERS=N_OBSERVERS, STAGE_COLOURS=STAGE_COLOURS, HEX=HEX, INK=INK,
                    country_options=COUNTRY_OPTIONS, role_label=ROLE_LABEL, related=related, item_by_ref=item_by_ref,
                    stage_short=STAGE_SHORT, stage_note_text=(MEMB.get('stage_note') or '').replace(': ', ' has ') + '.',
@@ -887,7 +926,9 @@ def link_check():
     files = {unicodedata.normalize('NFC', p.relative_to(OUT).as_posix()) for p in OUT.rglob('*') if p.is_file()}
     for p in OUT.rglob('*.html'):
         page_dir = p.parent
-        for u in HREF.findall(p.read_text(encoding='utf-8')):
+        text = p.read_text(encoding='utf-8')
+        cands = HREF.findall(text) + [c.strip().split(' ')[0] for m in SRCSET.finditer(text) for c in m.group(2).split(',')]
+        for u in cands:
             u = html.unescape(u)
             if re.match(r'^(https?:|mailto:|tel:|#|data:|javascript:)', u) or u.startswith('//'):
                 continue
@@ -924,6 +965,7 @@ def copy_data_images():
 if __name__ == '__main__':
     render_all()
     copy_assets()
+    write_hero_sizes()
     if DESIGN == 'v2' and LOGO_LAB.exists():   # the design panel's Logo tab reads the same list as the lab page
         shutil.copy2(LOGO_LAB, OUT / 'assets' / 'img' / 'logo-lab' / 'logos.json')
     write_data_js()

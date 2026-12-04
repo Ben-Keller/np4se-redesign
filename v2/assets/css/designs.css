@@ -166,6 +166,25 @@ html[data-design="glass"]{
 html[data-cover="clear"] .home .hero-ph::after{display:none}
 html[data-cover="clear"] .home .hero-ph>img{filter:none}
 html[data-cover="clear"][data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) :is(.mt,.caret,.search-btn,.logo .wm){text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35)}
+/* the home page's dawn (html.dawn, set before the first paint; site.js runs it). From the first frame the photo's tiny
+   blurred copy, the shading and the dark patch are in place, so the page already looks like itself. The title, lead and
+   buttons arrive together once the title's typeface is ready (or after a second at most), the photo comes into focus
+   from the horizon up as soon as it has loaded, and on the first page of a visit the logo's sun rises in the header.
+   If the script never runs, the same things happen on a timer. */
+[data-design="glass"] .home .hero-lq{display:block;position:absolute;inset:0;background:var(--lqip) 50% 55%/cover no-repeat var(--block);filter:blur(22px) saturate(1.15);transform:scale(1.1)}
+[data-design="glass"] .home .hero-ph>img{position:relative;background:none}
+@keyframes dawnText{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dawnTextLate{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dawnFocus{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes dawnFocusLate{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+/* (the Late copies are the stylesheet's own timers: a different name, so the script's start begins afresh rather than joining them part-way) */
+html.dawn .home .hero-tx,html.dawn .home .hero-ph figcaption{animation:dawnTextLate .9s cubic-bezier(.2,.7,.2,1) 2.4s both}
+html.dawn.dawn-go .home .hero-tx{animation:dawnText 1.1s cubic-bezier(.16,.8,.24,1) both}
+html.dawn.dawn-go .home .hero-ph figcaption{animation:dawnText 1.1s cubic-bezier(.16,.8,.24,1) .5s both}
+html.dawn .home .hero-ph>img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 40%,#000 60%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 40%,#000 60%,#000 100%);
+  -webkit-mask-size:100% 250%;mask-size:100% 250%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:dawnFocusLate 1.8s cubic-bezier(.33,.55,.2,1) 3.2s both}
+html.dawn .home .hero-ph>img.dawn-in{animation:dawnFocus 1.8s cubic-bezier(.33,.55,.2,1) both}
+html.dawn-sun header.top .logo .hz-sun{visibility:hidden;animation:hzShow 0s 2.4s forwards}
 [data-design="glass"] .home .hero-ph figcaption{position:absolute;right:var(--gut);bottom:22px;z-index:2;margin:0;color:rgba(255,255,255,.75)}
 [data-design="glass"] .home .hero-tx{position:relative;z-index:3;align-self:end;width:100%;padding-top:calc(var(--head) + 40px);padding-bottom:clamp(64px,9vw,128px)}
 [data-design="glass"] .home .hero-tx>*{max-width:min(760px,100%)}

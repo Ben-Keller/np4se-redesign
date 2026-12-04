@@ -5,7 +5,7 @@
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"NGO","name":site.name,"alternateName":["NP4SE","New Producers Group"],"url":site.url,"logo":site_url ~ "/assets/img/apple-touch-icon.png","email":site.emails.contact,"sameAs":[site.linkedin],"address":{"@type":"PostalAddress","streetAddress":"71-75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"}}|tojson_attr }}</script>
 {% endblock %}
 {% set H = P.home %}
-{% set hp = photo('coast-boats') %}
+{% set hp = hero_photo('coast-boats') %}
 {% block main %}
 <section class="hero">
   <div class="wrap hero-tx">
@@ -15,8 +15,10 @@
     <p class="lead">{{ H.hero_lead }}</p>
     <div class="ctas"><a class="btn" href="/members/">Member countries</a>{% if flagship %}<a class="btn line" href="{{ flagship.url }}">Guidelines for Good Governance 2026</a>{% endif %}</div>
   </div>
-  <figure class="hero-ph">
-    {{ ui.img(hp.src, hp.alt, eager=True) }}
+  {# the photo's tiny blurred copy is in the page itself (--lqip), so its colours are there before the photo arrives #}
+  <figure class="hero-ph" style="--lqip:url('{{ hp.lqip }}')">
+    <span class="hero-lq" aria-hidden="true"></span>
+    <img src="{{ hp.src }}" srcset="{{ hp.srcset }}" sizes="100vw" alt="{{ hp.alt }}" width="{{ hp.w }}" height="{{ hp.h }}" fetchpriority="high" decoding="async">
     <figcaption>{{ hp.place }}</figcaption>
     <div class="badge-row" aria-hidden="true"><div class="wrap"><div class="sunbadge">{{ ui.ring() }}</div></div></div>
   </figure>

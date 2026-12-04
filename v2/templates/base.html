@@ -35,13 +35,22 @@
 <script src="{{ asset('/assets/js/look.js') }}"></script>
 {% endif %}<script>
 /* Motion: note that scripts run, and play the sunrise intro on the first page of a visit
-   (never for people who have asked their device for reduced motion). */
+   (never for people who have asked their device for reduced motion). On the home page of a design whose
+   photo fills the screen (glass), the page itself is the sunrise ('dawn', in designs.css and site.js):
+   the title arrives once, the photo comes into focus from the horizon up, and on the first page of a visit
+   the logo's sun rises in the header instead of the full-screen intro. */
 (function (h) {
   h.className += ' js';
-  {% if page.url != '/404.html' %}try { if (!sessionStorage.getItem('np-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.className += ' intro-on'; } catch (e) {}{% endif %}
+  {% if page.url != '/404.html' %}try {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, first = !sessionStorage.getItem('np-intro');
+    if (!still && {{ 'true' if page.url == '/' else 'false' }} && h.getAttribute('data-design') === 'glass') {
+      h.className += ' dawn' + (first ? ' dawn-sun' : '');
+      if (first) sessionStorage.setItem('np-intro', '1');
+    } else if (first && !still) h.className += ' intro-on';
+  } catch (e) {}{% endif %}
 })(document.documentElement);
-/* This design: its figures count up, a few more things arrive as you scroll, and the hero photo rises from its horizon. */
-window.NP_CFG = { counters: '.facts dt, .callout .big, .etype .cnt .num, .region h3 .num, .rg h2 .num', parallax: false, rise: '.hero-ph > img',
+/* This design: its figures count up and a few more things arrive as you scroll. */
+window.NP_CFG = { counters: '.facts dt, .callout .big, .etype .cnt .num, .region h3 .num, .rg h2 .num', parallax: false,
   single: '.intro-grid > *, .hero-ph figcaption, .sunrule, .tile, .case, .board',
   groups: '.facts dl, .plist, .case, .etypes, .wg-list' };
 </script>

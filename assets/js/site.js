@@ -172,6 +172,45 @@
     }, wait);
   })();
 
+  /* The home page's dawn (html.dawn, set in the page head; the styles are in v2's designs.css): one moment instead of
+     several. The title, lead and buttons arrive together as soon as the title's typeface is ready, the photo comes into
+     focus from the horizon up once it has loaded, and on the first page of a visit the logo's sun rises in the header. */
+  (function dawn() {
+    if (!html.classList.contains('dawn')) return;
+    var img = $('.home .hero-ph > img'), sunFirst = html.classList.contains('dawn-sun'), went = false, loaded = false, focused = false;
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var fonts = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, wait(900)]) : Promise.resolve();
+    var photo = !img ? Promise.resolve() : (img.complete && img.naturalWidth ? Promise.resolve() :
+      new Promise(function (r) { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }))
+      .then(function () { return img && img.decode ? img.decode().catch(function () {}) : null; });
+    function finish() {
+      html.classList.remove('dawn', 'dawn-go', 'dawn-sun');
+      if (img) img.classList.remove('dawn-in');
+    }
+    /* the stylesheet's own timers take over if this runs late (they start with the page: 2.4s text, 3.2s photo) */
+    var now = function () { return window.performance && performance.now ? performance.now() : 0; };
+    function focus() {
+      if (focused || !img) return;
+      focused = true;
+      if (now() > 3100) { setTimeout(finish, Math.max(0, 5100 - now())); return; }
+      img.classList.add('dawn-in');
+      setTimeout(finish, 1900);
+    }
+    function go() {
+      if (went) return;
+      went = true;
+      if (now() < 2200) {
+        html.classList.add('dawn-go');
+        if (sunFirst) { var sun = Sun.of($('header.top .logo .hz')); if (sun) sun.rise(); }
+      }
+      if (loaded) focus();
+      if (!img) setTimeout(finish, 1300);
+    }
+    photo.then(function () { loaded = true; if (went) focus(); });
+    /* wait for the typeface, and give the photo a moment to join in so the two arrive as one */
+    fonts.then(function () { return Promise.race([photo, wait(350)]); }).then(go);
+  })();
+
   /* ---------------- navigation ---------------- */
   var menu = $('#menu'), burger = $('#burger');
   function closeSubs(except) { $$('.mi.open').forEach(function (li) { if (li !== except) { li.classList.remove('open'); $$('[aria-expanded]', li).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); } }); }
@@ -540,6 +579,7 @@
   }
   function prep(el, kind, trigger) {
     if (!el || el.__rv || el.hidden || el.closest('header.top, .search, .intro, .site-foot, .qband')) return;
+    if (html.classList.contains('dawn') && el.closest('.home .hero')) return;   /* the dawn brings these in */
     el.__rv = 1;
     if (kind === 'title') splitWords(el);
     else { el.classList.add('rv'); if (kind) el.classList.add(kind); }
