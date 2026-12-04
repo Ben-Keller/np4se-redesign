@@ -1083,3 +1083,9 @@ body.menu-open header.top .hbar{opacity:0}
 .support:hover .sp-go{background:#F2C463}
 .support:focus-visible{outline:3px solid #E9B54A;outline-offset:3px}
 @media (max-width:620px){ .support{flex-wrap:wrap} .sp-mark{width:44px} .sp-go{margin-left:0;width:100%;text-align:center} }
+/* the members panel stays beside the list as you scroll; on a short window its photo gets shallower and the panel
+   scrolls inside itself, so its foot (links, Clear) is never out of reach */
+@media (min-width:1041px){
+  .panel{max-height:calc(100svh - var(--head) - 40px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media (min-width:1041px) and (max-height:820px){ .panel .ph{--ar:16/7} }
