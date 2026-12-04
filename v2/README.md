@@ -111,7 +111,7 @@ switching designs keeps them.
 | | Canopy | Glass | Atelier | Field | Journal |
 |---|---|---|---|---|---|
 | Type | Wide display: Unbounded and DM Sans | The look's: Source Serif 4 and IBM Plex Sans by default | Didone and geometric: Bodoni Moda and Manrope | Slab and rounded sans: Bitter and Nunito Sans | Serif: Newsreader and Source Serif 4 |
-| Shape | Pills and circles | Lightly frosted panels (half the original glass) over a soft glow from the palette | Hairline double frames and arches | Very round, soft shadows | Square, hairline and double rules |
+| Shape | Pills and circles | Lightly frosted panels (a quarter of the original glass) over a soft glow from the palette | Hairline double frames and arches | Very round, soft shadows | Square, hairline and double rules |
 | Navigation | Dock at the foot of the window | Clear over the home photo, glass on scroll | Menu button, full-screen overlay | Floating pill | Centred masthead |
 | Sections | Huge headlines in alternating bands | Glass cards | Split heads, title beside text | Rounded cards | Centred heads in small capitals, drop caps |
 | Photos | Capsule crops | Vivid, with a glow | Arched, soft pastel | Warm, round corners | Warm sepia |
