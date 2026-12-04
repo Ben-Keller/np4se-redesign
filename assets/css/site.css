@@ -965,5 +965,18 @@ body.menu-open .totop,body.search-open .totop{opacity:0;visibility:hidden}
 .offers .oa .arrow{color:var(--ink)}
 @media (max-width:960px){ .project,.project.big{grid-column:span 3} }
 @media (max-width:640px){ .projects{grid-template-columns:1fr} .project,.project.big{grid-column:auto} }
-.pj-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.pj-cta p{color:var(--ink-2);max-width:62ch}
+
+/* members area: the call to funders, a small navy strip with the sun mark and the four-colour horizon */
+.support{position:relative;display:flex;align-items:center;gap:18px 22px;margin:40px auto 0;max-width:760px;padding:18px 22px 20px;border-radius:16px;background:#0F2B3D;color:#fff;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px -20px rgba(15,43,61,.6);transition:transform .3s var(--ease-out,ease),box-shadow .3s var(--ease-out,ease)}
+.support::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#008C82 0 25%,#DDA12E 25% 50%,#D0603E 50% 75%,#3C7BC4 75%)}
+.support:hover{transform:translateY(-2px);box-shadow:0 20px 40px -22px rgba(15,43,61,.7)}
+.sp-mark{flex:none;width:54px}
+.sp-mark svg{display:block;width:100%;height:auto}
+.sp-mark rect{fill:#fff}
+.sp-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sp-tx b{font-family:var(--font-head,inherit);font-size:21px;font-weight:600;line-height:1.2;color:#fff}
+.sp-tx span{font-size:15px;color:#D4D9DC}
+.sp-go{margin-left:auto;flex:none;padding:10px 18px;border-radius:999px;background:#E9B54A;color:#0F2B3D;font-family:var(--font-ui,inherit);font-size:15px;font-weight:600;white-space:nowrap;transition:background .2s}
+.support:hover .sp-go{background:#F2C463}
+.support:focus-visible{outline:3px solid #E9B54A;outline-offset:3px}
+@media (max-width:620px){ .support{flex-wrap:wrap} .sp-mark{width:44px} .sp-go{margin-left:0;width:100%;text-align:center} }

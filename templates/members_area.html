@@ -73,10 +73,12 @@
       </article>
       {% endfor %}
     </div>
-    <div class="pj-cta">
-      <p>{{ A.projects_cta }}</p>
-      <div class="btnrow"><a class="btn line" href="mailto:{{ site.emails.members }}?subject={{ 'Taking part in a programme'|urlencode }}">Take part</a><a class="btn line" href="/get-involved/#sponsor">Support our work</a></div>
-    </div>
+    {# one small, clear call to funders, in the brand's colours #}
+    <a class="support" href="/get-involved/#sponsor">
+      <span class="sp-mark" aria-hidden="true">{{ ui.horizon(mono=None, v='full', still=True) }}</span>
+      <span class="sp-tx"><b>{{ A.funders_title }}</b><span>{{ A.funders_text }}</span></span>
+      <span class="sp-go">Support our work <span aria-hidden="true">&rarr;</span></span>
+    </a>
   </div>
 </section>
 {% endblock %}
