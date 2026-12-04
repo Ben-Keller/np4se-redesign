@@ -45,6 +45,7 @@ html[data-design="canopy"]{
 [data-design="canopy"] header.top{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 [data-design="canopy"] .logo .wm{font-family:var(--font-head);font-size:10px;font-weight:500;letter-spacing:.08em}
 [data-design="canopy"] .logo .wm>span+span{font-weight:700;color:var(--accent)}
+[data-design="canopy"] .site-foot .logo .wm>span+span{color:var(--logo-sun)}
 @media (min-width:1101px){
   /* a dock at the foot of the window, in place of a header */
   html[data-design="canopy"]{--head:0px}
@@ -161,6 +162,10 @@ html[data-design="glass"]{
 /* a feathered dark patch where the title, lead and buttons sit, so they read clearly against the bright sand and sea */
 [data-design="glass"] .home .hero-ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 46% at 28% 70%,color-mix(in srgb,var(--shade) 72%,transparent),color-mix(in srgb,var(--shade) 44%,transparent) 50%,transparent 80%)}
 @media (max-width:700px){[data-design="glass"] .home .hero-ph::before{background:radial-gradient(ellipse 120% 52% at 30% 72%,color-mix(in srgb,var(--shade) 72%,transparent),color-mix(in srgb,var(--shade) 44%,transparent) 50%,transparent 80%)}}
+/* the photo as taken: no shading and no colour treatment, only the dark patch behind the title (the panel's Shortlist tab, ?cover=clear) */
+html[data-cover="clear"] .home .hero-ph::after{display:none}
+html[data-cover="clear"] .home .hero-ph>img{filter:none}
+html[data-cover="clear"][data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) :is(.mt,.caret,.search-btn,.logo .wm){text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35)}
 [data-design="glass"] .home .hero-ph figcaption{position:absolute;right:var(--gut);bottom:22px;z-index:2;margin:0;color:rgba(255,255,255,.75)}
 [data-design="glass"] .home .hero-tx{position:relative;z-index:3;align-self:end;width:100%;padding-top:calc(var(--head) + 40px);padding-bottom:clamp(64px,9vw,128px)}
 [data-design="glass"] .home .hero-tx>*{max-width:min(760px,100%)}
@@ -185,9 +190,10 @@ html[data-design="glass"]{
 [data-design="glass"] .bold{background:linear-gradient(135deg,var(--block),color-mix(in oklab,var(--block) 72%,var(--accent)))}
 [data-design="glass"] .chip{border-radius:999px}
 [data-design="glass"] .chip[aria-pressed="true"]{background:var(--glass-2);border-color:var(--accent)}
-[data-design="glass"] .field input,[data-design="glass"] .field select,[data-design="glass"] .field textarea,[data-design="glass"] .subf input{background:var(--glass);border-color:var(--glass-line);border-radius:12px}
+[data-design="glass"] .field input,[data-design="glass"] .field select,[data-design="glass"] .field textarea{background:var(--glass);border-color:var(--glass-line);border-radius:12px}
+[data-design="glass"] .subf input{border-radius:12px}
 [data-design="glass"] .locator{border-radius:18px}
-[data-design="glass"] .site-foot{background:color-mix(in srgb,var(--surface) 93%,transparent);border-top:1px solid var(--glass-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+[data-design="glass"] .site-foot{border-top:1px solid var(--line)}
 [data-design="glass"] .fh{color:var(--accent)}
 
 /* ================================================================ Atelier: a fashion house */
@@ -213,7 +219,7 @@ html[data-design="atelier"]{
 @media (min-width:1101px){
   /* a menu button at every width: the menu opens as a full-screen overlay */
   [data-design="atelier"] .nav{position:relative}
-  [data-design="atelier"] .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+  [data-design="atelier"] header.top .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
   [data-design="atelier"] .burger{display:inline-flex;align-items:center;gap:10px;width:auto;padding:0 16px 0 12px;margin-right:auto;order:-1;border-radius:0}
   [data-design="atelier"] .burger::after{content:"Menu";font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
   [data-design="atelier"] .burger[aria-expanded="true"]::after{content:"Close"}

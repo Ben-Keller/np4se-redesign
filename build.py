@@ -646,7 +646,8 @@ env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, P
                    redirect_rules=not_found_rules(), design=DESIGN,
                    design_panel=(DESIGN == 'v2' and SITE.get('design_panel', True) is not False),
                    v2_design=(SITE.get('v2_design') or '') if DESIGN == 'v2' else '',
-                   v2_hero=(SITE.get('v2_hero') or '') if DESIGN == 'v2' else '')
+                   v2_hero=(SITE.get('v2_hero') or '') if DESIGN == 'v2' else '',
+                   v2_cover=(SITE.get('v2_cover') or '') if DESIGN == 'v2' else '')
 
 def asset(path):
     """A stylesheet or script address with a short fingerprint of its contents (?v=...), so a browser fetches it

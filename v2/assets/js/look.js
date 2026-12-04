@@ -12,7 +12,7 @@
    data-logo on <html>, kept in this browser and shared as ?logo=NNN. Reset goes back to the plain v2. */
 (function () {
   'use strict';
-  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo', HKEY = 'np-hero2';
+  var h = document.documentElement, KEY = 'np-look', TAB = 'np-look-tab2', DKEY = 'np-design', LKEY = 'np-logo', HKEY = 'np-hero2', CKEY = 'np-cover';
   var BASE = (document.querySelector('meta[name="np:base"]') || {}).content || '/';
   var SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
   var SERIF = 'Georgia,"Times New Roman",serif';
@@ -483,6 +483,15 @@
   try { var hq = new URLSearchParams(location.search).get('hero'); if (hq !== null) saveHero(heroOf(hq)); } catch (e) { /* old browser */ }
   applyHero(storedHero());
 
+  /* ---------- the home page photo: tinted (the shading over it) or clear; the dark patch behind the title stays either way ---------- */
+  var COVERS = [['', 'Tinted'], ['clear', 'Clear']];
+  var cover = null, DEFAULT_COVER = h.getAttribute('data-cover') === 'clear' ? 'clear' : null;   /* set by the build from v2_cover */
+  function applyCover(v) { cover = v === 'clear' ? 'clear' : null; if (cover) h.setAttribute('data-cover', cover); else h.removeAttribute('data-cover'); }
+  function saveCover(v) { try { if (v === DEFAULT_COVER) localStorage.removeItem(CKEY); else localStorage.setItem(CKEY, v || 'tinted'); } catch (e) { /* private mode: fine */ } }
+  function storedCover() { try { var v = localStorage.getItem(CKEY); return v === 'clear' ? 'clear' : v === 'tinted' ? null : DEFAULT_COVER; } catch (e) { return DEFAULT_COVER; } }
+  try { var cq = new URLSearchParams(location.search).get('cover'); if (cq !== null) saveCover(cq === 'clear' ? 'clear' : null); } catch (e) { /* old browser */ }
+  applyCover(storedCover());
+
   /* before the page is drawn: a design, a look and a logo from the address (?design=...&look=...&logo=...) or the ones chosen last time */
   var state = null, fromUrl = { design: null, look: null, logo: null };
   try {
@@ -582,7 +591,8 @@
     /* shortlist */
     html += '<div class="lk-pane" role="tabpanel" id="lk-pane-shortlist" aria-labelledby="lk-tab-shortlist" data-pane="shortlist" hidden>' +
       '<p class="lk-intro">The original and the combinations leading so far. Each one sets the design, colours and type together, with the original mark; the other tabs then adjust it.</p>' +
-      '<div class="lk-sec"><h3>Home page title</h3>' + seg('data-hero-pick', 'hero', HEROES, 'Title') + '<p class="lk-hint" data-out="heronote"></p></div>' +
+      '<div class="lk-sec"><h3>Home page</h3>' + seg('data-hero-pick', 'hero', HEROES, 'Title') + '<p class="lk-hint" data-out="heronote"></p>' +
+      seg('data-cover-pick', 'cover', COVERS, 'Photo') + '<p class="lk-hint">Tinted shades the photo; clear shows it as taken. The dark patch behind the title stays.</p></div>' +
       '<div class="lk-sec"><div class="lk-des">';
     SHORT.forEach(function (o) {
       var c = o.look.c, t = o.look.t;
@@ -768,6 +778,7 @@
       var v = b.getAttribute('data-v'), s = copy(current());
       if (b.hasAttribute('data-tab')) { tab(b.getAttribute('data-tab')); render(); }
       else if (b.hasAttribute('data-hero-pick')) { applyHero(v); saveHero(hero); render(); say(hero ? 'Title: ' + b.textContent + '.' : 'The title as a plain heading.'); }
+      else if (b.hasAttribute('data-cover-pick')) { applyCover(v); saveCover(cover); render(); say(cover ? 'Photo: clear.' : 'Photo: tinted.'); }
       else if (b.hasAttribute('data-short')) { for (var j = 0; j < SHORT.length; j++) if (SHORT[j].id === b.getAttribute('data-short')) pickShort(SHORT[j]); }
       else if (b.hasAttribute('data-design')) pickDesign(b.getAttribute('data-design') || null);
       else if (b.hasAttribute('data-logo')) { var n = b.getAttribute('data-logo'); withLogos(function (list) { setLogo(n ? logoByN(list, n) : null); say(n ? 'Logo ' + n + ' on every page.' : 'The original mark.'); }); }
@@ -797,13 +808,14 @@
     });
     function act(name, s) {
       if (name === 'close') open(false);
-      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); applyHero(DEFAULT_HERO); saveHero(DEFAULT_HERO); set(null); say('Back to the default.'); }
+      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); applyHero(DEFAULT_HERO); saveHero(DEFAULT_HERO); applyCover(DEFAULT_COVER); saveCover(DEFAULT_COVER); set(null); say('Back to the default.'); }
       else if (name === 'link') {
         var qs = [];
         if (design) qs.push('design=' + design);
         if (!isDefault(state)) qs.push('look=' + encode(state));
         if (logo) qs.push('logo=' + logo.n);
         if (hero !== DEFAULT_HERO) qs.push('hero=' + (hero || 'plain'));
+        if (cover !== DEFAULT_COVER) qs.push('cover=' + (cover || 'tinted'));
         var u = location.origin + location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash;
         copyText(u, 'Link copied. It opens this page with this design, look and logo.');
       } else if (name === 'css') copyText(cssText(), 'Settings copied. They replace the first block in v2/assets/css/v2.css.');
@@ -905,6 +917,7 @@
       out('note').textContent = pr ? pr.note : 'A combination of your own. Copy link shares it; a preset starts again from one of the set looks.';
     }
     press('[data-hero-pick]', function (b) { return (b.getAttribute('data-v') || null) === hero; });
+    press('[data-cover-pick]', function (b) { return (b.getAttribute('data-v') || null) === cover; });
     var hn = out('heronote'); if (hn) hn.textContent = HERO_NOTES[hero || ''];
     press('[data-short]', function (b) { return !!so && b.getAttribute('data-short') === so.id; });
     press('[data-design]', function (b) { return (b.getAttribute('data-design') || null) === design; });
@@ -939,6 +952,7 @@
     if (!same(s, state)) { state = s; apply(state); }
     if ((lg ? lg.n : null) !== (logo ? logo.n : null)) applyLogo(lg);
     if (storedHero() !== hero) applyHero(storedHero());
+    if (storedCover() !== cover) applyCover(storedCover());
     render();
   });
 })();
