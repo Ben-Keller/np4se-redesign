@@ -3,7 +3,7 @@
 {%- set desc = (description or site.description)|plain|excerpt(158) -%}
 {%- set og = og_image if og_image is defined and og_image else site.og_image -%}
 {%- if not page.fragment %}<!doctype html>
-<html lang="en-GB"{% if v2_design %} data-design="{{ v2_design }}"{% endif %}>
+<html lang="en-GB"{% if v2_design %} data-design="{{ v2_design }}"{% endif %}{% if v2_hero %} data-hero="{{ v2_hero }}"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -13,6 +13,7 @@ index_on_github_io: false
 design_panel: true
 # the v2 design shown by default (a block in v2/assets/css/designs.css), or leave empty for the plain v2
 v2_design: glass
+v2_hero: sunrise   # the home page title option (designs.css, "hero title options"); empty for the plain heading
 # Production builds (and so the deploy workflow) also build the v2 design into /v2/ next to the main
 # one, so the two can be compared on the same address. Set this to false to stop publishing v2.
 build_v2: true

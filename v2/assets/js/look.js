@@ -468,16 +468,18 @@
   function logoByN(list, n) { for (var i = 0; i < list.length; i++) if (list[i].n === n) return list[i]; return null; }
 
   /* ---------- the home page title: one of the options in designs.css, or the plain heading (null) ---------- */
-  var HEROES = [['', 'As built'], ['kicker', 'Kicker'], ['horizon', 'Horizon line'], ['poster', 'Poster'], ['acronym', 'Acronym'], ['sunrise', 'Sunrise'], ['marker', 'Marker']];
+  var HEROES = [['', 'Plain'], ['sunrise', 'Sunrise'], ['kicker', 'Kicker'], ['horizon', 'Horizon line'], ['poster', 'Poster'], ['acronym', 'Acronym'], ['marker', 'Marker']];
   var HERO_NOTES = { '': 'The title as an ordinary heading.', kicker: '\u201cNew Producers for\u201d in small capitals over a very large \u201cSustainable Energy\u201d.',
     horizon: 'Small capitals, then \u201cSustainable Energy\u201d in italic on one line over a gold horizon.', poster: 'Condensed bold capitals, stacked, with an italic \u201cfor\u201d.',
-    acronym: 'NP4SE very large with a gold 4, and the full name in small capitals beneath.', sunrise: 'Centred, with the sun mark rising over the title.',
+    acronym: 'NP4SE very large with a gold 4, and the full name in small capitals beneath.', sunrise: '\u201cNew Producers for\u201d in a lighter weight over a larger, heavier \u201cSustainable Energy\u201d.',
     marker: 'A light first line and a heavy \u201cSustainable Energy\u201d over a band of the accent colour.' };
   var hero = null;
   function heroOf(v) { for (var i = 1; i < HEROES.length; i++) if (HEROES[i][0] === v) return v; return null; }
+  var DEFAULT_HERO = heroOf(h.getAttribute('data-hero'));   /* set by the build from v2_hero */
   function applyHero(v) { hero = heroOf(v); if (hero) h.setAttribute('data-hero', hero); else h.removeAttribute('data-hero'); }
-  function saveHero(v) { try { if (v) localStorage.setItem(HKEY, v); else localStorage.removeItem(HKEY); } catch (e) { /* private mode: fine */ } }
-  function storedHero() { try { return heroOf(localStorage.getItem(HKEY)); } catch (e) { return null; } }
+  /* the default is not stored; the plain heading, when the build sets a default, is stored as 'plain' */
+  function saveHero(v) { try { if (v === DEFAULT_HERO) localStorage.removeItem(HKEY); else localStorage.setItem(HKEY, v || 'plain'); } catch (e) { /* private mode: fine */ } }
+  function storedHero() { try { var v = localStorage.getItem(HKEY); return v === 'plain' ? null : heroOf(v) || DEFAULT_HERO; } catch (e) { return DEFAULT_HERO; } }
   try { var hq = new URLSearchParams(location.search).get('hero'); if (hq !== null) saveHero(heroOf(hq)); } catch (e) { /* old browser */ }
   applyHero(storedHero());
 
@@ -765,7 +767,7 @@
       if (!b || !p.contains(b)) return;
       var v = b.getAttribute('data-v'), s = copy(current());
       if (b.hasAttribute('data-tab')) { tab(b.getAttribute('data-tab')); render(); }
-      else if (b.hasAttribute('data-hero-pick')) { applyHero(v); saveHero(hero); render(); say(hero ? 'Title: ' + b.textContent + '.' : 'The title as built.'); }
+      else if (b.hasAttribute('data-hero-pick')) { applyHero(v); saveHero(hero); render(); say(hero ? 'Title: ' + b.textContent + '.' : 'The title as a plain heading.'); }
       else if (b.hasAttribute('data-short')) { for (var j = 0; j < SHORT.length; j++) if (SHORT[j].id === b.getAttribute('data-short')) pickShort(SHORT[j]); }
       else if (b.hasAttribute('data-design')) pickDesign(b.getAttribute('data-design') || null);
       else if (b.hasAttribute('data-logo')) { var n = b.getAttribute('data-logo'); withLogos(function (list) { setLogo(n ? logoByN(list, n) : null); say(n ? 'Logo ' + n + ' on every page.' : 'The original mark.'); }); }
@@ -795,13 +797,13 @@
     });
     function act(name, s) {
       if (name === 'close') open(false);
-      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); applyHero(null); saveHero(null); set(null); say('Back to the default.'); }
+      else if (name === 'reset') { pickDesign(DEFAULT_DESIGN); setLogo(null); applyHero(DEFAULT_HERO); saveHero(DEFAULT_HERO); set(null); say('Back to the default.'); }
       else if (name === 'link') {
         var qs = [];
         if (design) qs.push('design=' + design);
         if (!isDefault(state)) qs.push('look=' + encode(state));
         if (logo) qs.push('logo=' + logo.n);
-        if (hero) qs.push('hero=' + hero);
+        if (hero !== DEFAULT_HERO) qs.push('hero=' + (hero || 'plain'));
         var u = location.origin + location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash;
         copyText(u, 'Link copied. It opens this page with this design, look and logo.');
       } else if (name === 'css') copyText(cssText(), 'Settings copied. They replace the first block in v2/assets/css/v2.css.');
