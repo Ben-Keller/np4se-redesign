@@ -131,8 +131,8 @@ html[data-design="glass"]{
 /* the glow behind everything, from the palette */
 [data-design="glass"] body{background-color:var(--bg);background-image:radial-gradient(60vw 50vw at 12% 8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 62%),radial-gradient(55vw 45vw at 92% 22%,color-mix(in srgb,var(--rule) 8%,transparent),transparent 60%),radial-gradient(70vw 50vw at 70% 92%,color-mix(in srgb,var(--block) 8%,transparent),transparent 62%),radial-gradient(50vw 40vw at 8% 78%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 60%);background-attachment:fixed}
 [data-design="glass"] header.top{background:color-mix(in srgb,var(--bg) 89%,transparent);border-bottom:1px solid var(--glass-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);transition:background .35s,border-color .35s,box-shadow .35s}
-[data-design="glass"] .logo .wm{font-weight:600;letter-spacing:.14em}
-[data-design="glass"] .logo .wm>span+span{font-weight:800}
+[data-design="glass"] .logo .wm{font-weight:650;letter-spacing:.14em}
+[data-design="glass"] .logo .wm>span+span{font-weight:750}   /* the two lines close in weight, so neither outweighs the other */
 [data-design="glass"] .mt{font-weight:600}
 [data-design="glass"] .mt::after{height:3px;border-radius:3px;background:var(--lines)}
 [data-design="glass"] .sub{background:color-mix(in srgb,var(--raised) 97%,transparent);border:1px solid var(--glass-line);border-radius:18px;padding:8px;box-shadow:0 24px 50px -20px color-mix(in srgb,var(--shade) 55%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}

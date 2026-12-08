@@ -38,7 +38,7 @@
         <span class="on num">{{ '%02d' % loop.index }}</span>
         <h3>{{ o.title }}</h3>
         <p>{{ o.text }}</p>
-        {% if o.email %}<p class="oa"><a class="arrow" href="mailto:{{ site.emails.members }}?subject={{ 'Help desk question'|urlencode }}">Email the help desk</a></p>{% endif %}
+        {% if o.email %}<p class="oa"><a class="arrow" href="mailto:{{ site.emails.members }}?subject={{ 'Help desk question'|urlencode }}">Ask a question</a></p>{% endif %}
         {% if o.forum %}<p class="oa"><a class="arrow" href="{{ site.forum }}" rel="noopener">Log in to the platform</a></p>{% endif %}
       </li>
       {% endfor %}

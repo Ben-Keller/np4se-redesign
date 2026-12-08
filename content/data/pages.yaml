@@ -457,20 +457,19 @@ members_area:
   join_cta: Ask about joining
   offer_title: What members can do with us
   offer:
-  - title: Annual meeting and roundtables
-    text: Meet officials from other new producers every year, and in roundtables on the questions your agency is working on.
-  - title: Training and workshops
+  - title: Annual meeting
+    text: Officials from every member country meet once a year, hosted by a member, to work through the questions they share.
+  - title: Training
     text: Practical courses for government teams, from licensing and negotiation to emissions management.
-  - title: Help desk
-    text: Ask our team for advice. We consult other producers and experts to give answers that are balanced and practical.
+  - title: Workshops
+    text: Working sessions with experts and officials from several agencies on a live policy question, often held in a member country.
+  - title: AI Advisory Desk
+    text: Our help desk, growing into an AI-assisted service that answers regulatory, fiscal and legal questions from the network's experience, with our team checking the advice. Until it opens, write to us.
     email: true
   - title: Policy labs
     text: A government team works with us on one policy problem, from defining it to putting the reform in place.
-  - title: Exchanges with your peers
+  - title: Exchange with peers
     text: Country visits and bilateral exchanges, with experts supporting the discussions, that often lead to lasting mentoring between agencies.
-  - title: Discussion platform
-    text: Ask questions and discuss policy challenges with other governments on our platform for governments and NOCs only.
-    forum: true
   projects_title: What we are working on now
   projects_intro: Our current programmes. Member countries can take part in them, and funders can help us take them to more countries.
   projects:

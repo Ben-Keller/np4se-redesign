@@ -24,7 +24,7 @@
   /* the thin lines (page loading, reading progress, the top of the footer), photographs, the logo */
   --lines:linear-gradient(90deg,var(--lagoon) 0 25%,var(--savanna) 0 50%,var(--laterite) 0 75%,var(--atlantic) 0);
   --photo-filter:none;
-  --logo-sun:#DDA12E; --logo-line:#00665F;
+  --logo-sun:#DDA12E; --logo-line:#0F2B3D;
   /* typefaces: headings, running text, labels and navigation, figures */
   --font-head:"Source Serif 4",Georgia,"Times New Roman",serif;
   --font-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -114,9 +114,9 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;backgroun
 .logo{display:flex;align-items:center;gap:15px;margin-right:auto;min-width:0}
 .logo .hz{width:77px;height:42.14px;margin-top:-4.28px;flex:none}
 .logo .lt{display:flex;flex-direction:column;min-width:0}
-.logo .wm{font-family:var(--brand);font-size:12px;font-weight:500;letter-spacing:.17em;line-height:1.6;text-transform:uppercase;color:var(--ink);margin-right:-.17em}
+.logo .wm{font-family:var(--brand);font-size:12px;font-weight:560;letter-spacing:.17em;line-height:1.6;text-transform:uppercase;color:var(--ink);margin-right:-.17em}
 .logo .wm>span{display:block;white-space:nowrap}
-.logo .wm>span+span{font-weight:700}
+.logo .wm>span+span{font-weight:680}
 .mlist{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
 .mi{position:relative;display:flex;align-items:center}
 .mt{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 12px;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap}
