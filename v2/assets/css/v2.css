@@ -24,7 +24,7 @@
   /* the thin lines (page loading, reading progress, the top of the footer), photographs, the logo */
   --lines:linear-gradient(90deg,var(--lagoon) 0 25%,var(--savanna) 0 50%,var(--laterite) 0 75%,var(--atlantic) 0);
   --photo-filter:none;
-  --logo-sun:#DDA12E; --logo-line:#0F2B3D;
+  --logo-sun:#DDA12E; --logo-line:#0C6AB5;
   /* typefaces: headings, running text, labels and navigation, figures */
   --font-head:"Source Serif 4",Georgia,"Times New Roman",serif;
   --font-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
