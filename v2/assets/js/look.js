@@ -304,7 +304,7 @@
     v['--shade'] = isDark(c.ink) ? c.ink : mix(c.bg, '#000000', 0.35);   /* shadows and photo overlays */
     v['--lines'] = { four: LINES4, accent: c.accent, rule: c.rule }[u.lines];
     v['--photo-filter'] = PHOTO[u.photo];
-    v['--logo-sun'] = darkGround ? '#E9B54A' : '#DDA12E'; v['--logo-line'] = darkGround ? '#FFFFFF' : '#0C6AB5';
+    v['--logo-sun'] = darkGround ? '#E9B54A' : '#DDA12E'; v['--logo-line'] = darkGround ? '#FFFFFF' : '#00665F';
     v['--font-head'] = FONTS[t.head].stack; v['--font-body'] = FONTS[t.body].stack; v['--font-ui'] = FONTS[t.ui].stack; v['--font-fig'] = FONTS[t.fig].stack;
     v['--head-weight'] = String(t.weight); v['--track'] = t.track + 'em'; v['--head-width'] = t.width + '%';
     v['--text-f'] = String(+(t.size / 17).toFixed(4)); v['--leading'] = String(t.leading); v['--text-weight'] = String(t.tw);
@@ -329,7 +329,7 @@
       '--line': mix(fg, X, dx ? 0.78 : 0.85), '--line-2': mix(fg, X, 0.9), '--line-strong': mix(fg, X, 0.7), '--heading': fg, '--sec-rule': fg,
       '--accent': ac, '--accent-hover': mix(ac, lift, 0.16), '--accent-press': mix(ac, lift, 0.3), '--accent-tint': mix(ac, X, 0.85), '--accent-line': mix(ac, X, 0.5),
       '--on-accent': contrast(ac, '#FFFFFF') >= 4.5 ? '#FFFFFF' : (isDark(fg) ? fg : X),
-      '--logo-sun': dx ? '#E9B54A' : '#DDA12E', '--logo-line': dx ? '#FFFFFF' : '#0C6AB5' };
+      '--logo-sun': dx ? '#E9B54A' : '#DDA12E', '--logo-line': dx ? '#FFFFFF' : '#00665F' };
   }
   var PAPER = { '--bg': '#FFFFFF', '--surface': '#F4F6F8', '--mist': '#E9ECEF', '--ink': '#0F2B3D', '--ink-2': '#384F5E', '--ink-3': '#5C6F7B', '--line': '#DBDFE2', '--line-2': '#ECEEEF', '--line-strong': '#C5CCD0', '--heading': '#0F2B3D' };
   function decl(v) { return Object.keys(v).map(function (k) { return k + ':' + v[k]; }).join(';'); }
