@@ -823,7 +823,9 @@ a.etype:hover h2{color:var(--accent)}
 /* dark: the block colour, with the page's text, line and logo colours turned light inside it */
 .site-foot{position:relative;background:var(--block);color:var(--on-block);border-top:1px solid var(--line);padding-block:64px calc(48px + env(safe-area-inset-bottom,0px));--ink:var(--on-block);--ink-2:var(--on-block-2);--ink-3:var(--on-block-3);--heading:var(--on-block);--line:var(--on-block-line);--line-strong:var(--on-block-rule);--logo-sun:#E9B54A;--logo-line:#FFFFFF;--foot-hover:#E9B54A;--accent:#E9B54A;--on-accent:var(--block)}
 /* the footer in NP4SE blue (#0C6AB5, the blue of the previous site); its text tints are lightened to keep 4.5:1 on it */
-.site-foot{--block:#0C6AB5;--on-block-2:#EEF4FA;--on-block-3:#E3EDF7;--on-block-line:#3F8ACA;--on-block-rule:#8DB8E0;--on-block-wash:#0A5C9E;--on-block-hover:#E6F0FA}
+.site-foot{--block:#0C6AB5;--on-block-2:#EEF4FA;--on-block-3:#E3EDF7;--on-block-line:#3F8ACA;--on-block-rule:#8DB8E0;--on-block-wash:#0A5C9E;--on-block-hover:#E6F0FA;--on-accent:#0F2B3D;--foot-hover:#FFFFFF}
+.site-foot .fh,[data-design="glass"] .site-foot .fh{color:var(--on-block)}
+.foot li a:hover{text-decoration:underline;text-underline-offset:3px}
 .foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 36px}
 .fbrand{grid-column:1/3;grid-row:1}
 .fsub{grid-column:3/5;grid-row:1}
