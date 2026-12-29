@@ -1,0 +1,139 @@
+/* NP4SE website: the glass finish over site.css. Lightly frosted panels on a soft glow, a header that is clear over the
+   home page's full-window photograph, and the two-weight home page title. Every colour comes from the variables at the
+   top of site.css; --raised (cards lifted off the ground) and --shade (shadows and photo overlays) are set here. */
+
+/* ---------------------------------------------------------------- shared */
+html[data-design]{--raised:#FFFFFF;--shade:#0F2B3D}
+html[data-design] .intro{display:none!important}
+html[data-design].intro-on header.top .logo .hz{opacity:1;animation:none}
+html[data-design] .sunbadge{display:none}
+html[data-design] .hero-ph{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+html[data-design] .hero-ph figcaption{padding-inline:0}
+html[data-design] .bold .facts dt{color:var(--on-block)}
+
+/* ================================================================ Glass: lightly frosted panels over a glow */
+/* Its type is the look's (Source Serif 4 and IBM Plex Sans by default). The glass is set at a quarter of the
+   strength it was first drawn with: panels 89% solid, a 5px blur, and the glow and shadows at a quarter. The
+   tint over the home photograph is at half its first strength. */
+html[data-design="glass"]{
+  --r:14px;
+  --photo-filter:saturate(1.08) contrast(1.02) brightness(1.01);
+  --glass:color-mix(in srgb,var(--raised) 89%,transparent); --glass-2:color-mix(in srgb,var(--raised) 94%,transparent);
+  --glass-line:color-mix(in srgb,var(--ink) 12%,transparent);
+  --blur:blur(5px) saturate(1.12);
+  --glow:0 24px 60px -30px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+/* the glow behind everything, from the palette */
+[data-design="glass"] body{background-color:var(--bg);background-image:radial-gradient(60vw 50vw at 12% 8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 62%),radial-gradient(55vw 45vw at 92% 22%,color-mix(in srgb,var(--rule) 8%,transparent),transparent 60%),radial-gradient(70vw 50vw at 70% 92%,color-mix(in srgb,var(--block) 8%,transparent),transparent 62%),radial-gradient(50vw 40vw at 8% 78%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 60%);background-attachment:fixed}
+[data-design="glass"] header.top{background:color-mix(in srgb,var(--bg) 89%,transparent);border-bottom:1px solid var(--glass-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);transition:background .35s,border-color .35s,box-shadow .35s}
+[data-design="glass"] .logo .wm{font-weight:650;letter-spacing:.14em}
+[data-design="glass"] .logo .wm>span+span{font-weight:750}   /* the two lines close in weight, so neither outweighs the other */
+[data-design="glass"] .mt{font-weight:600}
+[data-design="glass"] .mt::after{height:3px;border-radius:3px;background:var(--lines)}
+[data-design="glass"] .sub{background:color-mix(in srgb,var(--raised) 97%,transparent);border:1px solid var(--glass-line);border-radius:18px;padding:8px;box-shadow:0 24px 50px -20px color-mix(in srgb,var(--shade) 55%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+[data-design="glass"] .sub a{border-radius:10px}
+[data-design="glass"] .sub a:hover{background:var(--glass-2)}
+@media (max-width:1100px){ [data-design="glass"] .menu{background:color-mix(in srgb,var(--bg) 97%,transparent)} }
+[data-design="glass"] .btn{border-radius:999px;padding:13px 24px;font-weight:800;background:linear-gradient(120deg,var(--accent),color-mix(in oklab,var(--accent) 72%,var(--rule)));border:0;color:var(--on-accent);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--accent) 21%,transparent)}
+[data-design="glass"] .btn:hover{background:linear-gradient(120deg,var(--accent-hover),color-mix(in oklab,var(--accent-hover) 72%,var(--rule)))}
+[data-design="glass"] .btn.sm{padding:9px 16px}
+[data-design="glass"] .btn.line{background:var(--glass);color:var(--ink);border:1px solid var(--glass-line);box-shadow:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+[data-design="glass"] .btn.line:hover{background:var(--glass-2)}
+[data-design="glass"] .bold .btn{background:var(--on-block);color:var(--block);box-shadow:none}
+[data-design="glass"] .bold .btn.line{background:transparent;color:var(--on-block);border:1px solid var(--on-block-rule)}
+[data-design="glass"] .burger{border-color:var(--glass-line);border-radius:12px;background:var(--glass)}
+/* the home page: the header is clear over a full-window photograph until the page scrolls */
+[data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)){background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;--logo-line:#FFFFFF;--logo-sun:#E9B54A}
+[data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) :is(.mt,.caret,.search-btn,.logo .wm){color:#FFFFFF}
+[data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) .area{color:#FFFFFF;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
+[data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) .burger{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
+[data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) .burger svg{stroke:#FFFFFF}
+[data-design="glass"] .home main{margin-top:calc(-1 * var(--head) - 1px)}   /* the header is --head plus its 1px rule */
+[data-design="glass"] .home .hero{display:grid;min-height:min(100svh,980px);padding:0;position:relative;overflow:hidden;--ink:#FFFFFF;--heading:#FFFFFF;--ink-2:#EEF0F8;--glass:rgba(255,255,255,.14);--glass-2:rgba(255,255,255,.22);--glass-line:rgba(255,255,255,.34)}
+[data-design="glass"] .home .hero>*{grid-area:1/1}
+[data-design="glass"] .home .hero-ph{max-width:none;margin:0;padding:0}
+[data-design="glass"] .home .hero-ph>img{height:100%;min-height:min(100svh,980px);max-height:none;aspect-ratio:auto;object-position:50% 55%;border-radius:0;box-shadow:none}
+[data-design="glass"] .home .hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--shade) 36%,transparent),color-mix(in srgb,var(--shade) 10%,transparent) 16%,transparent 30%,transparent 40%,color-mix(in srgb,var(--shade) 45%,transparent) 92%),linear-gradient(90deg,color-mix(in srgb,var(--block) 22%,transparent),transparent 60%);pointer-events:none}
+/* a feathered dark patch where the title, lead and buttons sit, so they read clearly against the bright sand and sea */
+[data-design="glass"] .home .hero-ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 46% at 28% 70%,color-mix(in srgb,var(--shade) 72%,transparent),color-mix(in srgb,var(--shade) 44%,transparent) 50%,transparent 80%)}
+@media (max-width:700px){[data-design="glass"] .home .hero-ph::before{background:radial-gradient(ellipse 120% 52% at 30% 72%,color-mix(in srgb,var(--shade) 72%,transparent),color-mix(in srgb,var(--shade) 44%,transparent) 50%,transparent 80%)}}
+/* the photo as taken: no shading and no colour treatment, only the dark patch behind the title (the panel's Shortlist tab, ?cover=clear) */
+html[data-cover="clear"] .home .hero-ph::after{display:none}
+html[data-cover="clear"] .home .hero-ph>img{filter:none}
+html[data-cover="clear"][data-design="glass"] .home header.top:not(.scrolled):not(:has(.menu.open)) :is(.mt,.caret,.search-btn,.logo .wm){text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35)}
+/* the home page's dawn (html.dawn, set before the first paint; site.js runs it). From the first frame the photo's tiny
+   blurred copy, the shading and the dark patch are in place, so the page already looks like itself. The title, lead and
+   buttons arrive together once the title's typeface is ready (or after a second at most), the photo comes into focus
+   from the horizon up as soon as it has loaded, and on the first page of a visit the logo's sun rises in the header.
+   If the script never runs, the same things happen on a timer. */
+[data-design="glass"] .home .hero-lq{display:block;position:absolute;inset:0;background:var(--lqip) 50% 55%/cover no-repeat var(--block);filter:blur(22px) saturate(1.15);transform:scale(1.1)}
+[data-design="glass"] .home .hero-ph>img{position:relative;background:none}
+@keyframes dawnText{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dawnTextLate{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dawnFocus{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes dawnFocusLate{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+/* (the Late copies are the stylesheet's own timers: a different name, so the script's start begins afresh rather than joining them part-way) */
+html.dawn .home .hero-tx,html.dawn .home .hero-ph figcaption{animation:dawnTextLate .9s cubic-bezier(.2,.7,.2,1) 2.4s both}
+html.dawn.dawn-go .home .hero-tx{animation:dawnText 1.1s cubic-bezier(.16,.8,.24,1) both}
+html.dawn.dawn-go .home .hero-ph figcaption{animation:dawnText 1.1s cubic-bezier(.16,.8,.24,1) .5s both}
+html.dawn .home .hero-ph>img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 40%,#000 60%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 40%,#000 60%,#000 100%);
+  -webkit-mask-size:100% 250%;mask-size:100% 250%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:dawnFocusLate 1.8s cubic-bezier(.33,.55,.2,1) 3.2s both}
+html.dawn .home .hero-ph>img.dawn-in{animation:dawnFocus 1.8s cubic-bezier(.33,.55,.2,1) both}
+html.dawn-sun header.top .logo .hz-sun{visibility:hidden;animation:hzShow 0s 2.4s forwards}
+[data-design="glass"] .home .hero-ph figcaption{position:absolute;right:var(--gut);bottom:22px;z-index:2;margin:0;color:rgba(255,255,255,.75)}
+[data-design="glass"] .home .hero-tx{position:relative;z-index:3;align-self:end;width:100%;padding-top:calc(var(--head) + 40px);padding-bottom:clamp(64px,9vw,128px)}
+[data-design="glass"] .home .hero-tx>*{max-width:min(760px,100%)}
+[data-design="glass"] .home .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.3);max-width:15ch}
+[data-design="glass"] .home .hero .lead{text-shadow:0 1px 12px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}
+[data-design="glass"] .hero-ph>img{border-radius:24px;box-shadow:var(--glow)}
+[data-design="glass"] .ph>img,[data-design="glass"] .thumb:not(.is-doc):not(.slide)>img{border-radius:20px;box-shadow:var(--glow)}
+[data-design="glass"] .sec-head{border-top:0;padding-top:0}
+[data-design="glass"] :is(.sec-head>h2,.sec-head>h3,.phead h1):not(.bold *){background:linear-gradient(100deg,var(--heading) 15%,var(--accent) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design="glass"] .sunrule::before{height:4px;border-radius:4px;background:var(--on-block-rule)}
+[data-design="glass"] :is(.ws article,.path,.region,.prow,.evrow,.comp>div,.panel,.card,.tile,.board,.facts,.mapwrap,.q.ruled):not(.bold *){background:var(--glass);border:1px solid var(--glass-line);border-radius:22px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -32px color-mix(in srgb,var(--shade) 15%,transparent);padding:24px 26px}
+[data-design="glass"] .facts:not(.bold *){padding:6px 26px 24px}
+[data-design="glass"] .facts dl>div{border-bottom-color:var(--line-2)}
+[data-design="glass"] .facts:not(.bold *) dt{background:linear-gradient(100deg,var(--accent),color-mix(in oklab,var(--accent) 60%,var(--rule)));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design="glass"] :is(.path,.prow,.card):not(.bold *){transition:background .25s,transform .25s var(--ease-out)}
+[data-design="glass"] :is(.path,.prow,.card):not(.bold *):hover{background:var(--glass-2);transform:translateY(-3px)}
+[data-design="glass"] :is(.plist,.evlist,.ws,.paths,.comp,.cards2,.cards3):not(.bold *){gap:16px;border:0}
+[data-design="glass"] .evlist:not(.bold *),[data-design="glass"] .comp:not(.bold *){display:grid}
+[data-design="glass"] .ygroup .evrow:first-child{border-top:1px solid var(--glass-line)}
+[data-design="glass"] .region h3{border-top:0;padding-top:0}
+[data-design="glass"] .q.ruled{padding:clamp(26px,4vw,48px)}
+[data-design="glass"] .bold{background:linear-gradient(135deg,var(--block),color-mix(in oklab,var(--block) 72%,var(--accent)))}
+[data-design="glass"] .chip{border-radius:999px}
+[data-design="glass"] .chip[aria-pressed="true"]{background:var(--glass-2);border-color:var(--accent)}
+[data-design="glass"] .field input,[data-design="glass"] .field select,[data-design="glass"] .field textarea{background:var(--glass);border-color:var(--glass-line);border-radius:12px}
+[data-design="glass"] .subf input{border-radius:12px}
+[data-design="glass"] .locator{border-radius:18px}
+[data-design="glass"] .site-foot{border-top:1px solid var(--line)}
+[data-design="glass"] .fh{color:var(--accent)}
+
+@keyframes atOver{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+
+/* ================================================================ the home page title */
+/* Its parts: .ht-a "New Producers", .ht-f "for", .ht-b "Sustainable Energy". */
+html[data-hero] .home .hero h1.hero-title,html[data-hero] .home .hero-tx>h1.hero-title{max-width:none}
+/* "New Producers for" runs on as one line and "Sustainable Energy" starts a new one, unless an option says otherwise */
+html[data-hero] .hero-title>.ht-b{display:block}
+
+/* "New Producers for" in a lighter weight over a larger, heavier "Sustainable Energy" */
+html[data-hero="sunrise"] .hero-title{font-size:clamp(38px,6.2vw,98px);line-height:1}
+html[data-hero="sunrise"] .hero-title .ht-a,html[data-hero="sunrise"] .hero-title .ht-f{font-size:clamp(38px,6.2vw,98px);font-weight:400;line-height:1;letter-spacing:-.02em}
+html[data-hero="sunrise"] .hero-title .ht-b{font-size:clamp(38px,6.2vw,98px);font-weight:600;line-height:1;letter-spacing:-.03em}
+
+/* ================================================================ the home hero fits the screen */
+/* On a short window (a laptop with the browser's bars, a phone turned sideways) the title, lead and buttons shrink
+   with the window's height as well as its width, so the whole hero stays in view instead of running below the fold. */
+[data-design="glass"] .home .hero-tx{padding-top:calc(var(--head) + clamp(12px,5svh,40px));padding-bottom:clamp(24px,min(9vw,11svh),128px)}
+[data-design="glass"] .home .hero .lead{margin-top:clamp(10px,2.4svh,22px)}
+[data-design="glass"] .home .hero .ctas{margin-top:clamp(12px,3.2svh,30px)}
+@media (max-height:560px){ [data-design="glass"] .home .hero .lead{font-size:16px;line-height:1.45} }
+
+html[data-hero="sunrise"] .hero-title,html[data-hero="sunrise"] .hero-title .ht-a,html[data-hero="sunrise"] .hero-title .ht-f,html[data-hero="sunrise"] .hero-title .ht-b{font-size:min(clamp(38px,6.2vw,98px),9.4svh)}   /* both lines the same size; weight alone sets them apart */
+
+/* the photo fills the hero whatever its shape, so the hero is as tall as the window (or its text, if that is taller)
+   rather than as tall as the photo's own proportions make it */
+[data-design="glass"] .home .hero-ph{position:absolute;inset:0;height:auto}
+[data-design="glass"] .home .hero-ph>img{position:absolute;inset:0;width:100%;height:100%;min-height:0}

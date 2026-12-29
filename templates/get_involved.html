@@ -3,17 +3,16 @@
 {% set G = P.get_involved %}
 {% block main %}
 <div class="wrap phead">
-  <span class="label">Get involved</span>
   <h1 class="d1">Get involved</h1>
   <p class="lead">{{ G.intro }}</p>
   <nav class="jump" aria-label="On this page"><a href="#member">Become a member</a><a href="#sponsor">Sponsor us</a><a href="#partner">Become a partner</a></nav>
 </div>
 {{ ui.ph(G.banner, G.banner_alt, None, 'wide-ph', eager=True) }}
 
-<section class="band" id="member">
+<section class="band bold" id="member">
   <div class="wrap split top">
     <div>
-      <h2 class="d2">Become a member</h2>
+      <h2 class="d2 sunrule">Become a member</h2>
       <h3 class="h4 mt-l">{{ G.member.countries_title }}</h3>
       <p class="body mt-s">{{ G.member.countries }}</p>
       <h3 class="h4 mt-l">{{ G.member.individuals_title }}</h3>
@@ -33,7 +32,7 @@
   </div>
 </section>
 
-<section class="band tint" id="sponsor">
+<section class="band" id="sponsor">
   <div class="wrap split top">
     <div>
       <h2 class="d2">Sponsor us</h2>
@@ -51,7 +50,7 @@
         <p class="body mt-s">{{ p.text|replace('The below organisations', 'These organisations') }}</p>
         <ul class="logos sm mt-m">{% for l in G.sponsor.sponsors %}<li>{% if l.url %}<a href="{{ l.url }}" rel="noopener" title="{{ l.name }}">{{ ui.img(l.logo, l.name, False, '', '240px') }}</a>{% else %}{{ ui.img(l.logo, l.name, False, '', '240px') }}{% endif %}</li>{% endfor %}</ul>
         {% elif p.text[:2] in ['1)', '2)'] %}
-        <p class="body mt-s numbered"><b>{{ p.text[:1] }}</b><span>{{ p|link_text|replace(p.text[:3], '') }}</span></p>
+        <p class="body mt-s numbered"><b>{{ p.text[:1] }}.</b><span>{{ p|link_text|replace(p.text[:3], '') }}</span></p>
         {% else %}
         <p class="body mt-m">{{ p|link_text }}</p>
         {% endif %}
@@ -69,7 +68,7 @@
   </div>
 </section>
 
-<section class="band" id="partner">
+<section class="band pt-0" id="partner">
   <div class="wrap split top">
     <div>
       <h2 class="d2">Become a partner</h2>

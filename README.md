@@ -72,15 +72,12 @@ handle visitors' names and email addresses, so check its terms and mention it in
 ordinary web server). Old addresses redirect through small pages generated in `dist/`, so no server
 rules are needed.
 
-## The second design (v2)
+## Publication covers
 
-`v2/` holds a second design over the same content, for comparison: one typeface, the NP4SE blue from the
-previous site, squarer shapes and the real covers of the PDFs. `python3 build.py --design v2` builds it
-into `dist-v2/`, and while `build_v2` is on in `content/data/site.yaml` every production build, the deploy
-workflow's included, also builds it into `/v2/` next to the main design. `v2/README.md` also explains what
-differs and how to use its temporary design panel, which tries other colours and typefaces on the real
-pages, offers five complete alternative designs and a logo picker, and links to a temporary logo lab
-with 200 variations on the logo; `tools/make_covers.py` makes the covers and `tools/make_logo_lab.py` draws the logos.
+`tools/make_covers.py` downloads each publication's PDF into `tools/.pdf-cache/` (not committed), draws its first page
+and saves it as `assets/img/covers/<slug>.webp`. Run `python3 tools/make_covers.py` once while the old site is still
+up; it needs the internet and something that can draw a PDF page (built in on a Mac; elsewhere poppler or PyMuPDF).
+Publications without a cover show a plain title page. Run it again to fill in missing ones, or with `--force` to redraw all.
 
 ## Before you switch the domain
 
@@ -154,10 +151,12 @@ Images: save a WebP or JPEG under `assets/img/`, about 1400 px wide, and referen
   published summary, related items), renders `templates/*.html` with Jinja, copies `assets/`, and writes
   the map data (`np-data.js`), the search index (`search-index.js`), `sitemap.xml`, `robots.txt` and a
   redirect page for each old address that changed.
-- `assets/css/site.css` holds the design: white ground, deep navy ink and one colour per region
-  (lagoon for the Caribbean and Latin America, savanna for West Africa, laterite for Central, East and
-  Southern Africa, Atlantic blue for the Middle East and Asia-Pacific), set in Source Serif 4 and
-  Hanken Grotesk from Google Fonts.
+- `assets/css/site.css` holds the design in the logo's colours: white ground and navy text, teal links and buttons,
+  one navy block per page and a gold rule over it. The four regional colours stay on the maps. Headings are in Source
+  Serif 4 and text in IBM Plex Sans, from Google Fonts. `assets/css/glass.css` adds the frosted panels, the clear header
+  over the home page photo and the home page title.
+- `templates/_toc.html` draws the theory of change on the What we do page from `what_we_do` in `content/data/pages.yaml`;
+  `assets/js/toc.js` opens its pathways and filters the Impact stories by country result (`result:` on each story).
 - `assets/js/site.js` adds the menus, site search, list filters, form handling, video playback, the
   interactive maps and the motion. Every page still works without it.
 - The logo is the Horizon mark (`horizon` in `templates/macros.html`): a sun rising over a horizon line,

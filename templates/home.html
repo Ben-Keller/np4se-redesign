@@ -5,48 +5,50 @@
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"NGO","name":site.name,"alternateName":["NP4SE","New Producers Group"],"url":site.url,"logo":site_url ~ "/assets/img/apple-touch-icon.png","email":site.emails.contact,"sameAs":[site.linkedin],"address":{"@type":"PostalAddress","streetAddress":"71-75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"}}|tojson_attr }}</script>
 {% endblock %}
 {% set H = P.home %}
+{% set hp = hero_photo('coast-boats') %}
 {% block main %}
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-tx">
-      <h1 class="d1">{{ H.hero_heading|markup }}</h1>
-      <p class="lead">{{ H.hero_lead }}</p>
-      <div class="ctas"><a class="btn" href="/members/">Member countries</a>{% if flagship %}<a class="btn line" href="{{ flagship.url }}">Guidelines for Good Governance 2026</a>{% endif %}</div>
-    </div>
-    <div class="mosaic">
-      {{ ui.stock('coast-boats', 'a', eager=True, dot=HEX.savanna) }}
-      {{ ui.stock('rig-blue', 'b', caption=False) }}
-      <div class="sunbadge" aria-hidden="true">{{ ui.ring() }}</div>
-    </div>
+  <div class="wrap hero-tx">
+    {# the title's parts, styled in glass.css #}
+    {% set ht = H.hero_title.split(' for ') %}
+    <h1 class="d1 hero-title"><span class="ht-a">{{ ht[0] }}</span> <span class="ht-f">for</span> <span class="ht-b">{{ ht[1] }}</span></h1>
+    <p class="lead">{{ H.hero_lead }}</p>
+    <div class="ctas"><a class="btn" href="/members/">Member countries</a>{% if flagship %}<a class="btn line" href="{{ flagship.url }}">Guidelines for Good Governance 2026</a>{% endif %}</div>
   </div>
+  {# the photo's tiny blurred copy is in the page itself (--lqip), so its colours are there before the photo arrives #}
+  <figure class="hero-ph" style="--lqip:url('{{ hp.lqip }}')">
+    <span class="hero-lq" aria-hidden="true"></span>
+    <img src="{{ hp.src }}" srcset="{{ hp.srcset }}" sizes="100vw" alt="{{ hp.alt }}" width="{{ hp.w }}" height="{{ hp.h }}" fetchpriority="high" decoding="async">
+    <figcaption>{{ hp.place }}</figcaption>
+    <div class="badge-row" aria-hidden="true"><div class="wrap"><div class="sunbadge">{{ ui.ring() }}</div></div></div>
+  </figure>
 </section>
-
-<div class="wrap">
-  <div class="stats">
-    <div><div class="v num">{{ N_COUNTRIES }}</div><p>countries: {{ N_MEMBERS }} members and {{ N_OBSERVERS }} observers</p></div>
-    {% for s in H.stats %}<div><div class="v num">{{ s.value }}<small>{{ s.suffix }}</small></div><p>{{ s.text }}</p></div>{% endfor %}
-  </div>
-  <p class="stats-more"><a class="arrow" href="/impact/">Impact</a></p>
-</div>
 
 <section class="band">
-  <div class="wrap split">
-    {{ ui.ph(H.helping.image, H.helping.alt, H.helping.caption, 'helping') }}
+  <div class="wrap intro-grid">
     <div>
       <h2 class="d2">{{ H.helping.title }}</h2>
-      {% for p in H.helping.paragraphs %}<p class="body mt-m">{{ p }}</p>{% endfor %}
-      <p class="mt-l"><a class="arrow" href="/what-we-do/">How we work</a></p>
+      <p class="lead mt-m">{{ H.helping.paragraphs[0] }}</p>
+      {% for p in H.helping.paragraphs[1:] %}<p class="body mt-m">{{ p }}</p>{% endfor %}
+      <p class="mt-l"><a class="arrow" href="/what-we-do/">What we do</a></p>
     </div>
+    <aside class="facts" aria-label="The network in figures">
+      <dl>
+        <div><dt class="num">{{ N_COUNTRIES }}</dt><dd>countries: {{ N_MEMBERS }} members and {{ N_OBSERVERS }} observers</dd></div>
+        {% for s in H.stats %}<div><dt class="num">{{ s.value }}{{ s.suffix }}</dt><dd>{{ s.text }}</dd></div>{% endfor %}
+      </dl>
+      <p><a class="arrow" href="/impact/">Impact</a></p>
+    </aside>
   </div>
 </section>
 
-<section class="band" id="why">
+<section class="band pt-0" id="why">
   <div class="wrap">{{ ui.sec_head(None, H.why.title, H.why.text) }}</div>
 </section>
 
-<section class="band tint" id="map">
+<section class="band pt-0" id="map">
   <div class="wrap">
-    {{ ui.sec_head(None, H.members.title, H.members.paragraphs[0]) }}
+    {{ ui.sec_head(None, H.members.title|sentence, H.members.paragraphs[0], '/members/', 'All member countries') }}
     <div class="mapwrap">
       <div class="map" data-map="home" role="group" aria-label="World map of the network. Select a country to open its page."></div>
       <div class="legend" data-legend="region"></div>
@@ -54,10 +56,9 @@
     </div>
     <div class="regions">
       {% for k in ['car', 'wa', 'ces', 'mea'] %}{% set r = regions[k] %}{% set ms = active|selectattr('region', 'equalto', k)|list %}
-      <div class="region" style="--c:{{ r.hex }}">
-        {{ ui.stock(r.photo.key, dot=r.hex) }}
-        <div class="rn"><h3>{{ r.name }}</h3><span class="num">{{ ms|length }}</span></div>
-        <p class="rc">{% for m in ms %}<a href="{{ m.url }}">{{ m.name }}</a>{% if m.role == 'observer' %} <small>observer</small>{% endif %}{% if not loop.last %}<span class="sep">, </span>{% endif %}{% endfor %}</p>
+      <div class="region">
+        <h3>{{ r.name }} <span class="num">{{ ms|length }}</span></h3>
+        <p class="rc">{% for m in ms %}<a href="{{ m.url }}">{{ m.name }}</a>{% if m.role == 'observer' %} <small>(observer)</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
       </div>
       {% endfor %}
     </div>
@@ -65,15 +66,15 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band pt-0">
   <div class="wrap">
-    {{ ui.sec_head(None, 'How we work', P.how.approach_intro, '/what-we-do/', P.how.approach_title) }}
-    <div class="ws">
-      {% for w in P.how.workstreams %}{% set tone = ['lagoon', 'savanna', 'laterite', 'atlantic'][loop.index0] %}
-      <article style="--c:{{ INK[tone] }}">
-        {{ ui.ph(w.image, w.alt) }}
-        <h3>{{ w.title }}</h3>
-        <p>{{ w.text }}</p>
+    {% set W = P.what_we_do %}
+    {{ ui.sec_head(None, W.home.title, W.home.text, '/what-we-do/#theory-of-change', W.home.link) }}
+    <div class="ws paths4">
+      {% for p in W.theory.pathways %}
+      <article class="p{{ loop.index }}">
+        {{ ui.badge('do' ~ loop.index) }}
+        <div><h3>{{ p.name }}</h3><p>{{ p.summary }}</p></div>
       </article>
       {% endfor %}
     </div>
@@ -81,16 +82,11 @@
 </section>
 
 {% if flagship %}
-<section class="band t-savanna">
+<section class="band bold">
   <div class="wrap feature">
-    <a class="cover" href="{{ flagship.url }}" tabindex="-1" aria-hidden="true">
-      <span class="ed">Guidelines · 4th edition · 2026</span>
-      <span class="cv-t"><b>Guidelines for Good Governance in Emerging Oil and Gas Producers</b><span class="au">{{ flagship.authors|replace(', ', ' · ') }}</span></span>
-      <span class="ft">{{ ui.horizon('#FFFFFF', still=True) }}<b>NP4SE</b></span>
-    </a>
+    {{ ui.fcover(flagship, flagship.url) }}
     <div>
-      <span class="label c-savanna">{{ flagship.type }} · {{ flagship.date_display }}</span>
-      <h2 class="d3 mt-s">{{ flagship.title }}</h2>
+      <h2 class="d2 sunrule"><a href="{{ flagship.url }}">{{ flagship.title }}</a></h2>
       <p class="lead mt-m">{{ flagship.summary }}</p>
       {% for para in H.flagship.paragraphs %}<p class="body mt-m">{{ para }}</p>{% endfor %}
       <div class="btnrow mt-l">{% for d in flagship.documents[:1] %}<a class="btn" href="{{ d.url }}" target="_blank" rel="noopener">{{ d.label }}</a>{% endfor %}<a class="btn line" href="{{ flagship.url }}">Read more</a></div>
@@ -102,50 +98,49 @@
 <section class="band">
   <div class="wrap">
     {{ ui.sec_head(None, 'Highlights', None, '/resources-and-publications/', 'All publications') }}
-    <div class="cards4">
-      {% for p in highlights if p is not sameas flagship %}{{ ui.pub_card(p) }}{% endfor %}
+    <div class="plist">
+      {% for p in highlights if p is not sameas flagship %}{{ ui.pub_row(p, summary=True) }}{% endfor %}
     </div>
   </div>
 </section>
 
-{% set q = P.impact.voices[H.quote] %}{% set qp = photo(H.quote_photo) %}
-<section class="qband">
-  {{ ui.img(qp.src, qp.alt, False, '', '100vw') }}
+{% set q = P.impact.voices[H.quote] %}
+<section class="band pt-0">
   <div class="wrap">
-    <figure class="q"><blockquote><p>{{ q.quote|quoted }}</p></blockquote><figcaption>{{ q.source }}</figcaption></figure>
-    <span class="qcap">{{ qp.place }}</span>
+    <figure class="q ruled"><blockquote><p>{{ q.quote|quoted }}</p></blockquote><figcaption>{{ q.source }}</figcaption></figure>
   </div>
 </section>
 
-<section class="band">
+<section class="band pt-0">
   <div class="wrap">
     {{ ui.sec_head(None, 'Activities and events', P.events.intro ~ '.', '/activities-and-events/', 'All events') }}
-    <div class="cards3">{% for e in latest_events %}{{ ui.ev_card(e) }}{% endfor %}</div>
+    <div class="evlist">{% for e in latest_events %}{{ ui.ev_row(e) }}{% endfor %}</div>
   </div>
 </section>
 
 {% set SA = P.sovereign_ai %}
-<section class="band t-atlantic">
-  <div class="wrap ai">
-    {{ ui.ph(SA.banner, SA.banner_alt) }}
-    <div>
-      <h2 class="d2">Sovereign AI Initiative</h2>
-      <p class="lead mt-m">{{ SA.question }}</p>
-      <div class="comp">
-        {% for c in SA.components %}<div><b>{{ c.title }}</b><p>{{ c.paras[0]|plain|excerpt(170) }}</p></div>{% endfor %}
+<section class="band pt-0">
+  <div class="wrap">
+    {{ ui.sec_head(None, 'Sovereign AI Initiative', None, '/resources-and-publications/sovereign-ai-initiative/', 'Read more') }}
+    <div class="ai">
+      {{ ui.ph(SA.banner, SA.banner_alt) }}
+      <div>
+        <p class="lead">{{ SA.question }}</p>
+        <div class="comp">
+          {% for c in SA.components %}<div><b>{{ c.title }}</b><p>{{ c.paras[0]|plain|excerpt(170) }}</p></div>{% endfor %}
+        </div>
       </div>
-      <p class="mt-l"><a class="arrow c-atl" href="/resources-and-publications/sovereign-ai-initiative/">Read more</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band pt-0">
   <div class="wrap">
     {{ ui.sec_head(None, 'Get involved', P.get_involved.intro) }}
     <div class="paths">
-      <a class="path" href="/get-involved/#member" style="--c:{{ HEX.lagoon }}">{{ ui.stock('accra-gate', dot=HEX.savanna) }}<h3>Become a member</h3><p>{{ P.get_involved.member.countries|excerpt(150) }}</p></a>
-      <a class="path" href="/get-involved/#sponsor" style="--c:{{ HEX.savanna }}">{{ ui.stock('solar') }}<h3>Sponsor us</h3><p>{{ P.get_involved.sponsor.paragraphs[0].text }} {{ P.get_involved.sponsor.paragraphs[1].text|excerpt(90) }}</p></a>
-      <a class="path" href="/get-involved/#partner" style="--c:{{ HEX.atlantic }}">{{ ui.stock('meeting') }}<h3>Become a partner</h3><p>{{ P.get_involved.partner.intro|excerpt(150) }}</p></a>
+      <a class="path" href="/get-involved/#member"><h3>Become a member</h3><p>{{ P.get_involved.member.countries|excerpt(150) }}</p><span class="arrow">Membership</span></a>
+      <a class="path" href="/get-involved/#sponsor"><h3>Sponsor us</h3><p>{{ P.get_involved.sponsor.paragraphs[0].text }} {{ P.get_involved.sponsor.paragraphs[1].text|excerpt(90) }}</p><span class="arrow">Sponsorship</span></a>
+      <a class="path" href="/get-involved/#partner"><h3>Become a partner</h3><p>{{ P.get_involved.partner.intro|excerpt(150) }}</p><span class="arrow">Partnerships</span></a>
     </div>
   </div>
 </section>

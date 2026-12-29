@@ -8,17 +8,8 @@ url: https://www.newproducersgroup.org
 # Search engines are asked not to index the temporary *.github.io address, so it doesn't compete with the
 # live site. Set this to true to allow it; a custom domain is always indexable.
 index_on_github_io: false
-# The v2 design shows a temporary design panel for trying other colours and typefaces on its pages.
-# Set this to false to remove it; the main design doesn't have it.
-design_panel: true
-# the v2 design shown by default (a block in v2/assets/css/designs.css), or leave empty for the plain v2
-v2_design: glass
 country_pages: false   # true gives each country its own page; false keeps them in the members page map and panel
-v2_cover: tinted   # the home page photo: tinted (shaded) or clear; the design panel can switch it
-v2_hero: sunrise   # the home page title option (designs.css, "hero title options"); empty for the plain heading
-# Production builds (and so the deploy workflow) also build the v2 design into /v2/ next to the main
-# one, so the two can be compared on the same address. Set this to false to stop publishing v2.
-build_v2: true
+home_photo: tinted   # the home page photo: tinted (shaded) or clear
 description: NP4SE is a South-South group of {countries} countries new to oil and gas, looking for a path to prosperity in a changing energy world.
 tagline: A collaborative network of governments from {countries} countries helping each other navigate their new petroleum sector and achieve a just transition.
 og_image: /assets/img/og-image.jpg

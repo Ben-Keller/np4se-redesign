@@ -172,7 +172,7 @@
     }, wait);
   })();
 
-  /* The home page's dawn (html.dawn, set in the page head; the styles are in v2's designs.css): one moment instead of
+  /* The home page's dawn (html.dawn, set in the page head; the styles are in glass.css): one moment instead of
      several. The title, lead and buttons arrive together as soon as the title's typeface is ready, the photo comes into
      focus from the horizon up once it has loaded, and on the first page of a visit the logo's sun rises in the header. */
   (function dawn() {

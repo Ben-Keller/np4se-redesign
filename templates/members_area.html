@@ -15,11 +15,11 @@
 {% endfor %}
 {%- endmacro %}
 {% block main %}
-<section class="portal">
+<section class="portal bold">
   <div class="portal-grid">
     {{ ui.ph(A.slides[0], A.slide_alts[0], None, 'portal-ph', eager=True) }}
     <div class="tx">
-      <h1 class="d1">Members area</h1>
+      <h1 class="d1 sunrule">Members area</h1>
       <p class="body mt-m">{{ A.membership['items'][0].text }}</p>
       <div class="btnrow mt-l">
         <a class="btn" href="{{ site.forum }}" rel="noopener">Log in</a>

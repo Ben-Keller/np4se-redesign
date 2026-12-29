@@ -1,8 +1,6 @@
 # Build output: the deploy workflow builds the site on GitHub, so it isn't committed.
 dist/
 preview/
-dist-v2/
-preview-v2/
 __pycache__/
 *.pyc
 .venv/

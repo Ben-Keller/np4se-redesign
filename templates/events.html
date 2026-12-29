@@ -1,10 +1,8 @@
 {% extends 'base.html' %}
 {% import 'macros.html' as ui %}
 {% set E = P.events %}
-{% set type_counts = {} %}
 {% block main %}
 <div class="wrap phead">
-  <span class="label">Events</span>
   <h1 class="d1">Activities and events</h1>
   <p class="lead">{{ E.intro }}.</p>
 </div>
@@ -15,17 +13,17 @@
     <div class="etypes">
       {% for t in E.types %}{% set key = ['Annual meeting', 'Workshop', 'Training', 'Virtual meeting'][loop.index0] %}{% set n = EVENTS|selectattr('types', 'contains', key)|list|length %}
       {% set href = '/annual-meeting/' if loop.index0 == 0 else ('/training/' if loop.index0 == 2 else '#all-events') %}
-      <a class="etype" href="{{ href }}"{% if href == '#all-events' %} data-set-type="{{ key }}"{% endif %} style="--c:{{ HEX[['lagoon', 'laterite', 'atlantic', 'savanna'][loop.index0]] }}">
-        <span class="num">{{ n }}</span>
-        <h2 class="d4">{{ t.title }}</h2>
+      <a class="etype" href="{{ href }}"{% if href == '#all-events' %} data-set-type="{{ key }}"{% endif %}>
+        <h2>{{ t.title|sentence }}</h2>
         <p>{{ t.text }}</p>
+        <span class="cnt"><span class="num">{{ n }}</span> {{ 'event' if n == 1 else 'events' }}</span>
       </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="band tint">
+<section class="band bold">
   <div class="wrap">
     {{ ui.sec_head(None, 'Highlights', None, E.linkedin, 'Follow on LinkedIn') }}
     <div class="cards3">{% for e in highlights %}{{ ui.ev_card(e) }}{% endfor %}</div>
@@ -34,7 +32,7 @@
 
 <section class="band" id="all-events">
   <div class="wrap">
-    <div class="sec-head"><div><h2 class="d2">Events library</h2></div></div>
+    {{ ui.sec_head(None, 'Events library') }}
     <div class="filterbar" data-filter="events">
       <div class="chips" role="group" aria-label="Event type">
         <button class="chip" type="button" data-type="" aria-pressed="true">All</button>

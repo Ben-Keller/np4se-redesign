@@ -17,7 +17,7 @@
         {{ ui.field('sub-email', 'Email address', 'email', 'email', required=True, autocomplete='email') }}
         <div class="r2">{{ ui.field('sub-first', 'First name', 'first_name', autocomplete='given-name') }}{{ ui.field('sub-last', 'Last name', 'last_name', autocomplete='family-name') }}</div>
         <div class="r2">{{ ui.field('sub-org', 'Organisation', 'organisation', autocomplete='organization') }}{{ ui.field('sub-country', 'Country', 'country', autocomplete='country-name') }}</div>
-        <div class="consent"><span class="label">Permissions</span><p class="mt-s">{{ P.subscription.consent|replace('https://www.newproducersgroup.org/unsubscribe/', 'the unsubscribe page')|replace('https://www.newproducersgroup.org/privacy-policy/', 'our privacy policy') }} <a href="/unsubscribe/">Unsubscribe</a> · <a href="/privacy-policy/">Privacy policy</a></p></div>
+        <div class="consent"><b>Permissions</b><p>{{ P.subscription.consent|replace('https://www.newproducersgroup.org/unsubscribe/', 'the unsubscribe page')|replace('https://www.newproducersgroup.org/privacy-policy/', 'our privacy policy') }} <a href="/unsubscribe/">Unsubscribe</a>, <a href="/privacy-policy/">privacy policy</a>.</p></div>
       {{ ui.form_close('Subscribe', 'Thank you for subscribing.') }}
       {% else %}
       {{ ui.form_open('unsubscribe') }}

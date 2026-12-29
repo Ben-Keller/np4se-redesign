@@ -26,7 +26,7 @@
 {%- endif -%}
 {%- endmacro %}
 
-{# ---------- images ---------- #}
+{# ---------- images: captions sit under the picture ---------- #}
 {#- sizes: how wide the photo shows, so the browser can pick the smallest copy that is sharp enough (srcset, from the build).
     The default suits photos in half of the page; full-width bands, cards and portraits pass their own. -#}
 {% macro img(src, alt='', eager=False, cls='', sizes=None) -%}
@@ -35,63 +35,98 @@
 {%- endmacro %}
 
 {% macro ph(src, alt='', caption=None, cls='', dot=None, eager=False) -%}
-<figure class="ph {{ cls }}">{{ img(src, alt, eager, '', '100vw' if 'wide-ph' in cls else ('(max-width: 900px) 100vw, 55vw' if 'portal-ph' in cls else None)) }}{% if caption %}<figcaption>{% if dot %}<i style="background:{{ dot }}"></i>{% endif %}{{ caption }}</figcaption>{% endif %}</figure>
+<figure class="ph {{ cls }}">{{ img(src, alt, eager, '', '100vw' if 'wide-ph' in cls else ('(max-width: 900px) 100vw, 55vw' if 'portal-ph' in cls else None)) }}{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
 {%- endmacro %}
 
 {% macro stock(key, cls='', eager=False, caption=True, dot=None) -%}
 {%- set p = photo(key) -%}
-{{ ph(p.src, p.alt, p.place if caption and p.place else None, cls, dot, eager) }}
+{{ ph(p.src, p.alt, p.place if caption and p.place else None, cls, None, eager) }}
 {%- endmacro %}
 
-{# ---------- labels ---------- #}
+{# ---------- labels: plain text; type labels appear on cards and in listings only ---------- #}
 {% macro type_pill(t) -%}
-{%- set cls = {'Annual meeting':'', 'Training':'atl', 'Workshop':'lat', 'Virtual meeting':'sav'}.get(t, 'plain') -%}
-<span class="pill {{ cls }}">{{ t }}</span>
+<span class="tx-type">{{ t }}</span>
 {%- endmacro %}
 
 {% macro theme_chips(slugs) -%}
-{% if slugs %}<ul class="chiplist">{% for s in slugs %}{% set t = s|theme %}{% if t %}<li><a class="tchip" href="{{ t.url }}"><i style="background:{{ t.hex }}"></i>{{ t.name }}</a></li>{% endif %}{% endfor %}</ul>{% endif %}
+{% if slugs %}<p class="taxa">{% for s in slugs %}{% set t = s|theme %}{% if t %}<a href="{{ t.url }}">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}</p>{% endif %}
 {%- endmacro %}
 
 {% macro topic_tags(slugs) -%}
-{% if slugs %}<ul class="taglist">{% for s in slugs %}{% set t = s|topic %}{% if t %}<li><a class="tag" href="{{ t.url }}">{{ t.name|label_case }}</a></li>{% endif %}{% endfor %}</ul>{% endif %}
+{% if slugs %}<p class="taxa">{% for s in slugs %}{% set t = s|topic %}{% if t %}<a href="{{ t.url }}">{{ t.name|label_case }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}</p>{% endif %}
 {%- endmacro %}
 
 {% macro country_links(names) -%}
 {% for n in names %}{% set c = n|country %}{% if c and c.url %}<a href="{{ c.url }}">{{ n }}</a>{% else %}<span>{{ n }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
 {%- endmacro %}
 
+{# A section opens with a thin navy rule and its title; an optional link sits at the right and the lead below.
+   (label is kept in the signature for the shared templates, and not shown.) #}
 {% macro sec_head(label, title, lead=None, link=None, link_text=None, id=None, h='h2', cls='') -%}
 <div class="sec-head {{ cls }}">
-  <div>{% if label %}<span class="label">{{ label }}</span>{% endif %}<{{ h }} class="d2"{% if id %} id="{{ id }}"{% endif %}>{{ title }}</{{ h }}></div>
-  {% if lead or link %}<div class="sh-r">{% if lead %}<p class="lead">{{ lead }}</p>{% endif %}{% if link %}<p><a class="arrow" href="{{ link }}">{{ link_text }}</a></p>{% endif %}</div>{% endif %}
+  <{{ h }} class="d3"{% if id %} id="{{ id }}"{% endif %}>{{ title }}</{{ h }}>
+  {% if link %}<a class="arrow sh-link" href="{{ link }}">{{ link_text }}</a>{% endif %}
+  {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
 </div>
 {%- endmacro %}
 
+{% macro crumb(links) -%}
+<nav class="crumb" aria-label="Section">{% for l in links %}{% if l[1] %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% else %}<span>{{ l[0] }}</span>{% endif %}{% endfor %}</nav>
+{%- endmacro %}
+
 {# ---------- covers & cards ---------- #}
+{#- A plain title page for publications whose PDF cover hasn't been rendered (see tools/make_covers.py). -#}
 {% macro cover(item) -%}
-{%- set col = item|cover_colour -%}
-<div class="tcov c-{{ col }}"><span>{{ item.year }} · {{ item.type }}</span><b>{{ item.title|short_title }}</b>{{ horizon('#FFFFFF' if col != 'savanna' else '#0F2B3D', 'cv-mark', 'small', True) }}</div>
+<div class="doc-ph"><span class="k">{{ item.type }}{% if item.year %}, {{ item.year }}{% endif %}</span><span class="t">{{ item.title|short_title }}{% if item.authors %}<span class="au">{{ item.authors }}</span>{% endif %}</span><span class="f">{{ horizon(None, '', 'small', True) }}NP4SE</span></div>
+{%- endmacro %}
+
+{#- The cover for a featured publication: the first page of its PDF, or the title page. -#}
+{% macro fcover(item, href=None) -%}
+{% if href %}<a class="fcover" href="{{ href }}" tabindex="-1" aria-hidden="true">{% else %}<div class="fcover" aria-hidden="true">{% endif %}
+{%- if item.cover %}{{ img(item.cover, '', cls='cover-img') }}{% else %}{{ cover(item) }}{% endif -%}
+{% if href %}</a>{% else %}</div>{% endif %}
 {%- endmacro %}
 
 {% macro thumb(item, eager=False) -%}
-<div class="thumb{{ ' slide' if item.image and 'screenshot' in item.image }}">{% if item.image %}{{ img(item.image, '', eager, '', '(max-width: 600px) 100vw, (max-width: 960px) 50vw, 400px') }}{% else %}{{ cover(item) }}{% endif %}</div>
+{%- if item.cover -%}
+<div class="thumb is-doc">{{ img(item.cover, '', eager, '', '(max-width: 600px) 100vw, (max-width: 960px) 50vw, 400px') }}</div>
+{%- elif item.image -%}
+<div class="thumb{{ ' slide' if 'screenshot' in item.image }}">{{ img(item.image, '', eager, '', '(max-width: 600px) 100vw, (max-width: 960px) 50vw, 400px') }}</div>
+{%- else -%}
+<div class="thumb is-doc">{{ cover(item) }}</div>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro pub_attrs(p) -%}
+data-slug="{{ p.slug }}" data-type="{{ p.type }}" data-themes="{{ p.themes|join(' ') }}" data-countries="{{ p.countries|join('|') }}" data-year="{{ p.year }}" data-q="{{ (p.title ~ ' ' ~ (p.authors or '') ~ ' ' ~ p.summary ~ ' ' ~ p.countries|join(' ') ~ ' ' ~ p.topics|join(' '))|lower }}"
 {%- endmacro %}
 
 {% macro pub_card(p, filterable=False, h='h3', hide=False) -%}
-{%- set col = p|cover_colour -%}
-<a class="card" href="{{ p.url }}"{% if hide %} hidden{% endif %}{% if filterable %} data-slug="{{ p.slug }}" data-type="{{ p.type }}" data-themes="{{ p.themes|join(' ') }}" data-countries="{{ p.countries|join('|') }}" data-year="{{ p.year }}" data-q="{{ (p.title ~ ' ' ~ (p.authors or '') ~ ' ' ~ p.summary ~ ' ' ~ p.countries|join(' ') ~ ' ' ~ p.topics|join(' '))|lower }}"{% endif %}>
+<a class="card" href="{{ p.url }}"{% if hide %} hidden{% endif %}{% if filterable %} {{ pub_attrs(p) }}{% endif %}>
   {{ thumb(p) }}
-  <span class="meta"><i style="background:{{ HEX[col] }}"></i>{{ p.type }} · {{ p.date_display }}</span>
+  <span class="meta">{{ p.type }}, {{ p.date_display }}</span>
   <{{ h }} class="ct">{{ p.title }}</{{ h }}>
   {% if p.authors %}<span class="by">{{ p.authors }}</span>{% endif %}
+</a>
+{%- endmacro %}
+
+{#- A publication in a list: a small cover or picture beside the type, title and authors. -#}
+{% macro pub_row(p, filterable=False, h='h3', hide=False, summary=False) -%}
+<a class="prow" href="{{ p.url }}"{% if hide %} hidden{% endif %}{% if filterable %} {{ pub_attrs(p) }}{% endif %}>
+  {{ thumb(p) }}
+  <div class="ptx">
+    <span class="meta">{{ p.type }}, {{ p.date_display }}</span>
+    <{{ h }} class="ct">{{ p.title }}</{{ h }}>
+    {% if p.authors %}<p class="by">{{ p.authors }}</p>{% endif %}
+    {% if summary and p.summary %}<p class="sum">{{ p.summary|excerpt(240) }}</p>{% endif %}
+  </div>
 </a>
 {%- endmacro %}
 
 {% macro ev_card(e, h='h3') -%}
 <a class="card ev" href="{{ e.url }}">
   {{ thumb(e) }}
-  <span class="meta"><time datetime="{{ e.date_start }}">{{ e.date_display }}</time>{% if e.types %} · {{ e.types|join(', ') }}{% endif %}</span>
+  <span class="meta"><time datetime="{{ e.date_start }}">{{ e.date_display }}</time>{% if e.types %}, {{ e.types|join(', ') }}{% endif %}</span>
   <{{ h }} class="ct">{{ e.title }}</{{ h }}>
   {% if e.countries %}<span class="by">{{ e.countries|join(', ') }}</span>{% endif %}
 </a>
@@ -115,9 +150,8 @@
 
 {# ---------- people ---------- #}
 {% macro person(p, tone='lagoon') -%}
-<div class="person t-{{ tone }}"><div class="av" aria-hidden="true">{{ p.name|initials }}</div><div><b>{{ p.name }}</b>{% for r in p.roles %}<span>{{ r }}</span>{% endfor %}</div></div>
+<div class="person"><b>{{ p.name }}</b>{% for r in p.roles %}<span>{{ r }}</span>{% endfor %}</div>
 {%- endmacro %}
-
 {# ---------- forms ---------- #}
 {#- Forms post to the form service in site.yaml (form_action). Without one, they open the visitor's
     email app with the message addressed to the contact address, since a static host cannot receive posts. -#}
@@ -154,3 +188,32 @@
 {% macro copy(email) -%}
 <span class="copy"><a href="mailto:{{ email }}">{{ email }}</a><button type="button" data-copy="{{ email }}">Copy</button></span>
 {%- endmacro %}
+
+{# ---------- the theory of change (What we do, and the pathways on the home page) ---------- #}
+{# a step's drawing, 48 units wide around 0,0, white with gold on the pathway's colour #}
+{% macro icon(k) %}<g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+{%- if k == 'do1' %}<g fill="#FFFFFF" stroke="none"><circle cx="-13" cy="-8" r="5"/><circle cy="-12" r="5"/><circle cx="13" cy="-8" r="5"/></g><ellipse cy="5" rx="20" ry="6" fill="#FFD27A" stroke="none"/><path d="M0 11v8M-7 19H7"/>
+{%- elif k == 'do2' %}<path d="M-19-15H19V9H-19zM-7 19L0 9L7 19"/><path d="M-10 3v-5M-2 3v-10M6 3v-7M13 3v-13" stroke="#FFD27A" stroke-width="4"/>
+{%- elif k == 'do3' %}<path d="M0-11C-6-16-14-16-20-14V12C-14 10-6 10 0 15C6 10 14 10 20 12V-14C14-16 6-16 0-11zM0-11V15"/><path d="M-14-6l8 1M-14 1l8 1M6-5l8-1M6 2l8-1" stroke="#FFD27A"/>
+{%- elif k == 'do4' %}<path d="M-6-18H6M-4-18V-5L-16 13C-18 17-16 19-13 19H13C16 19 18 17 16 13L4-5V-18"/><path d="M-10 9H10L14 16H-14z" fill="#FFD27A" stroke="none"/>
+{%- elif k == 'pr1' %}<path d="M-13 9L0-11L13 9z"/><g fill="#FFFFFF" stroke="none"><circle cy="-12" r="7"/><circle cx="-14" cy="10" r="7"/></g><circle cx="14" cy="10" r="7" fill="#FFD27A" stroke="none"/>
+{%- elif k == 'pr2' %}<rect x="-14" y="-19" width="28" height="38" rx="3"/><path d="M-8-12H8" stroke="#FFD27A" stroke-width="6"/><path d="M-7 0h.1M0 0h.1M7 0h.1M-7 6h.1M0 6h.1M7 6h.1M-7 12h.1M0 12h.1M7 12h.1" stroke-width="4"/>
+{%- elif k == 'pr3' %}<circle r="18"/><path d="M0 0V-18M0 0L15 10M0 0L-15 10"/><path d="M0 0V-16.5A16.5 16.5 0 0 1 13.7 9.2z" fill="#FFD27A" stroke="none"/>
+{%- elif k == 'pr4' %}<circle cx="-3" cy="-3" r="14"/><path d="M8 8L18 18" stroke-width="5"/><path d="M-9 3v-5M-3 3v-10M3 3v-7" stroke="#FFD27A" stroke-width="4"/>
+{%- elif k == 'ch1' %}<path d="M-19-6L0-18L19-6zM-19 17H19"/><path d="M-12-1V11M-4-1V11M4-1V11M12-1V11" stroke="#FFD27A" stroke-width="4"/>
+{%- elif k == 'ch2' %}<path d="M0-18V17M-9 17H9M-15-11H15M-15-11L-21 4H-9zM15-11L9 4H21z"/><path d="M-21 4a6 6 0 0 0 12 0zM9 4a6 6 0 0 0 12 0z" fill="#FFD27A" stroke="none"/>
+{%- elif k == 'ch3' %}<path d="M-14-19H6L14-11V19H-14z"/><path d="M-7 4L-2 10L8-4" stroke="#FFD27A" stroke-width="4.5"/>
+{%- elif k == 'ch4' %}<path d="M-16-17H16A4 4 0 0 1 20-13V5A4 4 0 0 1 16 9H0L-9 18V9H-16A4 4 0 0 1-20 5V-13A4 4 0 0 1-16-17z"/><path d="M-11-8H11M-11 0H4" stroke="#FFD27A"/>
+{%- elif k == 're1' %}<path d="M-14 17V7M-3 17V1M8 17V-5" stroke="#FFD27A" stroke-width="6" stroke-linecap="butt"/><path d="M-18-2L-6-9L2-6L17-18M9-18H17V-10"/>
+{%- elif k == 're2' %}<path d="M-20-1L0-18L20-1M-14-5V17H14V-5"/><path d="M2-6L-6 5H1L-2 13L7 2H0z" fill="#FFD27A" stroke="none"/>
+{%- elif k == 're3' %}<path d="M0 19V-2M0 9L8 2M0 4L-7-2"/><path d="M0-19C13-19 17-7 12 0C8 5-8 5-12 0C-17-7-13-19 0-19z"/><path d="M-17 19H17" stroke="#FFD27A"/>
+{%- elif k == 're4' %}<path d="M-12 4A8 8 0 0 1-12-11A11 11 0 0 1 9-13A9 9 0 0 1 13 4"/><path d="M0-3V17M-7 10L0 17L7 10" stroke="#FFD27A" stroke-width="4"/>{% endif %}</g>{% endmacro %}
+{% macro badge(k) %}<svg class="badge" viewBox="-34 -34 68 68" aria-hidden="true"><circle r="34"/>{{ icon(k) }}</svg>{% endmacro %}
+{# the two ends of the map, drawn alike in a circle of radius 66 around 0,0. Resources: the ground's layers below the
+   horizon (oil, gas and minerals) and light above it (sun and wind). Goal: the sun of the NP4SE mark. #}
+{% macro resources(id) %}<g>
+  <clipPath id="{{ id }}"><path d="M-66 5H66A66 66 0 0 1-66 5Z"/></clipPath>
+  <g fill="none" stroke="#DDA12E" stroke-width="3.5" stroke-linecap="round"><path d="M-64-6A64 64 0 0 1 64-6M-48-6A48 48 0 0 1 48-6M-32-6A32 32 0 0 1 32-6"/></g><path d="M-16-5A16 16 0 0 1 16-5Z" fill="#DDA12E"/>
+  <g clip-path="url(#{{ id }})"><path d="M-70 4H70V16C40 24 14 10-14 15C-36 19-52 22-70 16Z" fill="#00766C"/><path d="M-70 21C-52 27-36 24-14 20C14 15 40 29 70 21V33C44 41 18 27-10 32C-34 36-52 38-70 33Z" fill="#1D5C7A"/><path d="M-70 38C-52 43-34 41-10 37C18 32 44 46 70 38V41C44 49 18 35-10 40C-34 44-52 46-70 41Z" fill="#DDA12E"/><path d="M-70 46C-52 51-34 49-10 45C18 40 44 54 70 46V80H-70Z" fill="#0F2B3D"/></g>
+</g>{% endmacro %}
+{% macro goalsun(id) %}<g fill="#DDA12E">{% for y, h in [(-70, 30), (-35, 23), (-7, 17), (15, 12), (32, 8)] %}<clipPath id="{{ id }}{{ loop.index }}"><rect x="-80" y="{{ y }}" width="160" height="{{ h }}"/></clipPath><circle r="66" clip-path="url(#{{ id }}{{ loop.index }})"/>{% endfor %}<path d="M-68 45H68V52H-68Z" fill="#00665F"/></g>{% endmacro %}

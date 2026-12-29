@@ -41,49 +41,11 @@ home:
     - This edition reflects a genuinely collaborative process. It draws on the consensus insights and strategies developed over a decade of annual meetings, technical workshops, and direct country engagements, and benefited substantially from the review and input of 27 officials from NP4SE member countries and knowledge partners, whose comments and suggestions shaped its final form.
   quote: 3
   quote_photo: rig-haze
-how:
+how:   # photos for the What we do page; values and history for Governance
   banner: /assets/img/wp/2021-01-dsc00105-e1609946208850.webp
-  mission_title: Our mission
-  mission: A path to prosperity in a changing energy world.
-  mission_text: We help our countries get better technical and economic outcomes from the petroleum sector and design policies that hold up through the energy transition, so that these finite resources become a stepping stone to sustainable long-term growth rather than a barrier to it.
   mission_images:
   - /assets/img/wp/2023-12-ghanaa-1200x800.webp
   - /assets/img/wp/2021-01-img-1076.webp
-  approach_title: Our unique approach
-  approach_intro: We don’t dictate policy; we facilitate the “policy labs” where national strategies are forged.
-  approach:
-  - label: A Trusted Space
-    text: We provide an informal, commercial-free environment where governments can frankly share successes and failures without external pressure.
-  - label: Balancing Trade-offs
-    text: Rather than promoting one-size-fits-all solutions, we help officials weigh the risks and opportunities of different policy paths.
-  - label: Country-Led Solutions
-    text: We believe that peer-to-peer exchange produces practical, fit-for-purpose solutions that are far more implementable than externally-driven mandates.
-  difference_title: The Producer-Led Difference
-  difference_intro: 'Technical assistance is often driven by a pre-set agenda shaped by donor interests. NP4SE is bottom-up:'
-  difference:
-  - label: Practitioner-Driven
-    text: Our topics are chosen by the officials who face these challenges daily. We are a network of practitioners, not consultants.
-  - label: Shared Ownership
-    text: We don’t just deliver training; we co-design it. Member countries are the owners of the process, ensuring the solutions are politically and economically viable on the ground.
-  - label: A User-Owned Cooperative
-    text: By shifting to a membership-dues model, we have ensured that our accountability is directly to the governments we serve.
-  workstreams:
-  - title: Neutral Convening
-    text: A safe, non-commercial space for frank exchange.
-    image: /assets/img/wp/2020-11-sid-2524-2-min-1-1-scaled.webp
-    alt: Delegates around a meeting table during an annual meeting
-  - title: Inter-Agency Labs
-    text: Bringing Energy, Environment, and Finance ministries together to align national strategy.
-    image: /assets/img/wp/2020-11-working-groups-img.webp
-    alt: Officials seated in a circle under a marquee, in discussion
-  - title: Peer-to-Peer Mentorship
-    text: Directly pairing producers to share practitioners’ experience.
-    image: /assets/img/wp/2020-11-img-4029-scaled.webp
-    alt: Officials from Uganda and Guyana working together at computers during an exchange
-  - title: Just-in-Time Support
-    text: A technical Help Desk that responds to live regulatory and negotiation challenges.
-    image: /assets/img/wp/2025-09-group-work-1-scaled.webp
-    alt: Participants in group work at the licensing workshop in Takoradi, Ghana
   values:
   - title: Producer-led
     text: Officials from emerging producer countries participate in project design and delivery, which builds State capacity and increases the relevance of our programmes.
@@ -320,19 +282,16 @@ impact:
     photo_caption: Guyana
     countries:
     - Guyana
-  - title: Ghana – "Just-In-Time" Negotiation Support
+  - title: Ghana – Licensing and Negotiation Skills
     result: shared-prosperity
     country: Ghana
     sections:
     - label: The Challenge
-      text: Government regulators often face highly experienced International Oil Companies (IOCs) with far greater resources during contract negotiations.
+      text: Governments in new producer countries often face experienced international companies with far greater resources when they award licences and agree contract terms.
     - label: The Intervention
-      text: In November 2025, NP4SE held a specialized <a href="/event/workshop-and-training-on-licensing-strategy-and-negotiation/">Licensing Strategy and Negotiation Workshop</a> for government officials.
+      text: In November 2025, NP4SE and Ghana’s Petroleum Commission held a <a href="/event/workshop-and-training-on-licensing-strategy-and-negotiation/">workshop and training</a> on licensing strategy and negotiation in Takoradi.
     - label: The Impact
-      text: Participants from the regulatory agency and the national oil company reported that the training was applied immediately to a live negotiation with an IOC. By providing specific fiscal benchmarks and negotiation tactics exactly when they were needed, NP4SE helped shift the balance of power back to the state.
-    - label: Feedback
-      text: <em>"The course was timely and has provided me with tools to enhance my negotiating task."</em>
-    source_image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-11-30-48-am.webp
+      text: Participants said the training was timely and gave them practical tools for their work.
     photo: /assets/img/wp/2025-09-group-work-1-scaled.webp
     photo_caption: Licensing workshop, Takoradi, 2025
     countries:
@@ -720,41 +679,35 @@ what_we_do:
       text: Oil companies bring decades of legal, commercial and technical expertise. Government teams are often very small, new to the sector, and have access to less information.
     - title: Standard advice often does not fit
       text: Much “best practice” was designed for countries with large, experienced institutions. New producers with uncertain reserves need guidance that fits their context.
+  home:   # the pathways on the home page; each one's line is its "summary" below
+    title: Our work follows four pathways
+    text: Each starts with the spaces, training and tools we provide for civil servants, on topics that member countries choose.
+    link: How our work leads to change
   theory:
     title: How our work leads to change
-    intro: We provide spaces, training and tools for civil servants. What they do with them can change how government works and, over time, contribute to results in their countries.
-    start:
-      title: The starting point
-      text: Countries’ own energy resources
+    intro: Our role is to create spaces where officials learn from each other and from experts. Over time, this can contribute to results that governments themselves deliver.
     stages:
-    - key: do
-      title: What we do
+    - title: What we do
       sphere: We deliver
-      line: Member countries choose the topics, and we design the work with them.
-    - key: produces
-      title: What it produces
+    - title: What it produces
       sphere: We deliver
-      line: Civil servants who are connected, equipped, informed and focused on who benefits.
-    - key: change
-      title: Change in government
+      lead: civil servants who are…
+    - title: Change in government
       sphere: We contribute
-      line: Officials take what they have learned back to their institutions.
-    - key: result
-      title: Country results
+    - title: Country results
       sphere: We care, but cannot deliver alone
-      line: What we hope to see in member countries. Governments deliver these results themselves.
-    - key: goal
-      title: Goal
-      sphere: We care, but cannot deliver alone
+    - title: Goal
     pathways:   # "feeds" lists the country results each change in government leads to, by position
     - name: Peers and institutions
+      summary: Officials learn from each other, across countries and ministries.
       feeds: [1]
-      do: {title: Peer exchange and expertise, text: 'Annual meetings, mentoring between ministries, and partners such as NRGI and AFREC'}
+      do: {title: Peer exchange and expertise, text: 'Annual meetings, mentoring between ministries, inter-agency labs, and partners such as NRGI and AFREC'}
       produces: {title: Connected, text: Peers who share benchmark data and lessons}
       change: {title: Capable institutions, text: Agencies equipped with the knowledge to design and implement good policy}
       links:
       - {label: Annual meeting, url: /annual-meeting/}
     - name: Revenue and growth
+      summary: Training and a Help Desk for reviewing plans, auditing costs and negotiating terms.
       feeds: [1, 2]
       do: {title: Training and the Help Desk, text: 'Fiscal modelling, cost recovery, field development plans, and a future economy lab'}
       produces: {title: Equipped, text: 'To review plans, audit cost recovery and negotiate terms'}
@@ -763,6 +716,7 @@ what_we_do:
       - {label: Training, url: /training/}
       - {label: Field development plans, url: /resources-and-publications/field-development-plans/}
     - name: Public benefit
+      summary: Guidelines and sessions on sharing the benefits of resources fairly.
       feeds: [2, 3]
       do: {title: Guidelines and meetings, text: Guidelines for Good Governance; sessions on how benefits are shared}
       produces: {title: Focused on who benefits, text: 'Working to share benefits fairly through local content, benefit-sharing and closure in contracts and laws'}
@@ -771,6 +725,7 @@ what_we_do:
       - {label: Guidelines, url: /guidelines-for-good-governance-in-emerging-oil-and-gas-producers-2026-4th-edition/}
       - {label: Socio-economic returns, url: /category/socio-economic-returns/}
     - name: Emissions and environment
+      summary: A net-zero sector lab, and tools for tracking emissions.
       feeds: [3, 4]
       do: {title: Net-zero sector lab and tools, text: A 12-month lab on methane and emissions rules; the Upstream National Emissions Dashboard}
       produces: {title: Informed, text: 'About emissions, effects on nature and communities, and the risk of raising expectations too early'}
@@ -782,25 +737,10 @@ what_we_do:
       text: Powered by countries’ own energy resources, people’s lives improve through fairer, cleaner and more lasting development that can weather a changing energy landscape.
     note: These are the main routes. Capable institutions support every result, and the pathways strengthen each other.
   results:   # the order matters: "feeds" above counts from the top. A story on the Impact page joins one with "result: <slug>".
-    title: What we hope to see in member countries
-    intro: Our role is to create spaces where officials learn from each other and from experts. Over time this can contribute to results like these, which governments themselves deliver.
-    items:
-    - slug: resilient-growth
-      title: Resilient growth
-      short: Investments that keep their value; resource curse limited
-      text: Investments and projects keep their value as the energy landscape changes, and the worst of the resource curse is avoided.
-    - slug: shared-prosperity
-      title: Shared prosperity
-      short: Energy access; revenue well used; local suppliers and jobs
-      text: Energy access, revenue and investment well used, and local content policies that build domestic suppliers and jobs.
-    - slug: protected-nature
-      title: Protected nature
-      short: Land, water, forests and biodiversity
-      text: Land, water, forests and biodiversity are protected while the sector develops.
-    - slug: lowest-emission-production
-      title: Lowest emission production
-      short: No routine flaring or venting; strict methane oversight
-      text: No routine flaring or venting and strict methane oversight, so the sector’s emissions are contained as production grows.
+  - {slug: resilient-growth, title: Resilient growth, short: Investments that keep their value; resource curse limited}
+  - {slug: shared-prosperity, title: Shared prosperity, short: Energy access; revenue well used; local suppliers and jobs}
+  - {slug: protected-nature, title: Protected nature, short: 'Land, water, forests and biodiversity'}
+  - {slug: lowest-emission-production, title: Lowest emission production, short: No routine flaring or venting; strict methane oversight}
   governments:
     title: We work with governments, not around them
     intro: Officials take part because they trust the space and the work is theirs.

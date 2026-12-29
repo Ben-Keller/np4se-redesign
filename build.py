@@ -5,12 +5,9 @@
     python3 build.py --base-url URL   production build for the address the site is served from, e.g.
                                       https://<user>.github.io/<repo> (links then start with /<repo>/)
     python3 build.py --preview        self-contained preview into preview/ (relative links, no form posts)
-    python3 build.py --design v2      the second design (v2/) over the same content, into dist-v2/
 
 The GitHub Actions workflow in .github/workflows/deploy.yml runs the second form with the address
 GitHub Pages reports, so the same content works on the github.io address and on a custom domain.
-While build_v2 is on in content/data/site.yaml, a production build also builds the v2 design into /v2/
-next to the main one, so the workflow publishes both for comparison.
 
 Requires Python 3.9+ with PyYAML, Jinja2, BeautifulSoup4 and Pillow:
     pip install pyyaml jinja2 beautifulsoup4 pillow
@@ -22,23 +19,20 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 from bs4 import BeautifulSoup, NavigableString
-from jinja2 import ChainableUndefined, ChoiceLoader, Environment, FileSystemLoader
+from jinja2 import ChainableUndefined, Environment, FileSystemLoader
 from markupsafe import Markup
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 CONTENT, TEMPLATES, ASSETS = ROOT / 'content', ROOT / 'templates', ROOT / 'assets'
-V2 = ROOT / 'v2'   # the second design: its own templates and stylesheet over the same content
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--preview', action='store_true', help='relative links for a file:// or artifact preview')
 ap.add_argument('--base-url', default=None, help='public address of the site (default: url in content/data/site.yaml)')
-ap.add_argument('--design', choices=['main', 'v2'], default='main', help='which design to build (default: main)')
 ap.add_argument('--out', default=None)
 ARGS = ap.parse_args()
 PREVIEW = ARGS.preview
-DESIGN = ARGS.design
-OUT = Path(ARGS.out) if ARGS.out else ROOT / (('preview' if PREVIEW else 'dist') + ('-v2' if DESIGN == 'v2' else ''))
+OUT = Path(ARGS.out) if ARGS.out else ROOT / ('preview' if PREVIEW else 'dist')
 TODAY = datetime.date.today()
 BUILD_WARNINGS = []
 
@@ -75,9 +69,8 @@ if _SITE_URL_PARTS.scheme not in ('http', 'https') or not _SITE_URL_PARTS.netloc
     sys.exit(f'--base-url must be a full address such as https://example.org, not {SITE_URL!r}')
 BASE_PATH = '' if PREVIEW else _SITE_URL_PARTS.path.rstrip('/')
 # Keep search engines off the temporary github.io address; indexing starts once a custom domain is set.
-# The v2 design is for comparison only, so it is never indexed.
-NOINDEX = (not PREVIEW and (DESIGN == 'v2' or ((_SITE_URL_PARTS.hostname or '').endswith('.github.io')
-                                               and not SITE.get('index_on_github_io'))))
+NOINDEX = (not PREVIEW and (_SITE_URL_PARTS.hostname or '').endswith('.github.io')
+           and not SITE.get('index_on_github_io'))
 
 # Documents (PDFs) still live on the WordPress server. Change documents_host in site.yaml
 # to wherever the uploads end up once the new site replaces the old one (see README).
@@ -116,9 +109,9 @@ IMG_CACHE = ROOT / '.cache' / 'img'
 RASTER = ('.webp', '.jpg', '.jpeg', '.png')
 
 def src_file(src):
-    """The file behind a root-relative image address (the v2 design's own assets first)."""
+    """The file behind a root-relative image address."""
     rel = src.split('?', 1)[0].lstrip('/')
-    for base in ([V2] if DESIGN == 'v2' else []) + [ROOT]:
+    for base in [ROOT]:
         f = base / rel
         if f.is_file():
             return f
@@ -650,10 +643,7 @@ class WarnUndefined(ChainableUndefined):
         warn(f'template printed an undefined value: {self._undefined_name}')
         return ''
 
-# The v2 design overrides only the templates it changes; everything else comes from templates/.
 LOADER = FileSystemLoader(str(TEMPLATES))
-if DESIGN == 'v2':
-    LOADER = ChoiceLoader([FileSystemLoader(str(V2 / 'templates')), LOADER])
 env = Environment(loader=LOADER, autoescape=True, trim_blocks=True, lstrip_blocks=True,
                   undefined=WarnUndefined)
 env.tests['contains'] = lambda seq, x: x in (seq or [])
@@ -756,7 +746,8 @@ def email_js(e):
 def not_found_rules():
     """Old address patterns that the 404 page forwards (GitHub Pages has no server-side redirects).
     Fixed old addresses get their own redirect page instead; see write_host_files()."""
-    rules = [[r'^/sliders(/.*)?$', '/']]
+    rules = [[r'^/sliders(/.*)?$', '/'],
+             [r'^/v2(?:/(.*))?$', '/$1']]   # the redesign was first shared under /v2/
     docs = urlsplit(DOC_HOST)
     if DOC_HOST.startswith('/'):
         rules.append([r'^/wp-content/uploads/(.*)$', DOC_HOST.rstrip('/') + '/$1'])
@@ -775,17 +766,13 @@ env.globals.update(RING=RING, site=SITE, P=PAGES, LONG=LONG, PUB=PUB, EVT=EVT, P
                    country_options=COUNTRY_OPTIONS, role_label=ROLE_LABEL, related=related, item_by_ref=item_by_ref,
                    stage_short=STAGE_SHORT, stage_note_text=(MEMB.get('stage_note') or '').replace(': ', ' has ') + '.',
                    site_url=SITE_URL, base_path=BASE_PATH, noindex=NOINDEX, form_subjects=FORM_SUBJECTS,
-                   redirect_rules=not_found_rules(), design=DESIGN,
-                   design_panel=(DESIGN == 'v2' and SITE.get('design_panel', True) is not False),
-                   v2_design=(SITE.get('v2_design') or '') if DESIGN == 'v2' else '',
-                   v2_hero=(SITE.get('v2_hero') or '') if DESIGN == 'v2' else '',
-                   v2_cover=(SITE.get('v2_cover') or '') if DESIGN == 'v2' else '')
+                   redirect_rules=not_found_rules())
 
 def asset(path):
     """A stylesheet or script address with a short fingerprint of its contents (?v=...), so a browser fetches it
     again whenever it changes rather than pairing a new page with an old copy from its cache."""
     rel = path.lstrip('/')
-    for base in ([V2] if DESIGN == 'v2' else []) + [ROOT]:
+    for base in [ROOT]:
         f = base / rel
         if f.is_file():
             return f"{path}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"
@@ -853,12 +840,6 @@ for t in TOPIC.values():
     if items:
         route(t['url'], 'taxonomy.html', title=label_case(t['name']), nav='resources', description=f"Publications and events tagged {t['name']}.",
               tax=t, tax_kind='Topic', items=items)
-# The logo lab, a temporary page for v2 only: every variation drawn by tools/make_logo_lab.py.
-LOGO_LAB = ASSETS / 'img' / 'logo-lab' / 'logos.json'
-if DESIGN == 'v2' and LOGO_LAB.exists():
-    route('/logo-lab/', 'logo_lab.html', title='Logo lab', nav=None,
-          description='Two hundred variations on the NP4SE logo, for choosing a direction.',
-          lab=json.loads(LOGO_LAB.read_text(encoding='utf-8')))
 route('/404.html', '404.html', title='Page not found', nav=None, description='')
 
 # --------------------------------------------------------------------------- render
@@ -898,8 +879,6 @@ def copy_assets():
                     ignore=lambda d, names: [n for n in names if Path(d, n).is_file() and '/assets/img/' in Path(d, n).as_posix() + '/'
                                              and Path(d, n).relative_to(ROOT).as_posix() not in used
                                              and Path(d, n).parent != ASSETS / 'img'])
-    if DESIGN == 'v2' and (V2 / 'assets').exists():
-        shutil.copytree(V2 / 'assets', OUT / 'assets', dirs_exist_ok=True)
     return used
 
 def write_data_js():
@@ -1064,14 +1043,12 @@ if __name__ == '__main__':
     render_all()
     copy_assets()
     write_image_sizes()
-    if DESIGN == 'v2' and LOGO_LAB.exists():   # the design panel's Logo tab reads the same list as the lab page
-        shutil.copy2(LOGO_LAB, OUT / 'assets' / 'img' / 'logo-lab' / 'logos.json')
     write_data_js()
     copy_data_images()
     n_redirects = write_host_files()
     probs = link_check()
     n_html = len(ROUTES)
-    where = ('preview' if PREVIEW else f'production, for {SITE_URL}/') + (', v2 design' if DESIGN == 'v2' else '')
+    where = ('preview' if PREVIEW else f'production, for {SITE_URL}/')
     print(f'Built {n_html} pages into {OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT}/ ({where})')
     if n_redirects:
         print(f'  {n_redirects} redirect pages for old addresses' + ('; search engines asked not to index this address' if NOINDEX else ''))
@@ -1085,12 +1062,3 @@ if __name__ == '__main__':
             print('   ', pg, '->', u)
         sys.exit(1)
     print('  link check: all internal links resolve')
-    # While build_v2 is on, a production build of the main design also builds v2 into <out>/v2/, so the
-    # deploy workflow publishes both (v2's pages ask search engines not to index them).
-    if DESIGN == 'main' and not PREVIEW and SITE.get('build_v2'):
-        import subprocess
-        sys.stdout.flush()   # so the two builds' reports come out in order
-        done = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--design', 'v2',
-                               '--base-url', SITE_URL + '/v2', '--out', str((OUT / 'v2').resolve())])
-        if done.returncode:
-            sys.exit(done.returncode)

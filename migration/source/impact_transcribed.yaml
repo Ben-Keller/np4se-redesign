@@ -42,18 +42,7 @@ spotlights:
     text: In 2023 NP4SE provided a strategic White Paper and technical briefings to the Surinamese government, outlining how new producers can aim for the lowest sector emissions while investing in carbon negative projects that support national development goals.
   - label: The Impact
     text: 'At COP28, President Chan Santokhi utilized NP4SE’s research to declare a clear national mandate: <em>“Suriname will maintain its carbon negative status even when the offshore oil and gas industry is developed.”</em> This demonstrated how the network equips heads of state with the technical confidence to navigate global climate politics.'
-- title: Ghana – "Just-In-Time" Negotiation Support
-  country: Ghana
-  image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-11-30-48-am.webp
-  sections:
-  - label: The Challenge
-    text: Government regulators often face highly experienced International Oil Companies (IOCs) with far greater resources during contract negotiations.
-  - label: The Intervention
-    text: In November 2025, NP4SE held a specialized <a href="/event/workshop-and-training-on-licensing-strategy-and-negotiation/">Licensing Strategy and Negotiation Workshop</a> for government officials.
-  - label: The Impact
-    text: Participants from the regulatory agency and the national oil company reported that the training was applied immediately to a live negotiation with an IOC. By providing specific fiscal benchmarks and negotiation tactics exactly when they were needed, NP4SE helped shift the balance of power back to the state.
-  - label: Feedback
-    text: <em>"The course was timely and has provided me with tools to enhance my negotiating task."</em>
+# The Ghana story was reworded on the site (content/data/pages.yaml); the original text is not kept here.
 - title: The Shift to Member Ownership
   country: All member countries
   image: /assets/img/wp/2026-02-screenshot-2026-02-03-at-11-28-53-am.webp

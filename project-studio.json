@@ -4,7 +4,7 @@
   "processes": [
     {
       "name": "website",
-      "command": "@studio:static --name 'NP4SE Website' --host 127.0.0.1 --port 4330 --directory dist --not-found 404.html --build 'np4se-website build.py' --watch build.py --watch requirements.txt --watch content --watch templates --watch assets --watch v2",
+      "command": "@studio:static --name 'NP4SE Website' --host 127.0.0.1 --port 4330 --directory dist --not-found 404.html --build 'np4se-website build.py' --watch build.py --watch requirements.txt --watch content --watch templates --watch assets",
       "delay_seconds": 0.0,
       "ports": [
         4330
@@ -18,7 +18,7 @@
     }
   ],
   "health_url": "",
-  "note": "The NP4SE website redesign, built from the repo and rebuilt when its files change: the main design at / and v2, with its design panel, at /v2/.",
+  "note": "The NP4SE website redesign, built from the repo and rebuilt when its files change.",
   "icon": {
     "glyph": "NP",
     "primary": "#0C6AB5",

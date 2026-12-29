@@ -3,38 +3,48 @@
 {% set I = P.impact %}
 {% block main %}
 <div class="wrap phead">
-  <span class="label">About us</span>
   <h1 class="d1">Impact</h1>
   <p class="lead">{{ I.stats|last }}</p>
 </div>
 {{ ui.ph(I.banner, I.banner_alt, None, 'wide-ph', eager=True) }}
 
-<div class="wrap">
-  <div class="stats impact-stats">
-    {% for s in I.stats %}{% set st = s|stat %}{% if st %}
-    <div><div class="v num">{{ st.v|replace('%', '') }}{% if '%' in st.v %}<small>%</small>{% endif %}</div>{% if st.title %}<b>{{ st.title }}</b>{% endif %}<p>{{ st.text }}</p></div>
-    {% endif %}{% endfor %}
+<section class="band bold">
+  <div class="wrap">
+    <h2 class="d3 sunrule">In figures</h2>
+    <div class="facts wide mt-l">
+      <dl>
+        {% for s in I.stats %}{% set st = s|stat %}{% if st %}
+        <div><dt class="num">{{ st.v }}</dt><dd>{% if st.title %}<b>{{ st.title }}.</b> {% endif %}{{ st.text }}</dd></div>
+        {% endif %}{% endfor %}
+      </dl>
+    </div>
   </div>
-</div>
+</section>
 
 <section class="band" id="spotlights">
   <div class="wrap">
-    {{ ui.sec_head(None, 'Spotlights') }}
-    <div class="spots">
+    <h2 class="d2">Spotlights</h2>
+    {# the country results a story can contribute to: only those that have a story yet #}
+    {% set R = P.what_we_do.results %}{% set tagged = I.spotlights|selectattr('result', 'defined')|list %}
+    <div class="chips story-filter mt-m" role="group" aria-label="Filter stories by country result" data-story-filter hidden>
+      <button class="chip" type="button" data-result="" aria-pressed="true">All stories</button>
+      {% for r in R if tagged|selectattr('result', 'equalto', r.slug)|list %}<button class="chip" type="button" data-result="{{ r.slug }}" aria-pressed="false">{{ r.title }}</button>{% endfor %}
+    </div>
+    <div class="spots mt-l">
       {% for s in I.spotlights %}
-      <article class="spot" id="spotlight-{{ loop.index }}">
+      <article class="spot" id="spotlight-{{ loop.index }}"{% if s.result %} data-result="{{ s.result }}"{% endif %}>
         <div class="spot-media">
-          {{ ui.ph(s.photo, s.title, s.photo_caption or None) }}
-          <div class="spot-where">{% if s.countries %}{% for n in s.countries %}{% set c = n|country %}<a class="pill {{ c.colour|pillcls }}" href="{{ c.url }}">{{ n }}</a>{% endfor %}{% else %}<span class="pill plain">{{ s.country }}</span>{% endif %}</div>
+          {{ ui.ph(s.photo, s.title, None) }}
+          <p class="spot-where">{% if s.countries %}{% for n in s.countries %}{% set c = n|country %}<a href="{{ c.url }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{{ s.country }}{% endif %}</p>
         </div>
         <div class="spot-tx">
-          <h3 class="d3">{{ s.title }}</h3>
-          <dl class="steps3">
+          <h3 class="d3">{{ s.title|sentence }}</h3>
+          {% for r in R if r.slug == s.result %}<p class="contrib">Contributes to <a href="/what-we-do/#theory-of-change">{{ r.title|lower }}</a></p>{% endfor %}
+          <div class="case">
             {% for sec in s.sections %}
-            <dt>{{ sec.label }}</dt>
-            <dd>{% if sec.text %}{{ sec.text|markup }}{% endif %}{% if sec.list %}<ul>{% for li in sec.list %}<li>{{ li }}</li>{% endfor %}</ul>{% endif %}</dd>
+            <div><h4>{{ sec.label|sentence }}</h4>{% if sec.text %}<p>{{ sec.text|markup }}</p>{% endif %}{% if sec.list %}<ul>{% for li in sec.list %}<li>{{ li }}</li>{% endfor %}</ul>{% endif %}</div>
             {% endfor %}
-          </dl>
+          </div>
         </div>
       </article>
       {% endfor %}
@@ -42,7 +52,7 @@
   </div>
 </section>
 
-<section class="band tint" id="voices">
+<section class="band pt-0" id="voices">
   <div class="wrap">
     {{ ui.sec_head(None, 'Voices from our member countries') }}
     <div class="voices">
@@ -53,10 +63,11 @@
   </div>
 </section>
 
-<section class="band t-savanna">
+<section class="band pt-0">
   <div class="wrap cta-row">
     <div><h2 class="d3">Get involved</h2><p class="body mt-s">{{ P.get_involved.intro }}</p></div>
     <div class="btnrow"><a class="btn" href="/get-involved/">Get involved</a><a class="btn line" href="/annual-report-2024-25/">Annual report 2024–25</a></div>
   </div>
 </section>
 {% endblock %}
+{% block scripts %}<script src="{{ asset('/assets/js/toc.js') }}"></script>{% endblock %}
