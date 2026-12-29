@@ -1,0 +1,34 @@
+{
+  "name": "NP4SE Website",
+  "url": "http://127.0.0.1:4330/",
+  "processes": [
+    {
+      "name": "website",
+      "command": "@studio:static --name 'NP4SE Website' --host 127.0.0.1 --port 4330 --directory dist --not-found 404.html --build 'np4se-website build.py' --watch build.py --watch requirements.txt --watch content --watch templates --watch assets --watch v2",
+      "delay_seconds": 0.0,
+      "ports": [
+        4330
+      ],
+      "cwd": ".",
+      "env": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "ASTRO_TELEMETRY_DISABLED": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  ],
+  "health_url": "",
+  "note": "The NP4SE website redesign, built from the repo and rebuilt when its files change: the main design at / and v2, with its design panel, at /v2/.",
+  "icon": {
+    "glyph": "NP",
+    "primary": "#0C6AB5",
+    "secondary": "#0F2B3D",
+    "accent": "#DDA12E",
+    "motif": "globe"
+  },
+  "category": "NP4SE",
+  "schema_version": 1,
+  "id": "np4se-website",
+  "kind": "dev-server",
+  "toolchain": "studio"
+}
