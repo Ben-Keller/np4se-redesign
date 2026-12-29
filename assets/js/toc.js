@@ -3,18 +3,24 @@
   function all(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 
   all('[data-toc]').forEach(function (box) {
-    var btns = all('[data-open]', box), routes = all('.route', box), nodes = all('.rnode', box), hint = box.querySelector('[data-hint]'), now = -1;
+    var btns = all('[data-open]', box), routes = all('.route', box), nodes = all('.rnode', box), now = -1;
     function open(i) {   // -1 shows the whole map with nothing opened
       now = i;
-      btns.forEach(function (b, j) { b.setAttribute('aria-expanded', j === i); document.getElementById(b.getAttribute('aria-controls')).hidden = j !== i; });
-      box.classList.toggle('picked', i > -1); hint.hidden = i > -1;
-      routes.forEach(function (g, j) { g.classList.toggle('on', j === i); });
-      if (i > -1) nodes[0].parentNode.insertBefore(routes[i], nodes[0]);   // the chosen route is drawn on top
+      btns.concat(routes).forEach(function (b) {
+        var on = i > -1 && b.getAttribute('aria-controls') === 'rp-' + (i + 1);
+        b.setAttribute('aria-expanded', on); document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      box.classList.toggle('picked', i > -1);
+      routes.forEach(function (g, j) { g.classList.toggle('on', j === i); g.querySelector('.pl').textContent = j === i ? '\u2212' : '+'; });
       nodes.forEach(function (g) { g.classList.toggle('on', g.getAttribute('data-feeds').split(' ').indexOf(String(i + 1)) > -1); });
     }
+    function toggle(i) { open(now === i ? -1 : i); }
     box.classList.add('live');
-    btns.forEach(function (b, i) { b.addEventListener('click', function () { open(now === i ? -1 : i); }); });
-    routes.forEach(function (g, i) { g.addEventListener('click', function () { open(now === i ? -1 : i); }); });
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { toggle(i); }); });   // the list, on phones
+    routes.forEach(function (g, i) {   // the lines of the map
+      g.addEventListener('click', function () { toggle(i); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(i); } });
+    });
     open(-1);
   });
 

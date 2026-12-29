@@ -685,24 +685,22 @@ what_we_do:
     link: How our work leads to change
   theory:
     title: How our work leads to change
-    intro: Our role is to create spaces where officials learn from each other and from experts. Over time, this can contribute to results that governments themselves deliver.
+    intro: Four pathways, from the support we provide to results that governments deliver.
     stages:
     - title: What we do
       sphere: We deliver
     - title: What it produces
       sphere: We deliver
-      lead: civil servants who are…
     - title: Change in government
       sphere: We contribute
     - title: Country results
       sphere: We care, but cannot deliver alone
-    - title: Goal
     pathways:   # "feeds" lists the country results each change in government leads to, by position
     - name: Peers and institutions
       summary: Officials learn from each other, across countries and ministries.
       feeds: [1]
       do: {title: Peer exchange and expertise, text: 'Annual meetings, mentoring between ministries, inter-agency labs, and partners such as NRGI and AFREC'}
-      produces: {title: Connected, text: Peers who share benchmark data and lessons}
+      produces: {title: Connected officials, text: Peers who share benchmark data and lessons}
       change: {title: Capable institutions, text: Agencies equipped with the knowledge to design and implement good policy}
       links:
       - {label: Annual meeting, url: /annual-meeting/}
@@ -710,7 +708,7 @@ what_we_do:
       summary: Training and a Help Desk for reviewing plans, auditing costs and negotiating terms.
       feeds: [1, 2]
       do: {title: Training and the Help Desk, text: 'Fiscal modelling, cost recovery, field development plans, and a future economy lab'}
-      produces: {title: Equipped, text: 'To review plans, audit cost recovery and negotiate terms'}
+      produces: {title: Equipped officials, text: 'Able to review plans, audit cost recovery and negotiate terms'}
       change: {title: Stronger position, text: 'Better terms, resilient projects, and a voice abroad'}
       links:
       - {label: Training, url: /training/}
@@ -719,7 +717,7 @@ what_we_do:
       summary: Guidelines and sessions on sharing the benefits of resources fairly.
       feeds: [2, 3]
       do: {title: Guidelines and meetings, text: Guidelines for Good Governance; sessions on how benefits are shared}
-      produces: {title: Focused on who benefits, text: 'Working to share benefits fairly through local content, benefit-sharing and closure in contracts and laws'}
+      produces: {title: Officials focused on who benefits, text: 'Working to share benefits fairly through local content, benefit-sharing and closure in contracts and laws'}
       change: {title: Benefits built in, text: 'Benefit-sharing, local content and closure plans in policy'}
       links:
       - {label: Guidelines, url: /guidelines-for-good-governance-in-emerging-oil-and-gas-producers-2026-4th-edition/}
@@ -728,7 +726,7 @@ what_we_do:
       summary: A net-zero sector lab, and tools for tracking emissions.
       feeds: [3, 4]
       do: {title: Net-zero sector lab and tools, text: A 12-month lab on methane and emissions rules; the Upstream National Emissions Dashboard}
-      produces: {title: Informed, text: 'About emissions, effects on nature and communities, and the risk of raising expectations too early'}
+      produces: {title: Informed officials, text: 'Who understand emissions, effects on nature and communities, and the risk of raising expectations too early'}
       change: {title: Sound policy advice, text: 'Coordinated and evidence-based, including sector emissions strategies'}
       links:
       - {label: Methane MMRV programme, url: /methane-programme/}

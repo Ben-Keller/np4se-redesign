@@ -1101,17 +1101,17 @@ body.menu-open header.top .hbar{opacity:0}
 @media (max-width:860px){ .why3{grid-template-columns:1fr;gap:26px} }
 
 .theory,.tocfull,.paths4{--p1:#008C82;--p2:#A86E08;--p3:#C2502F;--p4:#2F6FBC}
-.p1{--c:var(--p1)}.p2{--c:var(--p2)}.p3{--c:var(--p3)}.p4{--c:var(--p4)}
+.p1{--c:var(--p1);--ct:#00736B}.p2{--c:var(--p2);--ct:#8A5A05}.p3{--c:var(--p3);--ct:#B04526}.p4{--c:var(--p4);--ct:#2862A8}
 .theory small,.tftable .sph th{display:block;font-size:13px;font-weight:600;color:var(--ink-3);line-height:1.4}
 .scene{display:none;width:100%;height:auto;margin-bottom:18px}
-.rmap{display:block;width:100%;height:auto;grid-column:1/-1;grid-row:2;margin-top:26px}
+.rmap{display:block;width:100%;height:auto;grid-column:1/-1;grid-row:2}
 .routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.rt{grid-row:1;grid-column:var(--n);display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px;border:2px solid var(--line);border-radius:var(--r);background:#FFFFFF;line-height:1.3;transition:border-color .2s}
+.rt{display:none;align-items:center;gap:12px;text-align:left;line-height:1.3}
 .rt b{font-size:16px;font-weight:600}
 .live .rt b::after{content:"+";margin-left:7px;color:var(--accent);font-weight:600}
 .live .rt[aria-expanded="true"] b::after{content:"\2212"}
 .rt i,.tftable th i{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#FFFFFF;font:600 15px var(--font-ui)}
-.rt:hover,.live .rt[aria-expanded="true"]{border-color:var(--c)}
+.rname{font:500 22px/1.3 var(--font-head);margin-bottom:18px}
 .rpanel{grid-column:1/-1;grid-row:3;padding:26px 28px 28px;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r)}
 .chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;list-style:none;margin:0;padding:0}
 .chain>li{border-top:4px solid var(--c);padding-top:12px}
@@ -1126,16 +1126,18 @@ body.menu-open header.top .hbar{opacity:0}
 .toc-links a{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:4px}
 .paths4 article{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
 .paths4 .badge{display:block;width:56px;height:56px}
-.hintline{margin-top:14px;font-size:15px;color:var(--ink-3);text-align:center}
 .rmap text{font:600 16px var(--font-ui);fill:var(--ink);text-anchor:middle}
 .rmap .ms{font-size:14px;font-weight:400;fill:var(--ink-3)}
-.rmap .ml{font-size:14px;font-weight:500;font-style:italic}
 .rmap .gt{font-weight:500}
-.rmap .route{cursor:pointer}
-.rmap .route>path{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round}
+.rmap .route{cursor:pointer;outline:none}
+.rmap .route>rect{fill:transparent}
+.rmap .route:focus-visible>rect{stroke:var(--accent);stroke-width:2.5}
+.rmap .rn{font-size:17px;font-weight:700;text-anchor:start;fill:var(--ct)}
+.rmap .route:hover .rn{text-decoration:underline;text-underline-offset:4px}
+.rmap .route>.ahead{fill:var(--c);stroke:none}
+.rmap .route>path:not(.ahead){fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round}
 .rmap .route>g>circle{fill:var(--c)}
 .rmap .rnode>g>circle{fill:var(--block)}
-.rmap .togoal{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
 .rmap :is(.route,.rnode){transition:opacity .3s}
 .picked .rmap :is(.route,.rnode):not(.on){opacity:.28}
 .rmap .route:hover{opacity:1!important}
@@ -1149,7 +1151,6 @@ body.menu-open header.top .hbar{opacity:0}
 .tftable th,.tftable td{padding:16px 18px 18px 0;vertical-align:top;font-weight:400}
 .tftable thead th{padding-block:6px;font-weight:600;font-size:16px}
 .tftable .sph th{display:table-cell}
-.tftable thead small{display:block;font-size:14px;font-weight:400;color:var(--ink-3)}
 .tftable tbody tr{border-top:3px solid var(--c)}
 .tftable tbody th{width:17%;font-weight:600;font-size:16px;line-height:1.35}
 .tftable tbody th i{display:grid;margin-bottom:8px}
@@ -1164,8 +1165,9 @@ body.menu-open header.top .hbar{opacity:0}
   .tocfull{margin-top:22px}
   .routes{display:block}
   .scene{display:block}
-  .rmap,.hintline{display:none}
-  .rt{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px 0;background:none}
+  .rmap{display:none}
+  .rname{display:none}
+  .rt{display:flex;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px 0;background:none}
   .rpanel{margin:0 0 18px;padding:20px}
   .chain{grid-template-columns:1fr;gap:0}
   .chain>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;border:0;padding:0 0 22px;position:relative}

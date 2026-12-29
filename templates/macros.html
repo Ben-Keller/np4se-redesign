@@ -209,11 +209,10 @@ data-slug="{{ p.slug }}" data-type="{{ p.type }}" data-themes="{{ p.themes|join(
 {%- elif k == 're3' %}<path d="M0 19V-2M0 9L8 2M0 4L-7-2"/><path d="M0-19C13-19 17-7 12 0C8 5-8 5-12 0C-17-7-13-19 0-19z"/><path d="M-17 19H17" stroke="#FFD27A"/>
 {%- elif k == 're4' %}<path d="M-12 4A8 8 0 0 1-12-11A11 11 0 0 1 9-13A9 9 0 0 1 13 4"/><path d="M0-3V17M-7 10L0 17L7 10" stroke="#FFD27A" stroke-width="4"/>{% endif %}</g>{% endmacro %}
 {% macro badge(k) %}<svg class="badge" viewBox="-34 -34 68 68" aria-hidden="true"><circle r="34"/>{{ icon(k) }}</svg>{% endmacro %}
-{# the two ends of the map, drawn alike in a circle of radius 66 around 0,0. Resources: the ground's layers below the
-   horizon (oil, gas and minerals) and light above it (sun and wind). Goal: the sun of the NP4SE mark. #}
+{# the start of the map, in a circle of radius 66 around 0,0: the ground's layers below the horizon (oil, gas and
+   minerals) and light above it (sun and wind). #}
 {% macro resources(id) %}<g>
   <clipPath id="{{ id }}"><path d="M-66 5H66A66 66 0 0 1-66 5Z"/></clipPath>
   <g fill="none" stroke="#DDA12E" stroke-width="3.5" stroke-linecap="round"><path d="M-64-6A64 64 0 0 1 64-6M-48-6A48 48 0 0 1 48-6M-32-6A32 32 0 0 1 32-6"/></g><path d="M-16-5A16 16 0 0 1 16-5Z" fill="#DDA12E"/>
   <g clip-path="url(#{{ id }})"><path d="M-70 4H70V16C40 24 14 10-14 15C-36 19-52 22-70 16Z" fill="#00766C"/><path d="M-70 21C-52 27-36 24-14 20C14 15 40 29 70 21V33C44 41 18 27-10 32C-34 36-52 38-70 33Z" fill="#1D5C7A"/><path d="M-70 38C-52 43-34 41-10 37C18 32 44 46 70 38V41C44 49 18 35-10 40C-34 44-52 46-70 41Z" fill="#DDA12E"/><path d="M-70 46C-52 51-34 49-10 45C18 40 44 54 70 46V80H-70Z" fill="#0F2B3D"/></g>
 </g>{% endmacro %}
-{% macro goalsun(id) %}<g fill="#DDA12E">{% for y, h in [(-70, 30), (-35, 23), (-7, 17), (15, 12), (32, 8)] %}<clipPath id="{{ id }}{{ loop.index }}"><rect x="-80" y="{{ y }}" width="160" height="{{ h }}"/></clipPath><circle r="66" clip-path="url(#{{ id }}{{ loop.index }})"/>{% endfor %}<path d="M-68 45H68V52H-68Z" fill="#00665F"/></g>{% endmacro %}
