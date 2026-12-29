@@ -5,7 +5,7 @@
 <div class="wrap phead">
   <h1 class="d1">Governance</h1>
   <p class="lead">{{ G.financials[0].text }}</p>
-  <nav class="jump" aria-label="On this page"><a href="#team">Our team</a><a href="#advisory">Advisory Board</a><a href="#trustees">Board of Trustees</a><a href="#financials">Funders and financials</a><a href="#partners">Partner organisations</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#team">Our team</a><a href="#advisory">Advisory Board</a><a href="#trustees">Board of Trustees</a><a href="#financials">Funders and financials</a><a href="#partners">Partner organisations</a><a href="#values">Our values</a><a href="#history">Our history</a></nav>
 </div>
 {{ ui.ph(G.banner, G.banner_alt, None, 'wide-ph', eager=True) }}
 
@@ -66,6 +66,30 @@
     <ul class="logos">
       {% for l in G.partners %}<li>{% if l.url %}<a href="{{ l.url }}" rel="noopener" title="{{ l.name }}">{{ ui.img(l.logo, l.name, False, '', '240px') }}</a>{% else %}{{ ui.img(l.logo, l.name, False, '', '240px') }}{% endif %}</li>{% endfor %}
     </ul>
+  </div>
+</section>
+
+{% set H = P.how %}
+<section class="band pt-0" id="values">
+  <div class="wrap">
+    {{ ui.sec_head(None, 'Our values') }}
+    <div class="values">
+      {% for v in H['values'] %}<div><b>{{ v.title }}</b><span>{{ v.text }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band pt-0" id="history">
+  <div class="wrap">
+    {{ ui.sec_head(None, 'Our history') }}
+    <div class="split top">
+      <ol class="tl">
+        {% for h in H.history %}
+        <li><span class="y num">{{ h.year }}</span><p>{{ h.text }}</p></li>
+        {% endfor %}
+      </ol>
+      {{ ui.ph(H.history_image, H.history_alt, None, 'hist') }}
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -30,7 +30,7 @@
       <h2 class="d2">{{ H.helping.title }}</h2>
       <p class="lead mt-m">{{ H.helping.paragraphs[0] }}</p>
       {% for p in H.helping.paragraphs[1:] %}<p class="body mt-m">{{ p }}</p>{% endfor %}
-      <p class="mt-l"><a class="arrow" href="/what-we-do/">How we work</a></p>
+      <p class="mt-l"><a class="arrow" href="/what-we-do/">What we do</a></p>
     </div>
     <aside class="facts" aria-label="The network in figures">
       <dl>
@@ -68,7 +68,7 @@
 
 <section class="band pt-0">
   <div class="wrap">
-    {{ ui.sec_head(None, 'How we work', P.how.approach_intro, '/what-we-do/', P.how.approach_title) }}
+    {{ ui.sec_head(None, 'How we work', P.how.approach_intro, '/what-we-do/', 'What we do') }}
     <div class="ws">
       {% for w in P.how.workstreams %}
       <article>

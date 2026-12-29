@@ -24,7 +24,7 @@ home:
   hero_heading: New Producers for <em>Sustainable Energy</em>
   why:
     title: Why work with new oil and gas producers?
-    text: Many of our members are deciding whether and how to develop petroleum resources at a time of deep uncertainty about future demand. These decisions will be made with or without us. We help governments make them with a clear view of the trade-offs and risks, including climate commitments, stranded assets and petroleum dependence, learning from the mistakes of the past.
+    text: Decisions to develop resources belong to governments. Many of our members are now deciding when, how fast and on what terms to develop, at a time of deep uncertainty about future demand. We help officials take those decisions with a clear view of the trade-offs and risks, including climate commitments, stranded assets and dependence on petroleum revenue.
   stats:
   - value: '900'
     suffix: +
@@ -261,6 +261,7 @@ impact:
   - In 2024, NP4SE member governments began contributing membership dues. In a landscape of competing priorities and limited budgets, our member countries chosing to dedicate national resources to NP4SE is the clearest evidence of the network’s high utility and long-term relevance to national development.
   spotlights:
   - title: Uganda – Turning Climate Law into Action
+    result: lowest-emission-production
     country: Uganda
     sections:
     - label: The Challenge
@@ -275,6 +276,7 @@ impact:
     countries:
     - Uganda
   - title: Suriname – Asserting its Carbon-Negative Status
+    result: lowest-emission-production
     country: Suriname
     sections:
     - label: The Challenge
@@ -319,6 +321,7 @@ impact:
     countries:
     - Guyana
   - title: Ghana – "Just-In-Time" Negotiation Support
+    result: shared-prosperity
     country: Ghana
     sections:
     - label: The Challenge
@@ -688,3 +691,125 @@ sovereign_ai:
     - This is an ongoing initiative, with high geographic replication potential and multiple new tools planned. If you would like to help us extend this work to more member countries, get in touch.
   description: Explore how sovereign AI can help government agencies close capacity gaps with secure, practitioner-led tools, keeping data in-country.
   banner_alt: Members of the NP4SE team at a flipchart during a workshop
+
+# The What we do page (/what-we-do/): the theory of change, from Susan's December 2026 draft with Valerie's comments.
+# The page shows pathway names and step titles; the longer text opens on click. "links" go under the first step.
+what_we_do:
+  title: What we do
+  goal_line: Sustainable and equitable development, powered by countries’ own energy resources.
+  mission: Governments helping each other develop their energy resources for the benefit of their people.
+  mission_text: NP4SE brings together the officials responsible, with the expertise and tools they need, for more energy, revenue and jobs, a protected environment, and economies that stay resilient as the energy landscape changes.
+  serve:
+    title: Who we serve
+    statement: Governments of Global South countries that want to develop their energy resources sustainably, for the benefit of their people.
+    text: We work mainly with civil servants in petroleum, finance, environment and energy ministries, regulators, mining agencies and national oil companies.
+    purpose: Governments are the route; the public benefit is the purpose.
+  facts:
+  - value: 900+
+    text: government officials in the network
+  - value: 100%
+    text: of funding in 2025–26 came from member countries
+  - value: 73%
+    text: of members say our services are irreplaceable
+  why:
+    title: Why we work with new oil and gas producers
+    items:
+    - title: Decisions to develop resources belong to governments
+      text: Many of our members are now deciding when, how fast and on what terms to develop, at a time of deep uncertainty about future demand. We help officials take those decisions with a clear view of the trade-offs and risks, including climate commitments, stranded assets and dependence on petroleum revenue.
+    - title: Governments start at a disadvantage
+      text: Oil companies bring decades of legal, commercial and technical expertise. Government teams are often very small, new to the sector, and have access to less information.
+    - title: Standard advice often does not fit
+      text: Much “best practice” was designed for countries with large, experienced institutions. New producers with uncertain reserves need guidance that fits their context.
+  theory:
+    title: How our work leads to change
+    intro: We provide spaces, training and tools for civil servants. What they do with them can change how government works and, over time, contribute to results in their countries.
+    start:
+      title: The starting point
+      text: Countries’ own energy resources
+    stages:
+    - key: do
+      title: What we do
+      sphere: We deliver
+      line: Member countries choose the topics, and we design the work with them.
+    - key: produces
+      title: What it produces
+      sphere: We deliver
+      line: Civil servants who are connected, equipped, informed and focused on who benefits.
+    - key: change
+      title: Change in government
+      sphere: We contribute
+      line: Officials take what they have learned back to their institutions.
+    - key: result
+      title: Country results
+      sphere: We care, but cannot deliver alone
+      line: What we hope to see in member countries. Governments deliver these results themselves.
+    - key: goal
+      title: Goal
+      sphere: We care, but cannot deliver alone
+    pathways:   # "feeds" lists the country results each change in government leads to, by position
+    - name: Peers and institutions
+      feeds: [1]
+      do: {title: Peer exchange and expertise, text: 'Annual meetings, mentoring between ministries, and partners such as NRGI and AFREC'}
+      produces: {title: Connected, text: Peers who share benchmark data and lessons}
+      change: {title: Capable institutions, text: Agencies equipped with the knowledge to design and implement good policy}
+      links:
+      - {label: Annual meeting, url: /annual-meeting/}
+    - name: Revenue and growth
+      feeds: [1, 2]
+      do: {title: Training and the Help Desk, text: 'Fiscal modelling, cost recovery, field development plans, and a future economy lab'}
+      produces: {title: Equipped, text: 'To review plans, audit cost recovery and negotiate terms'}
+      change: {title: Stronger position, text: 'Better terms, resilient projects, and a voice abroad'}
+      links:
+      - {label: Training, url: /training/}
+      - {label: Field development plans, url: /resources-and-publications/field-development-plans/}
+    - name: Public benefit
+      feeds: [2, 3]
+      do: {title: Guidelines and meetings, text: Guidelines for Good Governance; sessions on how benefits are shared}
+      produces: {title: Focused on who benefits, text: 'Working to share benefits fairly through local content, benefit-sharing and closure in contracts and laws'}
+      change: {title: Benefits built in, text: 'Benefit-sharing, local content and closure plans in policy'}
+      links:
+      - {label: Guidelines, url: /guidelines-for-good-governance-in-emerging-oil-and-gas-producers-2026-4th-edition/}
+      - {label: Socio-economic returns, url: /category/socio-economic-returns/}
+    - name: Emissions and environment
+      feeds: [3, 4]
+      do: {title: Net-zero sector lab and tools, text: A 12-month lab on methane and emissions rules; the Upstream National Emissions Dashboard}
+      produces: {title: Informed, text: 'About emissions, effects on nature and communities, and the risk of raising expectations too early'}
+      change: {title: Sound policy advice, text: 'Coordinated and evidence-based, including sector emissions strategies'}
+      links:
+      - {label: Methane MMRV programme, url: /methane-programme/}
+    goal:
+      title: Sustainable and equitable development
+      text: Powered by countries’ own energy resources, people’s lives improve through fairer, cleaner and more lasting development that can weather a changing energy landscape.
+    note: These are the main routes. Capable institutions support every result, and the pathways strengthen each other.
+  results:   # the order matters: "feeds" above counts from the top. A story on the Impact page joins one with "result: <slug>".
+    title: What we hope to see in member countries
+    intro: Our role is to create spaces where officials learn from each other and from experts. Over time this can contribute to results like these, which governments themselves deliver.
+    items:
+    - slug: resilient-growth
+      title: Resilient growth
+      short: Investments that keep their value; resource curse limited
+      text: Investments and projects keep their value as the energy landscape changes, and the worst of the resource curse is avoided.
+    - slug: shared-prosperity
+      title: Shared prosperity
+      short: Energy access; revenue well used; local suppliers and jobs
+      text: Energy access, revenue and investment well used, and local content policies that build domestic suppliers and jobs.
+    - slug: protected-nature
+      title: Protected nature
+      short: Land, water, forests and biodiversity
+      text: Land, water, forests and biodiversity are protected while the sector develops.
+    - slug: lowest-emission-production
+      title: Lowest emission production
+      short: No routine flaring or venting; strict methane oversight
+      text: No routine flaring or venting and strict methane oversight, so the sector’s emissions are contained as production grows.
+  governments:
+    title: We work with governments, not around them
+    intro: Officials take part because they trust the space and the work is theirs.
+    items:
+    - label: A trusted space
+      text: An informal, commercial-free setting where governments can talk frankly about successes and failures.
+    - label: Balancing trade-offs
+      text: We help officials weigh the risks and opportunities of different policy paths, with no one-size-fits-all answers.
+    - label: Country-led
+      text: Topics are chosen by the officials who face these challenges, and training is designed with member countries.
+    - label: Member-owned
+      text: Members fund NP4SE through membership dues, so we answer directly to the governments we serve.

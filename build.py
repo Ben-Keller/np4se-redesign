@@ -807,7 +807,7 @@ EVENT_HIGHLIGHTS = [EVT[s] for s in P['events']['highlights'] if s in EVT]
 route('/', 'home.html', title=None, description=SITE['description'], nav='home',
       highlights=HIGHLIGHT_PUBS, flagship=FLAGSHIP, latest_events=EVENTS[:3])
 route('/about-us/', 'governance.html', title='Governance', nav='about', description=P['governance']['team_intro'])
-route('/what-we-do/', 'how.html', title='How we work', nav='about', description=P['how']['mission'])
+route('/what-we-do/', 'how.html', title='What we do', nav='about', description=P['what_we_do']['mission'])
 route('/impact/', 'impact.html', title='Impact', nav='about', description='Spotlights and evidence of what the New Producers Group network has achieved with its member governments.')
 route('/annual-report-2024-25/', 'annual_report.html', title='Annual report 2024–25', nav='about',
       description='The annual report and financial statements of New Producers for Sustainable Energy for the year ending April 2025.')

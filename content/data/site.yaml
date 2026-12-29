@@ -53,7 +53,7 @@ nav:
     key: about
     children:
       - {label: Governance, url: /about-us/}
-      - {label: How we work, url: /what-we-do/}
+      - {label: What we do, url: /what-we-do/}
       - {label: Impact, url: /impact/}
       - {label: Annual report 2024–25, url: /annual-report-2024-25/}
   - {label: Members, key: members, url: /members/}
@@ -80,7 +80,7 @@ footer:
   - title: About us
     links:
       - {label: Governance, url: /about-us/}
-      - {label: How we work, url: /what-we-do/}
+      - {label: What we do, url: /what-we-do/}
       - {label: Impact, url: /impact/}
       - {label: Annual report 2024–25, url: /annual-report-2024-25/}
       - {label: Contact us, url: /contact-us/}
