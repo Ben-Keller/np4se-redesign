@@ -1131,8 +1131,7 @@ body.menu-open header.top .hbar{opacity:0}
 .rmap .ln{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;transition:stroke-width .25s}
 .rmap .route .pop>circle{fill:var(--c)}
 .rmap .rnode .pop>circle{fill:var(--block)}
-/* it answers the pointer: the pathway lights up with a light running along it, icons spring up, and give when pressed */
-.rmap .flow{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-width:3;stroke-dasharray:.1 22;opacity:0;pointer-events:none;transition:opacity .25s}
+/* it answers the pointer: the pathway lights up, icons spring up, and give when pressed */
 .rmap .step{cursor:pointer;outline:none}
 .rmap .step:focus-visible>rect{stroke:var(--accent);stroke-width:2.5}
 .rmap .pop{transition:transform .38s cubic-bezier(.34,1.7,.5,1),filter .25s}
@@ -1140,11 +1139,9 @@ body.menu-open header.top .hbar{opacity:0}
 .picked .rmap :is(.route,.rnode):not(.on){opacity:.25}
 .picked .rmap .br.off{opacity:.2}
 .picked .rmap .route.on .ln{stroke-width:9}
-.picked .rmap .route.on .flow{opacity:.85;animation:tocflow .7s linear infinite}
 .picked .rmap .on .pop{transform:scale(1.06)}
 .picked .rmap .step.at .pop{transform:translateY(-4px) scale(1.15);filter:drop-shadow(0 7px 9px rgba(15,43,61,.3))}
 .picked .rmap .step.at:active .pop{transform:scale(1.03);filter:drop-shadow(0 2px 3px rgba(15,43,61,.35));transition-duration:.09s}
-@keyframes tocflow{to{stroke-dashoffset:-22.1}}
 .tcard{position:absolute;z-index:5;width:290px;padding:15px 18px 17px;background:#FFFFFF;border-radius:14px;border-top:4px solid var(--c,var(--block));box-shadow:0 14px 34px rgba(15,43,61,.2),0 2px 6px rgba(15,43,61,.1);outline:none;pointer-events:none;transform-origin:var(--ox,50%) 0;animation:toccard .32s cubic-bezier(.34,1.5,.5,1)}
 .tcard.up{transform-origin:var(--ox,50%) 100%}
 .tcard.links{pointer-events:auto}
@@ -1157,7 +1154,7 @@ body.menu-open header.top .hbar{opacity:0}
 @keyframes toccard{from{opacity:0;transform:translateY(-8px) scale(.94)}}
 .tcard.up{animation-name:toccardup}
 @keyframes toccardup{from{opacity:0;transform:translateY(8px) scale(.94)}}
-@media (prefers-reduced-motion:reduce){ .rmap .pop{transition:none} .picked .rmap .route.on .flow,.tcard{animation:none} }
+@media (prefers-reduced-motion:reduce){ .rmap .pop{transition:none} .tcard{animation:none} }
 @media (min-width:720px){ .live .rpanel{display:none} }
 .toc-stories{float:right;margin-top:43px}
 .tocfull{margin-top:32px}
