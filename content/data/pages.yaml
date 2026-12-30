@@ -42,7 +42,7 @@ home:
   quote: 3
   quote_photo: rig-haze
 how:   # photos for the What we do page; values and history for Governance
-  banner: /assets/img/wp/2021-01-dsc00105-e1609946208850.webp
+  banner: /assets/img/wp/2025-09-copy-of-2025-aow-exerpts-15-1980x1280.webp
   mission_images:
   - /assets/img/wp/2023-12-ghanaa-1200x800.webp
   values:
@@ -68,7 +68,7 @@ how:   # photos for the What we do page; values and history for Governance
   - year: '2024'
     text: 'Established as an independent charity: New Producers for Sustainable Energy.'
   history_image: /assets/img/wp/2020-11-our-history-img.webp
-  banner_alt: Trees on a hazy coastline in São Tomé e Príncipe
+  banner_alt: Government officials and experts in discussion around a conference table at AOW Energy 2025
   mission_alts:
   - Participants following a discussion during a workshop in Ghana
   - An official speaking into a microphone during a meeting
@@ -659,7 +659,7 @@ what_we_do:
   mission_text: NP4SE brings together the officials responsible, with the expertise and tools they need, for more energy, revenue and jobs, a protected environment, and economies that stay resilient as the energy landscape changes.
   serve:
     title: Who we serve
-    statement: Governments of Global South countries that want to develop their energy resources sustainably, for the benefit of their people.
+    statement: Governments of Global South countries that want to develop their energy resources sustainably.
     text: We work mainly with civil servants in petroleum, finance, environment and energy ministries, regulators, mining agencies and national oil companies.
     purpose: Governments are the route; the public benefit is the purpose.
   facts:

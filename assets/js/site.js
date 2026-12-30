@@ -119,75 +119,20 @@
     }, 7, function () { self.cycle(); });
   };
 
-  /* The intro: on the first page of a visit the sun rises behind its stripes,
-     then the mark glides into the header and the page is uncovered. Any key, click or scroll skips it. */
-  var introBusy = html.classList.contains('intro-on'), introQueue = [];
-  function afterIntro(fn) { if (introBusy) introQueue.push(fn); else fn(); }
-  (function intro() {
-    if (!introBusy) return;
-    try { sessionStorage.setItem('np-intro', '1'); } catch (err) { /* private mode: fine */ }
-    var ov = $('.intro'), mark = $('.intro-mark'), logo = $('header.top .logo .hz'), finished = false, timer = null;
-    function uncover() {
-      if (!introBusy) return;
-      introBusy = false;
-      var q = introQueue; introQueue = [];
-      q.forEach(function (f) { f(); });
-    }
-    function finish() {
-      if (finished) return;
-      finished = true; clearTimeout(timer);
-      html.classList.remove('intro-on');
-      if (logo) logo.style.animation = '';
-      document.removeEventListener('keydown', skip);
-      window.removeEventListener('wheel', skip); window.removeEventListener('touchstart', skip);
-      uncover();
-    }
-    function skip() {
-      if (finished) return;
-      clearTimeout(timer);
-      uncover();
-      var a = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease', fill: 'forwards' });
-      a.onfinish = finish;
-    }
-    if (!ov || !mark || !logo || !ov.animate) { finish(); return; }
-    /* the script is running, so the stylesheet's safety timers are not needed */
-    ov.style.animation = 'none'; logo.style.animation = 'none';
-    ov.addEventListener('click', skip);
-    document.addEventListener('keydown', skip);
-    window.addEventListener('wheel', skip, { passive: true });
-    window.addEventListener('touchstart', skip, { passive: true });
-    /* the sun rises, then the mark moves to the header */
-    var sun = Sun.of(mark);
-    if (sun) sun.rise();
-    var wait = Math.max(sun ? 1600 : 320, 1560 - (window.performance && performance.now ? performance.now() : 0));
-    timer = setTimeout(function () {
-      var a = mark.getBoundingClientRect(), b = logo.getBoundingClientRect();
-      var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), k = b.width / a.width;
-      mark.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }],
-        { duration: 820, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-      var bg = ov.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }],
-        { duration: 640, delay: 220, easing: 'ease-in-out', fill: 'forwards' });
-      timer = setTimeout(uncover, 360);
-      bg.onfinish = function () { setTimeout(finish, 160); };
-    }, wait);
-  })();
-
-  /* The home page's dawn (html.dawn, set in the page head; the styles are in glass.css): one moment instead of
-     several. The title, lead and buttons arrive together as soon as the title's typeface is ready, the photo comes into
-     focus from the horizon up once it has loaded, and on the first page of a visit the logo's sun rises in the header. */
+  /* The home page's dawn (html.dawn, set in the page head; the styles are in glass.css): the photo comes into focus from
+     the horizon up once it has loaded, and on the first page of a visit the logo's sun rises in the header. The title,
+     lead and buttons are there from the first paint and take no part in it. */
   (function dawn() {
     if (!html.classList.contains('dawn')) return;
     var img = $('.home .hero-ph > img'), sunFirst = html.classList.contains('dawn-sun'), went = false, loaded = false, focused = false;
-    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    var fonts = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, wait(900)]) : Promise.resolve();
     var photo = !img ? Promise.resolve() : (img.complete && img.naturalWidth ? Promise.resolve() :
       new Promise(function (r) { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }))
       .then(function () { return img && img.decode ? img.decode().catch(function () {}) : null; });
     function finish() {
-      html.classList.remove('dawn', 'dawn-go', 'dawn-sun');
+      html.classList.remove('dawn', 'dawn-sun');
       if (img) img.classList.remove('dawn-in');
     }
-    /* the stylesheet's own timers take over if this runs late (they start with the page: 2.4s text, 3.2s photo) */
+    /* the stylesheet's own timer takes over if this runs late (it starts with the page: 3.2s) */
     var now = function () { return window.performance && performance.now ? performance.now() : 0; };
     function focus() {
       if (focused || !img) return;
@@ -200,15 +145,13 @@
       if (went) return;
       went = true;
       if (now() < 2200) {
-        html.classList.add('dawn-go');
         if (sunFirst) { var sun = Sun.of($('header.top .logo .hz')); if (sun) sun.rise(); }
       }
       if (loaded) focus();
       if (!img) setTimeout(finish, 1300);
     }
     photo.then(function () { loaded = true; if (went) focus(); });
-    /* wait for the typeface, and give the photo a moment to join in so the two arrive as one */
-    fonts.then(function () { return Promise.race([photo, wait(350)]); }).then(go);
+    go();
   })();
 
   /* ---------------- navigation ---------------- */
@@ -502,20 +445,21 @@
   if (!RM) $$('.lost .sunbadge .hz').forEach(function (svg) { var sun = Sun.of(svg); if (sun) setTimeout(function () { sun.cycle(); }, 1000); });
 
   /* Things arriving as you scroll: blocks fade up, grids and lists follow one after another,
-     page titles rise word by word, big numbers count up, photos in the home hero rise from the horizon. */
+     big numbers count up, photos in the home hero rise from the horizon.
+     One rule for every page: nothing that is on screen when the page opens is ever hidden or moved. Only what lies
+     further down arrives. So the page title, and whatever else opens the page, is there from the first paint. */
   /* A design can adjust these through window.NP_CFG (set in its base template): counters replaces the
-     count-up selector ('' turns count-ups off); titles, single, groups and rise add selectors;
+     count-up selector ('' turns count-ups off); single, groups and rise add selectors;
      parallax: false keeps the home hero still. */
   var CFG = window.NP_CFG || {};
   var more = function (k) { return CFG[k] ? ', ' + CFG[k] : ''; };
   var COUNTERS = 'counters' in CFG ? CFG.counters : '.stats .v, .callout .big, .etype .num, .region .rn .num, .rg h2 .num';
   var SINGLE = '.sec-head, .split > *, .feature > *, .ai > *, .mapwrap, .mapbar, .q, .statement, .callout, .cta-row > *, .form-card, ' +
-    '.portal-grid .tx > *, .dside > *, .wide-ph, .dimg, .locator, .chead .ch-tx > :not(h1), .phead > :not(h1), .dhead > :not(h1), ' +
-    '.hero-tx > :not(h1), .after-regions, .map-note, .filterbar, .report-card, .side-cover, .stats-more' + more('single');
+    '.portal-grid .tx > *, .dside > *, .wide-ph, .dimg, .locator, ' +
+    '.after-regions, .map-note, .filterbar, .report-card, .side-cover, .stats-more' + more('single');
   var GROUPS = '.cards2, .cards3, .cards4, .lib, .ws, .regions, .paths, .team, .etypes, .streams, .values, .labs, .tiles3, .logos, ' +
     '.credits-grid, .voices, .comp, .deflist, .ticks, .stats, .tl, .reslist, .morelist, .spots, .evlist, .docs, .xref, .people, .boards, ' +
     '.roster, .am-list, .contact-list, .nlist, .jump' + more('groups');
-  var TITLES = '.hero h1, .phead h1, .dhead h1, .chead h1' + more('titles');
   var rvIO = null;
   function count(el) {
     if (el.__counted) return; el.__counted = 1;
@@ -536,38 +480,10 @@
       if (k < 1) raf(step);
     });
   }
-  function splitWords(h) {
-    var orig = h.innerHTML, label = h.textContent.replace(/\s+/g, ' ').trim(), k = 0;
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (w) {
-            if (!w) return;
-            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-            var o = document.createElement('span'), i = document.createElement('span');
-            o.className = 'wd'; o.setAttribute('aria-hidden', 'true');
-            i.textContent = w; i.style.setProperty('--wd', Math.min(k++, 14) * 55 + 'ms');
-            o.appendChild(i); frag.appendChild(o);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    })(h);
-    h.setAttribute('aria-label', label);
-    h.classList.add('wsplit');
-    /* once the words have risen, put the heading back exactly as it was */
-    h.__done = function () { h.innerHTML = orig; h.removeAttribute('aria-label'); h.classList.remove('wsplit', 'in'); };
-    h.__ms = Math.min(k, 15) * 55 + 1150;
-  }
   function reveal(batch) {
     batch.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
     batch.forEach(function (el, i) {
       var d = Math.min(i, 8) * 75;
-      if (el.__done) {   /* a title: words rise */
-        setTimeout(function () { el.classList.add('in'); setTimeout(el.__done, el.__ms); }, d);
-        return;
-      }
       el.style.setProperty('--d', d + 'ms');
       el.classList.add('in');
       if (COUNTERS) $$(COUNTERS, el).concat(el.matches(COUNTERS) ? [el] : []).forEach(function (c) { setTimeout(function () { count(c); }, d + 120); });
@@ -577,31 +493,29 @@
       }, d + 1400);
     });
   }
+  var arrivals = [];
   function prep(el, kind, trigger) {
-    if (!el || el.__rv || el.hidden || el.closest('header.top, .search, .intro, .site-foot, .qband')) return;
-    if (html.classList.contains('dawn') && el.closest('.home .hero')) return;   /* the dawn brings these in */
+    if (!el || el.__rv || el.hidden || el.closest('header.top, .search, .site-foot, .qband, h1')) return;
     el.__rv = 1;
-    if (kind === 'title') splitWords(el);
-    else { el.classList.add('rv'); if (kind) el.classList.add(kind); }
-    var t = trigger || el;
-    (t.__rvT = t.__rvT || []).push(el);
-    rvIO.observe(t);
+    arrivals.push([el, kind, trigger || el]);
   }
   if (!RM && IO) {
     rvIO = new IntersectionObserver(function (es) {
       var batch = [];
       es.forEach(function (en) { if (en.isIntersecting) { batch.push.apply(batch, en.target.__rvT || [en.target]); rvIO.unobserve(en.target); } });
       if (batch.length) reveal(batch);
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
-    /* hold everything until the intro has uncovered the page */
-    var queue = [];
-    var _observe = rvIO.observe.bind(rvIO);
-    if (introBusy) { rvIO.observe = function (el) { queue.push(el); }; afterIntro(function () { rvIO.observe = _observe; queue.forEach(_observe); }); }
-    $$(TITLES).forEach(function (h) { prep(h, 'title'); });
+    }, { threshold: 0 });
     $$('.mosaic .ph' + more('rise')).forEach(function (el) { prep(el, 'rv-rise', el.parentElement); });
     $$('.sunbadge').forEach(function (el) { prep(el, 'rv-pop'); });
     $$(SINGLE).forEach(function (el) { prep(el); });
     $$(GROUPS).forEach(function (g) { Array.prototype.forEach.call(g.children, function (el) { if (!/^(SCRIPT|TEMPLATE)$/.test(el.tagName)) prep(el); }); });
+    /* measure everything first, then change only what is still below the screen */
+    var fold = window.innerHeight;
+    arrivals.filter(function (a) { return a[2].getBoundingClientRect().top >= fold; }).forEach(function (a) {
+      a[0].classList.add('rv'); if (a[1]) a[0].classList.add(a[1]);
+      (a[2].__rvT = a[2].__rvT || []).push(a[0]);
+      rvIO.observe(a[2]);
+    });
   }
 
   /* photos: a soft shimmer while they load, then they fade in */
@@ -657,12 +571,12 @@
       if (!es[0].isIntersecting) return;
       fio.disconnect(); foot.classList.add('in');
     }, { threshold: 0.12 });
-    afterIntro(function () { fio.observe(foot); });
+    fio.observe(foot);
   }
 
   /* Moving to another page: a horizon line runs along the top while the next page loads. Browsers with
-     cross-document view transitions animate the change in CSS; the others fade the page out first. */
-  var navload = $('.navload'), VT = 'onpagereveal' in window;
+     cross-document view transitions soften the change in CSS. */
+  var navload = $('.navload');
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a[href]') : null;
@@ -672,15 +586,9 @@
     if (u.pathname === location.pathname && u.search === location.search) return;
     if (/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mp3|m4a|jpe?g|png|webp)$/i.test(u.pathname)) return;
     if (navload && !RM) replay(navload, 'go');
-    if (VT || RM || PREVIEW) return;
-    e.preventDefault();
-    html.classList.add('leaving');
-    setTimeout(function () { location.href = a.href; }, 200);
-    setTimeout(function () { html.classList.remove('leaving'); if (navload) navload.classList.remove('go'); }, 4000);   /* in case nothing loads */
   });
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
-    html.classList.remove('leaving');
     if (navload) navload.classList.remove('go');
   });
 
@@ -786,10 +694,8 @@
       var mio = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return;
         mio.disconnect();
-        afterIntro(function () {
-          raf(function () { svg.classList.remove('m-pre'); });
-          setTimeout(function () { lands.concat(dots, labels).forEach(function (x) { x[0].style.transitionDelay = ''; }); }, 2700);
-        });
+        raf(function () { svg.classList.remove('m-pre'); });
+        setTimeout(function () { lands.concat(dots, labels).forEach(function (x) { x[0].style.transitionDelay = ''; }); }, 2700);
       }, { threshold: 0.2 });
       mio.observe(host);
     }
@@ -903,7 +809,7 @@
       host.classList.add('pre');
       var lio = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return;
-        lio.disconnect(); afterIntro(function () { raf(function () { host.classList.remove('pre'); }); });
+        lio.disconnect(); raf(function () { host.classList.remove('pre'); });
       }, { threshold: 0.3 });
       lio.observe(host);
     }

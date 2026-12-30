@@ -153,7 +153,7 @@ Images: save a WebP or JPEG under `assets/img/`, about 1400 px wide, and referen
   redirect page for each old address that changed.
 - `assets/css/site.css` holds the design in the logo's colours: white ground and navy text, teal links and buttons,
   one navy block per page and a gold rule over it. The four regional colours stay on the maps. Headings are in Source
-  Serif 4 and text in IBM Plex Sans, from Google Fonts. `assets/css/glass.css` adds the frosted panels, the clear header
+  Serif 4 and text in IBM Plex Sans, served from `assets/fonts`. `assets/css/glass.css` adds the frosted panels, the clear header
   over the home page photo and the home page title.
 - `templates/_toc.html` draws the theory of change on the What we do page from `what_we_do` in `content/data/pages.yaml`;
   `assets/js/toc.js` opens its pathways and filters the Impact stories by country result (`result:` on each story).

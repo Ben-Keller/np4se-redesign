@@ -2,31 +2,30 @@
 {% import 'macros.html' as ui %}
 {% set W = P.what_we_do %}{% set H = P.how %}
 {% block main %}
-<div class="wrap phead">
+{# the figures: a number inside a ring that draws it. Everything is computed from the number itself #}
+{% macro ring(n, kind) %}<svg viewBox="-70 -70 140 140" aria-hidden="true">
+  {%- if kind == 'countries' %}{% for k in range(n) %}<circle class="{{ 'on' if k < N_MEMBERS else 'open' }}" r="{{ 4.6 if k < N_MEMBERS else 3.9 }}" cy="-60" transform="rotate({{ (k * 360 / n)|round(2) }})"/>{% endfor %}
+  {%- elif kind == 'dots' %}{% for rr, m in [(48, 30), (55.5, 30), (63, 30)] %}{% for k in range(m) %}<circle class="gold" r="2.1" cy="-{{ rr }}" transform="rotate({{ (k * 360 / m)|round(2) }})"/>{% endfor %}{% endfor %}
+  {%- else %}<circle class="track" r="59"/><circle class="part" r="59" pathLength="100" stroke-dasharray="{{ n }} 100" transform="rotate(-90)"/>{% endif %}</svg>{% endmacro %}
+<div class="wrap phead opening">
   <h1 class="d1">{{ W.title }}</h1>
-  <p class="statement goal-line mt-m">{{ W.goal_line }}</p>
-  <p class="lead">{{ W.mission }} {{ W.mission_text }}</p>
-</div>
-{{ ui.ph(H.banner, H.banner_alt, 'São Tomé e Príncipe', 'wide-ph', None, eager=True) }}
-
-<section class="band" id="who">
-  <div class="wrap intro-grid">
-    <div>
-      <h2 class="d2">{{ W.serve.title }}</h2>
-      <p class="statement mt-m">{{ W.serve.statement }}</p>
-      <p class="body mt-m">{{ W.serve.text }}</p>
-      <p class="purpose mt-m">{{ W.serve.purpose }}</p>
-    </div>
-    <aside class="facts" aria-label="The network in figures">
-      <dl>
-        <div><dt class="num">{{ N_COUNTRIES }}</dt><dd>countries: {{ N_MEMBERS }} members and {{ N_OBSERVERS }} observers</dd></div>
-        {% for s in W.facts %}<div><dt class="num">{{ s.value }}</dt><dd>{{ s.text }}</dd></div>{% endfor %}
-      </dl>
-    </aside>
+  <p class="goal-line">{{ W.goal_line }}</p>
+  <div class="open2">
+    <p class="lead">{{ W.mission }} {{ W.mission_text }}</p>
+    <section id="who">
+      <h2>{{ W.serve.title }}</h2>
+      <p>{{ W.serve.statement }} {{ W.serve.text }}</p>
+      <p class="purpose">{{ W.serve.purpose }}</p>
+    </section>
   </div>
-</section>
+  <dl class="rings" aria-label="The network in figures">
+    <div>{{ ring(N_COUNTRIES, 'countries') }}<dt>{{ N_COUNTRIES }}</dt><dd>countries: {{ N_MEMBERS }} members and {{ N_OBSERVERS }} observers</dd></div>
+    {% for f in W.facts %}<div>{{ ring(f.value|replace('%', '')|replace('+', '')|int, 'share' if '%' in f.value else 'dots') }}<dt>{{ f.value }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}
+  </dl>
+</div>
+{{ ui.ph(H.banner, H.banner_alt, None, 'wide-ph', None, eager=True) }}
 
-<section class="band pt-0" id="why">
+<section class="band" id="why">
   <div class="wrap">
     {{ ui.sec_head(None, W.why.title) }}
     <div class="why3">
