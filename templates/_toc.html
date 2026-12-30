@@ -1,33 +1,39 @@
 {# The theory of change on the What we do page: one illustrated map, from a country's resources to the results in
    countries. The four pathways run through it as drawn steps, each named on its own line; choosing one lights it up
-   and opens its detail, and the full version opens below as a table. On phones a small version and the pathways show
-   as a list. Text: what_we_do.theory in content/data/pages.yaml. Without JavaScript everything is open. #}
+   and opens its detail, and the full version opens below as a table. On phones the same map
+   is drawn upright: the four lines run down from the emblem and each turns off into its own row. Text: what_we_do.theory in content/data/pages.yaml. Without JavaScript everything is open. #}
 {% set T = W.theory %}{% set R = W.results %}
 {% macro tip(x, y, a=0) %}<path class="ahead" d="M0 0L-17 -11V11Z" transform="translate({{ x }} {{ y }}) rotate({{ a }})"/>{% endmacro %}
-{% macro label(x, y, t, w=17) %}{% for l in (t|wordwrap(w)).splitlines() %}<text x="{{ x }}" y="{{ y + 54 + 19 * loop.index0 }}">{{ l }}</text>{% endfor %}{% endmacro %}
+{% macro label(x, y, t, w=17) %}{% for l in (t|wordwrap(w)).splitlines() %}<text x="{{ x }}" y="{{ y + 54 + 21 * loop.index0 }}">{{ l }}</text>{% endfor %}{% endmacro %}
 {% set xs = [290, 505, 718, 930] %}{% set ys = [128, 276, 424, 572] %}{% set ks = ['do', 'produces', 'change'] %}{% set ik = ['do', 'pr', 'ch'] %}
 <section class="band pt-0" id="theory-of-change">
   <div class="wrap">
     {{ ui.sec_head(None, T.title, T.intro) }}
     <div class="theory" data-toc>
-      <svg class="scene" viewBox="0 0 580 150" aria-hidden="true">
-        {% for c in ['#008C82', '#A86E08', '#C2502F', '#2F6FBC'] %}{% set y = 18 + 38 * loop.index0 %}{% set e = 57 + 12 * loop.index0 %}<path d="M147 {{ e }}C190 {{ e }} 170 {{ y }} 226 {{ y }}H536" fill="none" stroke="{{ c }}" stroke-width="5" stroke-linecap="round"/>{% for x in [260, 408, 556] %}<path d="M{{ x - 12 }} {{ y }}l-13 -8v16Z" fill="{{ c }}"/><circle cx="{{ x }}" cy="{{ y }}" r="10" fill="{{ c if x < 556 else '#0F2B3D' }}"/>{% endfor %}{% endfor %}
-        <g transform="translate(72 75)">{{ ui.resources('rm') }}</g>
-      </svg>
       <div class="routes">
+        <div class="mtop" aria-hidden="true">
+          <svg viewBox="0 0 150 126"><path d="M54 78C54 104 2 96 2 126" stroke="#2F6FBC"/><path d="M62 78C62 106 10 98 10 126" stroke="#C2502F"/><path d="M70 78C70 108 18 100 18 126" stroke="#A86E08"/><path d="M78 78C78 110 26 102 26 126" stroke="#008C82"/><g transform="translate(66 47) scale(.64)">{{ ui.resources('rm') }}</g></svg>
+          <span>Countries’ own energy resources</span>
+          <div class="mheads">{% for st in T.stages %}<b>{{ st.title }}</b>{% endfor %}</div>
+        </div>
         {% for p in T.pathways %}{% set n = loop.index %}
-        <button class="rt p{{ n }}" type="button" data-open aria-expanded="true" aria-controls="rp-{{ n }}" style="--n:{{ n }}"><i>{{ n }}</i><b>{{ p.name }}</b></button>
+        <div class="pw p{{ n }}">
+        <div class="mrow">
+          <button class="rt" type="button" data-open aria-expanded="true" aria-controls="rp-{{ n }}"><b>{{ p.name }}</b></button>
+          <div class="msteps">{% for k in ks %}<div>{{ ui.badge(ik[loop.index0] ~ n) }}<span>{{ p[k].title }}</span></div>{% endfor %}<div class="ends">{% for f in p.feeds %}<div>{{ ui.badge('re' ~ f) }}<span>{{ R[f - 1].title }}</span></div>{% endfor %}</div></div>
+        </div>
         <div class="rpanel p{{ n }}" id="rp-{{ n }}">
           <p class="rname">{{ p.name }}</p>
           <ol class="chain">
-            {% for k in ks %}<li>{{ ui.badge(ik[loop.index0] ~ n) }}<div><small>{{ T.stages[loop.index0].title }}</small><b>{{ p[k].title }}</b><p>{{ p[k].text }}</p>
+            {% for k in ks %}<li><div><small>{{ T.stages[loop.index0].title }}<span class="msph"> · {{ T.stages[loop.index0].sphere }}</span></small><b>{{ p[k].title }}</b><p>{{ p[k].text }}</p>
               {% if k == 'do' %}<p class="toc-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}</div></li>{% endfor %}
-            <li class="last">{{ ui.badge('re' ~ p.feeds[-1]) }}<div><small>{{ T.stages[3].title }}</small>{% for f in p.feeds %}{% set r = R[f - 1] %}{% set n = P.impact.spotlights|selectattr('result', 'defined')|selectattr('result', 'equalto', r.slug)|list|length %}<b>{{ r.title }}</b><p>{{ r.short }}</p>{% if n %}<p class="toc-links"><a href="/impact/#{{ r.slug }}">{{ n }} impact {{ 'story' if n == 1 else 'stories' }}</a></p>{% endif %}{% endfor %}</div></li>
+            <li class="last"><div><small>{{ T.stages[3].title }}<span class="msph"> · {{ T.stages[3].sphere }}</span></small>{% for f in p.feeds %}{% set r = R[f - 1] %}{% set n = P.impact.spotlights|selectattr('result', 'defined')|selectattr('result', 'equalto', r.slug)|list|length %}<b>{{ r.title }}</b><p>{{ r.short }}</p>{% if n %}<p class="toc-links"><a href="/impact/#{{ r.slug }}">{{ n }} impact {{ 'story' if n == 1 else 'stories' }}</a></p>{% endif %}{% endfor %}</div></li>
           </ol>
+        </div>
         </div>
         {% endfor %}
         <svg class="rmap" viewBox="0 0 1050 656" role="group" aria-label="Illustrated map: from a country’s own energy resources, four pathways run through what we do, what it produces and change in government to country results">
-          {% for s in T.stages %}<text x="{{ xs[loop.index0] }}" y="18" class="mh">{{ s.title }}</text><text x="{{ xs[loop.index0] }}" y="38" class="ms">{{ s.sphere }}</text>{% endfor %}
+          {% for s in T.stages %}<text x="{{ xs[loop.index0] }}" y="18" class="mh">{{ s.title }}</text>{% set x = xs[loop.index0] %}<text x="{{ x }}" y="38" class="ms">{% for l in (s.sphere|wordwrap(20)).splitlines() %}<tspan x="{{ x }}" dy="{{ 18 if loop.index0 else 0 }}">{{ l }} </tspan>{% endfor %}</text>{% endfor %}
           <g transform="translate(72 350)">{{ ui.resources('rs') }}</g>
           <text x="72" y="448" class="gt">Countries’ own</text><text x="72" y="467" class="gt">energy resources</text>
           {% for p in T.pathways %}{% set y = ys[loop.index0] %}{% set n = loop.index %}
@@ -38,7 +44,7 @@
             {% for f in p.feeds %}{% set y2 = ys[f - 1] %}<path d="M718 {{ y }}{% if y2 == y %}H880{% else %}H778C846 {{ y }} 806 {{ y2 + 54 }} 885 {{ y2 + 22 }}{% endif %}"/>{% if y2 == y %}{{ tip(893, y) }}{% else %}{{ tip(896, y2 + 17, -22) }}{% endif %}{% endfor %}
             {% for k in ks %}<g transform="translate({{ xs[loop.index0] }} {{ y }})"><circle r="34"/>{{ ui.icon(ik[loop.index0] ~ n) }}</g>{{ label(xs[loop.index0], y, p[k].title, 15 if k == 'do' else 17) }}{% endfor %}
           </g>{% endfor %}
-          {% for r in R %}{% set i = loop.index %}<g class="rnode" data-feeds="{% for p in T.pathways %}{% if i in p.feeds %} {{ loop.index }}{% endif %}{% endfor %}">{% set y = ys[loop.index0] %}<g transform="translate(930 {{ y }})"><circle r="34"/>{{ ui.icon('re' ~ i) }}</g>{{ label(930, ys[loop.index0], r.title) }}</g>{% endfor %}
+          {% for r in R %}{% set i = loop.index %}<g class="rnode" data-feeds="{% for p in T.pathways %}{% if i in p.feeds %} {{ loop.index }}{% endif %}{% endfor %}">{% set y = ys[loop.index0] %}<g transform="translate(930 {{ y }})"><circle r="34"/>{{ ui.icon('re' ~ i) }}</g>{{ label(930, ys[loop.index0], r.title, 11 if i < 4 else 17) }}</g>{% endfor %}
         </svg>
       </div>
     </div>

@@ -16,7 +16,9 @@
     }
     function toggle(i) { open(now === i ? -1 : i); }
     box.classList.add('live');
-    btns.forEach(function (b, i) { b.addEventListener('click', function () { toggle(i); }); });   // the list, on phones
+    btns.forEach(function (b, i) { b.addEventListener('click', function () {   // the rows, on phones: the one you tap stays where it is
+      var y = b.getBoundingClientRect().top; toggle(i); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+    }); });
     routes.forEach(function (g, i) {   // the lines of the map
       g.addEventListener('click', function () { toggle(i); });
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(i); } });
