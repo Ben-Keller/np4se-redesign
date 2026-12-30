@@ -37,18 +37,25 @@
 
 {% include '_toc.html' %}
 
-<section class="band bold">
-  <div class="wrap split top">
-    <div class="duo">
-      {% for src in H.mission_images %}{{ ui.ph(src, H.mission_alts[loop.index0]) }}{% endfor %}
+<section class="band pt-0" id="results">
+  <div class="wrap">
+    {{ ui.sec_head(None, W.results_intro.title, W.results_intro.text, '/impact/', 'See all impact stories') }}
+    <div class="results4">
+      {% for r in W.results %}{% set n = P.impact.spotlights|selectattr('result', 'defined')|selectattr('result', 'equalto', r.slug)|list|length %}
+      <article id="{{ r.slug }}">{{ ui.badge('re' ~ loop.index) }}<h3>{{ r.title }}</h3><p>{{ r.text }}</p>
+        {% if n %}<p class="rlink"><a class="arrow" href="/impact/#{{ r.slug }}" aria-label="{{ n }} impact {{ 'story' if n == 1 else 'stories' }}: {{ r.title|lower }}">{{ n }} impact {{ 'story' if n == 1 else 'stories' }}</a></p>{% endif %}</article>{% endfor %}
     </div>
-    <div>
-      <h2 class="d2 sunrule">{{ W.governments.title }}</h2>
-      <p class="lead mt-m">{{ W.governments.intro }}</p>
-      <div class="deflist mt-l">
-        {% for a in W.governments['items'] %}<div><b>{{ a.label }}</b><p>{{ a.text }}</p></div>{% endfor %}
-      </div>
-    </div>
+  </div>
+</section>
+
+<section class="bold gov">
+  {{ ui.ph(H.mission_images[0], H.mission_alts[0], None, 'portal-ph gov-ph') }}
+  <div class="gov-tx">
+    <h2 class="d2 sunrule">{{ W.governments.title }}</h2>
+    <p class="lead mt-m">{{ W.governments.intro }}</p>
+    <dl>
+      {% for a in W.governments['items'] %}<div><dt>{{ a.label }}</dt><dd>{{ a.text }}</dd></div>{% endfor %}
+    </dl>
   </div>
 </section>
 
