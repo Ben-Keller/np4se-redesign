@@ -269,7 +269,6 @@ impact:
     - Somalia
   - title: Guyana – Getting Ready for First Oil
     country: Guyana
-    result: resilient-growth   # draft tag: pathway 1 (inter-agency workshop) leads to resilient growth
     sections:
     - label: The Challenge
       text: In 2019, with "First Oil" fast approaching, Guyana faced the daunting task of regulating a world-class petroleum sector using outdated 1986 laws that did not sufficiently protect the State’s interests. The government needed to rapidly bridge gaps across capacity, institutional, and legislative frameworks before production started.
@@ -738,10 +737,10 @@ what_we_do:
     title: What we hope to see in member countries
     text: Our role is to create spaces where officials learn from each other and from experts. Over time, this can contribute to results like these, which governments themselves deliver.
   results:   # the order matters: "feeds" above counts from the top. A story on the Impact page joins one with "result: <slug>".
-  - {slug: resilient-growth, title: Resilient growth, short: Investments that keep their value; resource curse limited, text: 'Investments and projects keep their value as the energy landscape changes, and the worst of the resource curse is avoided.'}
-  - {slug: shared-prosperity, title: Shared prosperity, short: Energy access; revenue well used; local suppliers and jobs, text: 'Energy access, revenue and investment well used, and local content policies that build domestic suppliers and jobs.'}
+  - {slug: resilient-growth, title: Resilient growth, short: Investments that keep their value; resource curse limited, text: 'Investments and projects keep their value as the energy landscape changes, and the worst of the resource curse is avoided.', link: {kind: Report, label: Fostering resilience in emerging oil producers, url: /fostering-resilience-in-emerging-oil-producers/}}
+  - {slug: shared-prosperity, title: Shared prosperity, short: Energy access; revenue well used; local suppliers and jobs, text: 'Energy access, revenue and investment well used, and local content policies that build domestic suppliers and jobs.', link: {kind: Report, label: A local content decision tree for emerging producers, url: /a-local-content-decision-tree-for-emerging-producers/}}
   - {slug: protected-nature, title: Protected nature, short: 'Land, water, forests and biodiversity', text: 'Land, water, forests and biodiversity are protected while the sector develops.'}
-  - {slug: lowest-emission-production, title: Lowest emission production, short: No routine flaring or venting; strict methane oversight, text: 'No routine flaring or venting and strict methane oversight, so the sector’s emissions are contained as production grows.'}
+  - {slug: lowest-emission-production, title: Lowest emission production, short: No routine flaring or venting; strict methane oversight, text: 'No routine flaring or venting and strict methane oversight, so the sector’s emissions are contained as production grows.', link: {kind: Policy brief, label: Minimising greenhouse gas emissions in the petroleum sector, url: /minimising-greenhouse-gas-emissions-in-the-petroleum-sector-the-opportunity-for-emerging-producers/}}
   governments:
     title: We work with governments, not around them
     intro: Officials take part because they trust the space and the work is theirs.

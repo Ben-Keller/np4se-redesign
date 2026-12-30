@@ -39,11 +39,11 @@
 
 <section class="band pt-0" id="results">
   <div class="wrap">
-    {{ ui.sec_head(None, W.results_intro.title, W.results_intro.text, '/impact/', 'See all impact stories') }}
+    {{ ui.sec_head(None, W.results_intro.title, W.results_intro.text) }}
     <div class="results4">
-      {% for r in W.results %}{% set n = P.impact.spotlights|selectattr('result', 'defined')|selectattr('result', 'equalto', r.slug)|list|length %}
-      <article id="{{ r.slug }}">{{ ui.badge('re' ~ loop.index) }}<h3>{{ r.title }}</h3><p>{{ r.text }}</p>
-        {% if n %}<p class="rlink"><a class="arrow" href="/impact/#{{ r.slug }}" aria-label="{{ n }} impact {{ 'story' if n == 1 else 'stories' }}: {{ r.title|lower }}">{{ n }} impact {{ 'story' if n == 1 else 'stories' }}</a></p>{% endif %}</article>{% endfor %}
+      {% for r in W.results %}
+      <article id="{{ r.slug }}" class="p{{ loop.index }}">{{ ui.badge('re' ~ loop.index) }}<h3>{{ r.title }}</h3><p>{{ r.text }}</p>
+        {% if r.link %}<p class="rlink"><span>{{ r.link.kind }}</span> <a href="{{ r.link.url }}">{{ r.link.label }}</a></p>{% endif %}</article>{% endfor %}
     </div>
   </div>
 </section>

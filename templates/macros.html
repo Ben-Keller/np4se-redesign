@@ -190,24 +190,24 @@ data-slug="{{ p.slug }}" data-type="{{ p.type }}" data-themes="{{ p.themes|join(
 {%- endmacro %}
 
 {# ---------- the theory of change (What we do, and the pathways on the home page) ---------- #}
-{# a step's drawing, 48 units wide around 0,0, white with gold on the pathway's colour #}
-{% macro icon(k) %}<g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-{%- if k == 'do1' %}<g fill="#FFFFFF" stroke="none"><circle cx="-13" cy="-8" r="5"/><circle cy="-12" r="5"/><circle cx="13" cy="-8" r="5"/></g><ellipse cy="5" rx="20" ry="6" fill="#FFD27A" stroke="none"/><path d="M0 11v8M-7 19H7"/>
-{%- elif k == 'do2' %}<path d="M-19-15H19V9H-19zM-7 19L0 9L7 19"/><path d="M-10 3v-5M-2 3v-10M6 3v-7M13 3v-13" stroke="#FFD27A" stroke-width="4"/>
-{%- elif k == 'do3' %}<path d="M0-11C-6-16-14-16-20-14V12C-14 10-6 10 0 15C6 10 14 10 20 12V-14C14-16 6-16 0-11zM0-11V15"/><path d="M-14-6l8 1M-14 1l8 1M6-5l8-1M6 2l8-1" stroke="#FFD27A"/>
-{%- elif k == 'do4' %}<path d="M-6-18H6M-4-18V-5L-16 13C-18 17-16 19-13 19H13C16 19 18 17 16 13L4-5V-18"/><path d="M-10 9H10L14 16H-14z" fill="#FFD27A" stroke="none"/>
-{%- elif k == 'pr1' %}<path d="M-13 9L0-11L13 9z"/><g fill="#FFFFFF" stroke="none"><circle cy="-12" r="7"/><circle cx="-14" cy="10" r="7"/></g><circle cx="14" cy="10" r="7" fill="#FFD27A" stroke="none"/>
-{%- elif k == 'pr2' %}<rect x="-14" y="-19" width="28" height="38" rx="3"/><path d="M-8-12H8" stroke="#FFD27A" stroke-width="6"/><path d="M-7 0h.1M0 0h.1M7 0h.1M-7 6h.1M0 6h.1M7 6h.1M-7 12h.1M0 12h.1M7 12h.1" stroke-width="4"/>
-{%- elif k == 'pr3' %}<circle r="18"/><path d="M0 0V-18M0 0L15 10M0 0L-15 10"/><path d="M0 0V-16.5A16.5 16.5 0 0 1 13.7 9.2z" fill="#FFD27A" stroke="none"/>
-{%- elif k == 'pr4' %}<circle cx="-3" cy="-3" r="14"/><path d="M8 8L18 18" stroke-width="5"/><path d="M-9 3v-5M-3 3v-10M3 3v-7" stroke="#FFD27A" stroke-width="4"/>
-{%- elif k == 'ch1' %}<path d="M-19-6L0-18L19-6zM-19 17H19"/><path d="M-12-1V11M-4-1V11M4-1V11M12-1V11" stroke="#FFD27A" stroke-width="4"/>
-{%- elif k == 'ch2' %}<path d="M0-18V17M-9 17H9M-15-11H15M-15-11L-21 4H-9zM15-11L9 4H21z"/><path d="M-21 4a6 6 0 0 0 12 0zM9 4a6 6 0 0 0 12 0z" fill="#FFD27A" stroke="none"/>
-{%- elif k == 'ch3' %}<path d="M-14-19H6L14-11V19H-14z"/><path d="M-7 4L-2 10L8-4" stroke="#FFD27A" stroke-width="4.5"/>
-{%- elif k == 'ch4' %}<path d="M-16-17H16A4 4 0 0 1 20-13V5A4 4 0 0 1 16 9H0L-9 18V9H-16A4 4 0 0 1-20 5V-13A4 4 0 0 1-16-17z"/><path d="M-11-8H11M-11 0H4" stroke="#FFD27A"/>
-{%- elif k == 're1' %}<path d="M-14 17V7M-3 17V1M8 17V-5" stroke="#FFD27A" stroke-width="6" stroke-linecap="butt"/><path d="M-18-2L-6-9L2-6L17-18M9-18H17V-10"/>
-{%- elif k == 're2' %}<path d="M-20-1L0-18L20-1M-14-5V17H14V-5"/><path d="M2-6L-6 5H1L-2 13L7 2H0z" fill="#FFD27A" stroke="none"/>
-{%- elif k == 're3' %}<path d="M0 19V-2M0 9L8 2M0 4L-7-2"/><path d="M0-19C13-19 17-7 12 0C8 5-8 5-12 0C-17-7-13-19 0-19z"/><path d="M-17 19H17" stroke="#FFD27A"/>
-{%- elif k == 're4' %}<path d="M-12 4A8 8 0 0 1-12-11A11 11 0 0 1 9-13A9 9 0 0 1 13 4"/><path d="M0-3V17M-7 10L0 17L7 10" stroke="#FFD27A" stroke-width="4"/>{% endif %}</g>{% endmacro %}
+{# a step's drawing, within 23 units of 0,0. Drawn for NP4SE: white lines, with gold for the finer ones #}
+{% macro icon(k) %}<g class="ic">
+{%- if k == 'do1' %}<path d="M-11.5 -8.2a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0 -23 0M-4.4 4.1a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0 -23 0M-18.6 4.1a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0 -23 0"/><path class="fine" d="M-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"/>
+{%- elif k == 'do2' %}<path d="M-19 -17h38v25h-38ZM-22 -17H22M-7 8L-12 20M7 8L12 20"/><path class="fine" d="M-13 2C-4 2 -3 -10 13 -11"/>
+{%- elif k == 'do3' %}<path d="M0 -11C-5 -15 -14 -16 -21 -14V11C-14 9 -5 10 0 14C5 10 14 9 21 11V-14C14 -16 5 -15 0 -11ZM0 -11V14M-21 14.5C-14 12.5 -5 13.5 0 17.5C5 13.5 14 12.5 21 14.5"/><path class="fine" d="M-16.5 -7.5C-12 -8.4 -8 -7.8 -4.5 -5.9M16.5 -7.5C12 -8.4 8 -7.8 4.5 -5.9M-16.5 -1C-12 -1.9 -8 -1.3 -4.5 0.6M16.5 -1C12 -1.9 8 -1.3 4.5 0.6M-16.5 5.5C-12 4.6 -8 5.2 -4.5 7.1M16.5 5.5C12 4.6 8 5.2 4.5 7.1"/>
+{%- elif k == 'do4' %}<path d="M-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M-2.6 0a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M-2.6 -0.5L-12.8 -2.3"/><path class="fine" d="M-17.3 10L-13.4 7.7M-19.7 -3.5L-15.3 -2.7M-12.9 -15.3L-10 -11.9M-0 -20L-0 -15.5M12.9 -15.3L10 -11.9M19.7 -3.5L15.3 -2.7M17.3 10L13.4 7.8M-6 12.5H6"/>
+{%- elif k == 'pr1' %}<path d="M-2.9 -18a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0M12.7 -9a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0M12.7 9a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0M-2.9 18a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0M-18.5 9a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0M-18.5 -9a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0M3 -17.8L13.9 -11.4M16.9 -6.3L16.9 6.3M13.9 11.4L3 17.8M-3 17.8L-13.9 11.4M-16.9 6.3L-16.9 -6.3M-13.9 -11.4L-3 -17.8"/><path class="fine" d="M0 -15.1L0 15.1M13.1 -7.5L-13.1 7.5M13.1 7.5L-13.1 -7.6"/>
+{%- elif k == 'pr2' %}<path d="M4 20H-16V-21H6L14 -13V-6M6 -21V-13H14M0 6a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M15.4 12.4L22 19"/><path class="fine" d="M-10 -11H6M-10 -4H-2M-10 3H-4M-10 10H-3"/>
+{%- elif k == 'pr3' %}<path d="M18.9 1.7A19 19 0 0 1 5.2 18.3L2.5 8.7A9 9 0 0 0 9 0.8ZM2.3 18.9A19 19 0 0 1 -17.1 8.3L-8.1 3.9A9 9 0 0 0 1.1 8.9ZM-18.2 5.6A19 19 0 0 1 -16.8 -8.9L-7.9 -4.2A9 9 0 0 0 -8.6 2.6ZM-15.2 -11.4A19 19 0 0 1 -2.6 -18.8L-1.3 -8.9A9 9 0 0 0 -7.2 -5.4ZM2.8 -21.6A19.5 19.5 0 0 1 21.6 -2.8L11.1 -2.4A9 9 0 0 0 2.4 -11.1Z"/><path class="fine" d="M4.6 -16.1A14.2 14.2 0 0 1 16.1 -4.6"/>
+{%- elif k == 'pr4' %}<path d="M-20 -19V17H21M-12.4 5.6L-8.6 2.4M-5 1.6L-2 2.4M1.2 1.3L5.8 -5.3M8.7 -8.2L14.3 -11.8M-16.1 7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M-9.1 1a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M-2.1 3a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M4.9 -7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M13.9 -13a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0"/><path class="fine" d="M-14 12V17M0 8V17M16 -8V17"/>
+{%- elif k == 'ch1' %}<path d="M-21 -9L0 -21L21 -9ZM-19 13H19M-22 18H22M-16.8 -9V13M-11.2 -9V13M-2.8 -9V13M2.8 -9V13M11.2 -9V13M16.8 -9V13"/><path class="fine" d="M-7 -13H7"/>
+{%- elif k == 'ch2' %}<path d="M0 -17V16M-8 19H8M-5 16H5L8 19M-5 16L-8 19M-16 -13C-9 -13 -7 -16 0 -16C7 -16 9 -13 16 -13M-2 -19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M-23 3H-9A7 6 0 0 1 -23 3ZM9 3H23A7 6 0 0 1 9 3Z"/><path class="fine" d="M-16 -13L-22.3 3M-16 -13L-9.7 3M16 -13L9.7 3M16 -13L22.3 3"/>
+{%- elif k == 'ch3' %}<path d="M0 20H-17V-21H7L15 -13V-2M7 -21V-13H15M1.4 8a6.6 6.6 0 1 0 13.2 0a6.6 6.6 0 1 0 -13.2 0M4.2 13.6V22.5L8 19.8L11.8 22.5V13.6"/><path class="fine" d="M-11 -11H8M-11 -4H3M-11 3H-3M-11 10H-3"/>
+{%- elif k == 'ch4' %}<path d="M-21 0a21 21 0 1 0 42 0a21 21 0 1 0 -42 0M0 -16.5L3.5 -3.5L16.5 0M16.5 0L3.5 3.5L0 16.5M0 16.5L-3.5 3.5L-16.5 0M-16.5 0L-3.5 -3.5L-0 -16.5"/><path class="fine" d="M-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/>
+{%- elif k == 're1' %}<path d="M-22 18H22M-18 18V9h6V18M-8 18V4h6V18M2 18V-3h6V18M12 18V-10h6V18"/><path class="fine" d="M-20 2C-8 0 4 -8 17 -19M10 -19.6L17.4 -19.4L16 -12.2"/>
+{%- elif k == 're2' %}<path d="M-23 18H23M-21 18V4L-13.5 -3L-6 4V18M8 18V-9H20V18M-3.5 18L1 -20L5.5 18M-5 -11H7M-1.9 7H3.9"/><path class="fine" d="M-16 18V11H-11V18M12 -3H16M12 3H16M12 9H16"/>
+{%- elif k == 're3' %}<path d="M0 22C.6 12 .4 0 0 -6M0 -6C-5.6 -10.8 -5.6 -17.5 0 -22C5.6 -17.5 5.6 -10.8 0 -6M0.4 3C1.7 -5.1 8.3 -10.3 16.2 -9.3C15.2 -1.5 8.6 3.7 0.4 3M0.4 3C-7.8 3.7 -14.4 -1.5 -15.4 -9.3C-7.5 -10.3 -0.9 -5.1 0.4 3M0.5 13C3.6 6.3 10.6 3.5 17.2 6.3C14.4 12.8 7.4 15.6 0.5 13M0.5 13C-6.4 15.6 -13.4 12.8 -16.2 6.3C-9.6 3.5 -2.6 6.3 0.5 13"/><path class="fine" d="M0 -6L0 -18.8M0.4 3L13 -6.9M0.4 3L-12.2 -6.9M0.5 13L13.9 7.6M0.5 13L-12.9 7.6"/>
+{%- elif k == 're4' %}<path d="M-19 4H19V0H-19ZM-14 4L-17 15M14 4L17 15M-6 0L-2 -21H2L6 0M10 0V-8H17V0M-22 19q2.75 -2.4 5.5 0t5.5 0t5.5 0t5.5 0t5.5 0t5.5 0t5.5 0t5.5 0"/><path class="fine" d="M-15.4 9.5H15.4M-4.7 -7H4.7M-3.4 -14H3.4"/>{% endif %}</g>{% endmacro %}
 {% macro badge(k) %}<svg class="badge" viewBox="-34 -34 68 68" aria-hidden="true"><circle r="34"/>{{ icon(k) }}</svg>{% endmacro %}
 {# the start of the map, in a circle of radius 66 around 0,0: the ground's layers below the horizon (oil, gas and
    minerals) and light above it (sun and wind). #}

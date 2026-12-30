@@ -33,7 +33,10 @@ html[data-design="glass"]{
 [data-design="glass"] .sub{background:color-mix(in srgb,var(--raised) 97%,transparent);border:1px solid var(--glass-line);border-radius:18px;padding:8px;box-shadow:0 24px 50px -20px color-mix(in srgb,var(--shade) 55%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 [data-design="glass"] .sub a{border-radius:10px}
 [data-design="glass"] .sub a:hover{background:var(--glass-2)}
-@media (max-width:1100px){ [data-design="glass"] .menu{background:color-mix(in srgb,var(--bg) 97%,transparent)} }
+@media (max-width:1100px){   /* in the phone menu the groups are plain lists on a solid page */
+  [data-design="glass"] .menu{background:var(--bg)}
+  [data-design="glass"] .menu .sub{background:none;border:0;border-radius:0;padding:0 0 14px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 [data-design="glass"] .btn{border-radius:999px;padding:13px 24px;font-weight:800;background:linear-gradient(120deg,var(--accent),color-mix(in oklab,var(--accent) 72%,var(--rule)));border:0;color:var(--on-accent);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--accent) 21%,transparent)}
 [data-design="glass"] .btn:hover{background:linear-gradient(120deg,var(--accent-hover),color-mix(in oklab,var(--accent-hover) 72%,var(--rule)))}
 [data-design="glass"] .btn.sm{padding:9px 16px}
