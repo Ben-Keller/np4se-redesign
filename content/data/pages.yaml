@@ -113,28 +113,34 @@ governance:
     intro: The Advisory Board guides the Secretariat and the Board of Trustees on matters that concern the group’s activities and strategy. Its aim is also to ensure the accountability of the Secretariat to the member countries.
     people:
     - name: Ms Proscovia Nabbanja
+      country: Uganda
       roles:
       - Chair
       - CEO, Uganda National Oil Company
     - name: Ms. Vandana G. Panday
+      country: Suriname
       roles:
       - Deputy Chair
-      - Director Staatsolie Hydrocarbons Institute, Suriname
+      - Director, Staatsolie Hydrocarbons Institute, Suriname
     - name: Ms Emeafa Hardcastle
+      country: Ghana
       roles:
       - Member
       - CEO, Petroleum Commission of Ghana
     - name: Amb. Ombeni Sefue
+      country: Tanzania
       roles:
       - Member
       - Chairman of the Board of Directors
       - TPDC Tanzania
     - name: Ms. Celia Correia
+      country: Mozambique
       roles:
       - Member
       - Senior Engineer, INP
       - Mozambique
     - name: Mr. Álvaro Silva
+      country: São Tomé e Príncipe
       roles:
       - Member
       - Executive Director, National Petroleum Agency of São Tomé e Príncipe
@@ -733,6 +739,12 @@ what_we_do:
       title: Sustainable and equitable development
       text: Powered by countries’ own energy resources, people’s lives improve through fairer, cleaner and more lasting development that can weather a changing energy landscape.
     note: These are the main routes. Capable institutions support every result, and the pathways strengthen each other.
+  run:
+    title: Who runs NP4SE
+    text: Officials from member countries guide our strategy, and a small team runs the network.
+    board: The Advisory Board
+    team: The team
+    trustees: The Board of Trustees makes sure NP4SE works for the public benefit and uses its resources well.
   results_intro:
     title: What we hope to see in member countries
     text: Our role is to create spaces where officials learn from each other and from experts. Over time, this can contribute to results like these, which governments themselves deliver.

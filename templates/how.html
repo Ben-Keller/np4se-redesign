@@ -58,10 +58,26 @@
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap cta-row">
-    <div><h2 class="d3">How NP4SE is run</h2><p class="body mt-s">Our team, trustees and funding, our values, and how the group began in 2012.</p></div>
-    <div class="btnrow"><a class="btn" href="/about-us/">Governance</a><a class="btn line" href="/get-involved/">Get involved</a></div>
+{% set G = P.governance %}
+<section class="band" id="run">
+  <div class="wrap">
+    {{ ui.sec_head(None, W.run.title, W.run.text) }}
+    <div class="run2">
+      <div>
+        <h3>{{ W.run.board }}</h3>
+        <ul class="steer">
+          {% for p in G.advisory.people %}<li><b>{{ p.country }}</b><p>{{ p.name|replace('Ms. ', '')|replace('Ms ', '')|replace('Mr. ', '') }}{% if p.roles[0] != 'Member' %}, {{ p.roles[0]|lower }}{% endif %}<span>{% set post = p.roles[1:]|join(', ') %}{{ post[:-(p.country|length + 2)] if post.endswith(', ' ~ p.country) else post }}</span></p></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ W.run.team }}</h3>
+        <ul class="crew">
+          {% for t in G.team %}<li>{{ ui.img(t.photo, '') }}<b>{{ t.name }}</b><span>{{ t.roles[0].split(',')[0] }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="run-end"><p>{{ W.run.trustees }}</p>
+      <div class="btnrow"><a class="btn" href="/about-us/">Governance</a><a class="btn line" href="/get-involved/">Get involved</a></div></div>
   </div>
 </section>
 {% endblock %}

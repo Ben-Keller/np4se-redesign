@@ -1026,6 +1026,25 @@ body.menu-open header.top .hbar{opacity:0}
 /* ---------- What we do: the theory of change ---------- */
 /* the page's opening: the goal, what NP4SE does, who for, and the network in figures */
 .goal-line{margin-top:18px;max-width:46ch;font-family:var(--font-head);font-size:clamp(23px,2.7vw,36px);font-weight:500;line-height:1.28;letter-spacing:calc(var(--track) * .6);color:var(--ink);text-wrap:balance}
+/* who runs NP4SE: the board by country, the team by face */
+#run .sec-head p{text-wrap:balance}
+.run2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(40px,6vw,96px)}
+.run2 h3{margin-bottom:16px;font-size:21px}
+.run2 ul{margin:0;padding:0;list-style:none}
+.steer li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0 20px;align-items:baseline;margin:0;padding:13px 0;border-top:1px solid var(--line-strong)}
+.steer b{font-family:var(--font-head);font-size:19px;font-weight:500;line-height:1.3;color:var(--accent)}
+.steer p{margin:0;font-size:16px;font-weight:600;line-height:1.4;color:var(--ink)}
+.steer span,.crew span{display:block;font-size:15px;font-weight:400;line-height:1.4;color:var(--ink-2)}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+.crew li{margin:0}
+.crew img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-lg,16px);margin-bottom:10px}
+.crew b{display:block;font-size:16px;line-height:1.35;color:var(--ink)}
+.run-end{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(32px,4vw,48px);padding-top:26px;border-top:1px solid var(--line-strong)}
+.run-end p{margin:0;max-width:52ch;font-size:17px;line-height:1.5;color:var(--ink-2)}
+.run-end .btnrow{flex:none}
+@media (max-width:900px){ .run2{grid-template-columns:1fr} .crew{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px} .run-end{flex-direction:column;align-items:flex-start} }
+@media (max-width:520px){ .steer li{grid-template-columns:1fr;gap:2px} .steer li{padding:11px 0} }
+@media (max-width:719px){ .crew{grid-template-columns:repeat(3,minmax(0,1fr))} .crew b{font-size:15px} .crew span{font-size:14px} }
 .opening + .wide-ph img{object-position:50% 24%}
 .open2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(40px,6vw,96px);margin-top:clamp(26px,3vw,40px)}
 .opening .open2 .lead{margin-top:0;max-width:none;text-wrap:pretty}
