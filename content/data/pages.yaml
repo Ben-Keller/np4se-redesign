@@ -44,7 +44,7 @@ home:
 how:   # photos for the What we do page; values and history for Governance
   banner: /assets/img/wp/2025-09-copy-of-2025-aow-exerpts-15-1980x1280.webp
   mission_images:
-  - /assets/img/wp/2023-12-ghanaa-1200x800.webp
+  - /assets/img/wp/2023-11-naadira-team-1980x1320.webp
   values:
   - title: Producer-led
     text: Officials from emerging producer countries participate in project design and delivery, which builds State capacity and increases the relevance of our programmes.
@@ -70,7 +70,7 @@ how:   # photos for the What we do page; values and history for Governance
   history_image: /assets/img/wp/2020-11-our-history-img.webp
   banner_alt: Government officials and experts in discussion around a conference table at AOW Energy 2025
   mission_alts:
-  - Participants following a discussion during a workshop in Ghana
+  - Officials standing around a flipchart, working through a question together
   - An official speaking into a microphone during a meeting
   history_alt: Trucks lined up at a roadside depot
 governance:
@@ -113,34 +113,28 @@ governance:
     intro: The Advisory Board guides the Secretariat and the Board of Trustees on matters that concern the group’s activities and strategy. Its aim is also to ensure the accountability of the Secretariat to the member countries.
     people:
     - name: Ms Proscovia Nabbanja
-      country: Uganda
       roles:
       - Chair
       - CEO, Uganda National Oil Company
     - name: Ms. Vandana G. Panday
-      country: Suriname
       roles:
       - Deputy Chair
       - Director, Staatsolie Hydrocarbons Institute, Suriname
     - name: Ms Emeafa Hardcastle
-      country: Ghana
       roles:
       - Member
       - CEO, Petroleum Commission of Ghana
     - name: Amb. Ombeni Sefue
-      country: Tanzania
       roles:
       - Member
       - Chairman of the Board of Directors
       - TPDC Tanzania
     - name: Ms. Celia Correia
-      country: Mozambique
       roles:
       - Member
       - Senior Engineer, INP
       - Mozambique
     - name: Mr. Álvaro Silva
-      country: São Tomé e Príncipe
       roles:
       - Member
       - Executive Director, National Petroleum Agency of São Tomé e Príncipe
@@ -739,12 +733,6 @@ what_we_do:
       title: Sustainable and equitable development
       text: Powered by countries’ own energy resources, people’s lives improve through fairer, cleaner and more lasting development that can weather a changing energy landscape.
     note: These are the main routes. Capable institutions support every result, and the pathways strengthen each other.
-  run:
-    title: Who runs NP4SE
-    text: Officials from member countries guide our strategy, and a small team runs the network.
-    board: The Advisory Board
-    team: The team
-    trustees: The Board of Trustees makes sure NP4SE works for the public benefit and uses its resources well.
   results_intro:
     title: What we hope to see in member countries
     text: Our role is to create spaces where officials learn from each other and from experts. Over time, this can contribute to results like these, which governments themselves deliver.

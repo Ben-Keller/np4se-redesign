@@ -11,6 +11,7 @@
   <h1 class="d1">{{ W.title }}</h1>
   <p class="goal-line">{{ W.goal_line }}</p>
   <div class="open2">
+  <div class="tell">
     <p class="lead">{{ W.mission }} {{ W.mission_text }}</p>
     <section id="who">
       <h2>{{ W.serve.title }}</h2>
@@ -20,8 +21,9 @@
   </div>
   <dl class="rings" aria-label="The network in figures">
     <div>{{ ring(N_COUNTRIES, 'countries') }}<dt>{{ N_COUNTRIES }}</dt><dd>countries: {{ N_MEMBERS }} members and {{ N_OBSERVERS }} observers</dd></div>
-    {% for f in W.facts %}<div>{{ ring(f.value|replace('%', '')|replace('+', '')|int, 'share' if '%' in f.value else 'dots') }}<dt>{{ f.value }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}
+    {% for f in W.facts %}<div>{{ ring(f.value|replace('%', '')|replace('+', '')|int, 'share' if '%' in f.value else 'dots') }}<dt>{{ f.value }}</dt><dd>{{ f.text|replace('–', '\u2060–\u2060') }}</dd></div>{% endfor %}
   </dl>
+  </div>
 </div>
 {{ ui.ph(H.banner, H.banner_alt, None, 'wide-ph', None, eager=True) }}
 
@@ -47,38 +49,22 @@
   </div>
 </section>
 
+{# the four marks: a round table, a balance, a flag, and many shares making one whole #}
+{% set marks = [
+  '<circle r="9.5"/>' ~ '<circle cy="-18" r="3.1"/><circle cx="15.6" cy="-9" r="3.1"/><circle cx="15.6" cy="9" r="3.1"/><circle cy="18" r="3.1"/><circle cx="-15.6" cy="9" r="3.1"/><circle cx="-15.6" cy="-9" r="3.1"/>',
+  '<path d="M-20 3.5L20 -5.5M0 -1L7 18H-7Z"/><circle cx="-14.6" cy="-5.6" r="7"/><circle cx="14.4" cy="-8.9" r="4.2"/>',
+  '<path d="M-14 -20V20M-14 -17C-6 -21 2 -12 16 -16V3C2 7 -6 -2 -14 2M-19 20H-9"/>',
+  '<circle cy="-7.5" r="11.5"/><circle cx="-7" cy="5" r="11.5"/><circle cx="7" cy="5" r="11.5"/>'] %}
 <section class="bold gov">
   {{ ui.ph(H.mission_images[0], H.mission_alts[0], None, 'portal-ph gov-ph') }}
   <div class="gov-tx">
     <h2 class="d2 sunrule">{{ W.governments.title }}</h2>
     <p class="lead mt-m">{{ W.governments.intro }}</p>
-    <dl>
-      {% for a in W.governments['items'] %}<div><dt>{{ a.label }}</dt><dd>{{ a.text }}</dd></div>{% endfor %}
-    </dl>
+    <p class="btnrow gov-next"><a class="btn go" href="/get-involved/">Get involved</a><a class="btn line go" href="/about-us/">How we are governed</a></p>
   </div>
-</section>
-
-{% set G = P.governance %}
-<section class="band" id="run">
-  <div class="wrap">
-    {{ ui.sec_head(None, W.run.title, W.run.text) }}
-    <div class="run2">
-      <div>
-        <h3>{{ W.run.board }}</h3>
-        <ul class="steer">
-          {% for p in G.advisory.people %}<li><b>{{ p.country }}</b><p>{{ p.name|replace('Ms. ', '')|replace('Ms ', '')|replace('Mr. ', '') }}{% if p.roles[0] != 'Member' %}, {{ p.roles[0]|lower }}{% endif %}<span>{% set post = p.roles[1:]|join(', ') %}{{ post[:-(p.country|length + 2)] if post.endswith(', ' ~ p.country) else post }}</span></p></li>{% endfor %}
-        </ul>
-      </div>
-      <div>
-        <h3>{{ W.run.team }}</h3>
-        <ul class="crew">
-          {% for t in G.team %}<li>{{ ui.img(t.photo, '') }}<b>{{ t.name }}</b><span>{{ t.roles[0].split(',')[0] }}</span></li>{% endfor %}
-        </ul>
-      </div>
-    </div>
-    <div class="run-end"><p>{{ W.run.trustees }}</p>
-      <div class="btnrow"><a class="btn" href="/about-us/">Governance</a><a class="btn line" href="/get-involved/">Get involved</a></div></div>
-  </div>
+  <ul class="gov-four">
+    {% for a in W.governments['items'] %}<li><svg viewBox="-24 -24 48 48" aria-hidden="true">{{ marks[loop.index0]|safe }}</svg><h3>{{ a.label }}</h3><p>{{ a.text }}</p></li>{% endfor %}
+  </ul>
 </section>
 {% endblock %}
 {% block scripts %}<script src="{{ asset('/assets/js/toc.js') }}"></script>{% endblock %}
